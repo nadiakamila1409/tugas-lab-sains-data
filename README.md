@@ -1,6 +1,6 @@
 # Topik: Sistem Penilaian Kelayakan dan Risiko Likuiditas UMKM untuk satu lembaga pembiayaan
 
-Pengambil keputusan: pemilik UMKM, misalnya usaha kuliner atau toko.
+Pengambil keputusan: analis kredit atau pengelola pembiayaan mikro.
 
 Keputusan: 
 1. UMKM mana yang layak dibiayai
