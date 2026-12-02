@@ -1,0 +1,1201 @@
+ID_UMKM,Sektor_Usaha,Pendapatan_Bulanan_Juta,HPP_Juta,Biaya_Operasional_Juta,Cicilan_Utang_Juta,Saldo_Kas_Juta,Lama_Usaha_Bulan,Status_Kesehatan
+UMKM-0001,Ritel & Perdagangan,101.25,63.75,22.16,13.66,136.23,95,Sehat / Layak Kredit
+UMKM-0002,Manufaktur Ringan,35.07,22.06,10.02,0.45,23.29,75,Berisiko Likuiditas
+UMKM-0003,Jasa & Kreatif,25.51,13.48,4.97,3.67,36.78,82,Sehat / Layak Kredit
+UMKM-0004,Ritel & Perdagangan,124.31,88.31,22.8,22.98,109.44,55,Berisiko Likuiditas
+UMKM-0005,Kuliner / F&B,14.28,5.29,4.3,2.61,13.58,7,Sehat / Layak Kredit
+UMKM-0006,Kuliner / F&B,8.77,2.87,1.36,0.93,12.57,37,Sehat / Layak Kredit
+UMKM-0007,Kuliner / F&B,48.72,30.6,13.92,4.92,38.05,72,Berisiko Likuiditas
+UMKM-0008,Manufaktur Ringan,26.41,16.98,5.45,0.9,23.27,36,Sehat / Layak Kredit
+UMKM-0009,Ritel & Perdagangan,18.84,6.93,4.01,2.21,14.52,72,Sehat / Layak Kredit
+UMKM-0010,Jasa & Kreatif,58.0,24.72,9.74,1.85,43.85,41,Sehat / Layak Kredit
+UMKM-0011,Kuliner / F&B,42.88,14.02,9.69,10.52,43.64,101,Sehat / Layak Kredit
+UMKM-0012,Ritel & Perdagangan,129.09,85.33,30.44,7.53,129.76,77,Berisiko Likuiditas
+UMKM-0013,Ritel & Perdagangan,55.05,29.26,13.44,1.51,119.09,32,Berisiko Likuiditas
+UMKM-0014,Kuliner / F&B,18.36,6.89,3.46,3.17,25.05,51,Sehat / Layak Kredit
+UMKM-0015,Ritel & Perdagangan,62.98,32.14,18.63,5.17,48.26,64,Berisiko Likuiditas
+UMKM-0016,Kuliner / F&B,37.31,18.57,5.5,7.4,34.44,41,Sehat / Layak Kredit
+UMKM-0017,Kuliner / F&B,61.71,30.18,12.44,0.92,55.28,94,Sehat / Layak Kredit
+UMKM-0018,Ritel & Perdagangan,29.64,18.05,4.31,8.65,41.88,106,Berisiko Likuiditas
+UMKM-0019,Jasa & Kreatif,37.64,11.76,8.69,0.74,64.47,46,Sehat / Layak Kredit
+UMKM-0020,Manufaktur Ringan,87.11,51.18,25.04,3.26,92.86,64,Sehat / Layak Kredit
+UMKM-0021,Kuliner / F&B,30.15,12.1,8.22,3.64,33.9,111,Sehat / Layak Kredit
+UMKM-0022,Kuliner / F&B,53.73,18.4,16.01,13.4,56.24,90,Sehat / Layak Kredit
+UMKM-0023,Kuliner / F&B,19.33,10.31,5.15,3.82,63.36,43,Berisiko Likuiditas
+UMKM-0024,Manufaktur Ringan,83.75,46.35,13.0,10.46,177.29,39,Berisiko Likuiditas
+UMKM-0025,Jasa & Kreatif,51.44,26.55,11.09,2.42,106.9,3,Sehat / Layak Kredit
+UMKM-0026,Jasa & Kreatif,25.34,8.28,3.71,5.84,16.43,79,Sehat / Layak Kredit
+UMKM-0027,Kuliner / F&B,59.06,27.32,13.59,13.32,54.45,105,Berisiko Likuiditas
+UMKM-0028,Ritel & Perdagangan,105.67,58.15,16.1,10.55,90.53,68,Sehat / Layak Kredit
+UMKM-0029,Ritel & Perdagangan,50.48,26.41,10.75,3.92,74.27,64,Sehat / Layak Kredit
+UMKM-0030,Ritel & Perdagangan,111.89,78.0,21.36,4.94,131.52,64,Berisiko Likuiditas
+UMKM-0031,Kuliner / F&B,28.1,11.56,4.67,4.93,42.45,99,Sehat / Layak Kredit
+UMKM-0032,Kuliner / F&B,27.24,16.42,5.22,4.65,69.37,115,Berisiko Likuiditas
+UMKM-0033,Kuliner / F&B,22.47,8.85,5.65,5.19,20.27,58,Sehat / Layak Kredit
+UMKM-0034,Kuliner / F&B,42.75,20.13,6.34,4.12,98.93,21,Sehat / Layak Kredit
+UMKM-0035,Jasa & Kreatif,44.51,17.11,10.17,8.62,29.96,58,Sehat / Layak Kredit
+UMKM-0036,Kuliner / F&B,49.51,21.31,11.94,10.22,93.62,114,Sehat / Layak Kredit
+UMKM-0037,Jasa & Kreatif,19.8,7.97,4.98,5.47,28.46,38,Berisiko Likuiditas
+UMKM-0038,Kuliner / F&B,37.19,14.43,9.05,2.38,67.33,41,Sehat / Layak Kredit
+UMKM-0039,Manufaktur Ringan,30.31,16.02,4.79,8.99,93.7,101,Berisiko Likuiditas
+UMKM-0040,Kuliner / F&B,17.97,11.05,4.0,1.63,58.2,14,Berisiko Likuiditas
+UMKM-0041,Ritel & Perdagangan,120.92,65.48,22.32,27.46,352.16,22,Berisiko Likuiditas
+UMKM-0042,Manufaktur Ringan,78.49,46.91,12.05,4.72,204.15,86,Sehat / Layak Kredit
+UMKM-0043,Ritel & Perdagangan,59.67,42.18,17.65,5.85,97.57,68,Berisiko Likuiditas
+UMKM-0044,Jasa & Kreatif,52.38,16.62,13.3,4.38,52.95,22,Sehat / Layak Kredit
+UMKM-0045,Ritel & Perdagangan,104.3,68.69,19.74,18.58,222.11,88,Berisiko Likuiditas
+UMKM-0046,Kuliner / F&B,21.91,13.41,4.45,6.28,58.67,100,Berisiko Likuiditas
+UMKM-0047,Kuliner / F&B,44.77,23.31,12.46,3.64,80.7,6,Sehat / Layak Kredit
+UMKM-0048,Kuliner / F&B,44.79,16.71,13.01,13.69,141.22,101,Berisiko Likuiditas
+UMKM-0049,Jasa & Kreatif,71.95,25.13,16.44,13.48,189.54,118,Sehat / Layak Kredit
+UMKM-0050,Kuliner / F&B,29.95,17.23,5.71,1.87,54.95,97,Sehat / Layak Kredit
+UMKM-0051,Manufaktur Ringan,89.75,41.84,15.57,19.57,126.25,29,Sehat / Layak Kredit
+UMKM-0052,Kuliner / F&B,26.39,15.16,4.27,6.06,56.16,44,Berisiko Likuiditas
+UMKM-0053,Jasa & Kreatif,62.66,31.96,17.93,10.56,124.19,47,Berisiko Likuiditas
+UMKM-0054,Kuliner / F&B,12.04,5.29,1.78,3.43,7.14,100,Berisiko Likuiditas
+UMKM-0055,Kuliner / F&B,40.96,13.55,8.79,7.3,42.41,60,Berisiko Likuiditas
+UMKM-0056,Manufaktur Ringan,38.77,17.79,7.31,6.84,49.42,10,Sehat / Layak Kredit
+UMKM-0057,Jasa & Kreatif,24.03,10.5,3.69,0.63,31.73,49,Sehat / Layak Kredit
+UMKM-0058,Jasa & Kreatif,18.99,5.5,5.6,4.4,11.15,65,Sehat / Layak Kredit
+UMKM-0059,Ritel & Perdagangan,104.29,57.9,17.68,3.66,145.97,14,Sehat / Layak Kredit
+UMKM-0060,Ritel & Perdagangan,35.8,19.13,6.45,6.45,85.59,106,Sehat / Layak Kredit
+UMKM-0061,Manufaktur Ringan,67.87,38.61,16.64,9.85,176.88,69,Berisiko Likuiditas
+UMKM-0062,Kuliner / F&B,28.29,15.48,4.03,1.3,15.26,115,Berisiko Likuiditas
+UMKM-0063,Kuliner / F&B,63.83,23.78,9.11,15.74,142.97,102,Sehat / Layak Kredit
+UMKM-0064,Kuliner / F&B,32.73,14.39,7.81,6.77,21.19,97,Berisiko Likuiditas
+UMKM-0065,Kuliner / F&B,61.21,28.79,13.85,13.59,134.16,82,Berisiko Likuiditas
+UMKM-0066,Jasa & Kreatif,11.72,4.99,3.4,2.21,18.29,35,Sehat / Layak Kredit
+UMKM-0067,Ritel & Perdagangan,80.47,56.9,16.24,24.78,315.84,46,Berisiko Likuiditas
+UMKM-0068,Kuliner / F&B,20.23,8.76,2.96,4.08,24.9,92,Sehat / Layak Kredit
+UMKM-0069,Kuliner / F&B,56.16,18.36,15.18,5.47,36.77,119,Sehat / Layak Kredit
+UMKM-0070,Kuliner / F&B,61.39,20.37,12.7,19.03,114.05,103,Berisiko Likuiditas
+UMKM-0071,Jasa & Kreatif,62.44,34.16,12.86,7.83,156.41,26,Sehat / Layak Kredit
+UMKM-0072,Manufaktur Ringan,62.14,31.37,15.46,14.87,79.65,32,Berisiko Likuiditas
+UMKM-0073,Manufaktur Ringan,57.89,37.05,11.07,16.65,111.97,14,Sehat / Layak Kredit
+UMKM-0074,Manufaktur Ringan,83.54,44.41,24.48,18.36,174.44,113,Berisiko Likuiditas
+UMKM-0075,Kuliner / F&B,13.23,6.62,3.02,1.0,35.58,18,Berisiko Likuiditas
+UMKM-0076,Jasa & Kreatif,15.93,6.35,2.38,2.87,21.81,89,Sehat / Layak Kredit
+UMKM-0077,Ritel & Perdagangan,99.7,71.1,24.93,26.87,382.7,104,Berisiko Likuiditas
+UMKM-0078,Kuliner / F&B,47.96,16.39,13.02,10.98,33.76,39,Sehat / Layak Kredit
+UMKM-0079,Kuliner / F&B,41.13,23.81,11.55,3.43,125.38,47,Berisiko Likuiditas
+UMKM-0080,Jasa & Kreatif,34.46,9.48,9.11,6.31,45.57,92,Sehat / Layak Kredit
+UMKM-0081,Kuliner / F&B,32.76,12.98,6.71,6.13,70.97,74,Sehat / Layak Kredit
+UMKM-0082,Kuliner / F&B,45.0,24.47,10.5,13.87,82.4,115,Sehat / Layak Kredit
+UMKM-0083,Kuliner / F&B,38.12,17.19,10.23,11.94,87.08,49,Berisiko Likuiditas
+UMKM-0084,Manufaktur Ringan,59.58,40.42,9.04,10.83,205.65,20,Sehat / Layak Kredit
+UMKM-0085,Kuliner / F&B,20.36,8.31,6.09,4.6,32.57,89,Berisiko Likuiditas
+UMKM-0086,Kuliner / F&B,24.01,14.53,6.78,3.63,59.82,10,Berisiko Likuiditas
+UMKM-0087,Kuliner / F&B,44.87,19.58,7.93,4.15,52.08,102,Sehat / Layak Kredit
+UMKM-0088,Manufaktur Ringan,72.36,41.48,13.71,18.98,191.78,31,Berisiko Likuiditas
+UMKM-0089,Kuliner / F&B,12.34,7.43,2.55,2.35,40.26,12,Berisiko Likuiditas
+UMKM-0090,Manufaktur Ringan,84.95,39.11,12.25,10.76,183.29,98,Sehat / Layak Kredit
+UMKM-0091,Manufaktur Ringan,48.26,30.04,9.79,12.89,118.64,35,Berisiko Likuiditas
+UMKM-0092,Ritel & Perdagangan,64.78,36.29,9.65,18.01,189.13,97,Sehat / Layak Kredit
+UMKM-0093,Jasa & Kreatif,69.36,29.52,17.77,16.97,108.97,87,Sehat / Layak Kredit
+UMKM-0094,Ritel & Perdagangan,30.5,21.65,7.23,2.47,79.88,34,Berisiko Likuiditas
+UMKM-0095,Kuliner / F&B,23.31,7.61,5.12,3.67,49.38,52,Sehat / Layak Kredit
+UMKM-0096,Manufaktur Ringan,61.39,35.55,17.21,8.29,60.36,49,Berisiko Likuiditas
+UMKM-0097,Ritel & Perdagangan,109.16,69.93,29.34,31.65,312.91,100,Berisiko Likuiditas
+UMKM-0098,Kuliner / F&B,41.63,18.22,8.74,12.08,62.85,40,Berisiko Likuiditas
+UMKM-0099,Ritel & Perdagangan,124.26,70.28,27.81,28.12,367.24,12,Berisiko Likuiditas
+UMKM-0100,Manufaktur Ringan,56.91,28.99,12.15,17.86,119.69,79,Berisiko Likuiditas
+UMKM-0101,Kuliner / F&B,41.04,17.34,9.27,6.26,75.46,77,Sehat / Layak Kredit
+UMKM-0102,Kuliner / F&B,44.53,16.68,8.7,12.82,75.43,95,Berisiko Likuiditas
+UMKM-0103,Manufaktur Ringan,65.15,32.67,17.69,7.62,93.24,24,Sehat / Layak Kredit
+UMKM-0104,Kuliner / F&B,14.88,6.82,2.57,1.83,23.11,47,Sehat / Layak Kredit
+UMKM-0105,Kuliner / F&B,13.26,6.16,3.32,2.24,12.37,50,Sehat / Layak Kredit
+UMKM-0106,Kuliner / F&B,23.78,13.36,6.18,1.6,25.52,58,Sehat / Layak Kredit
+UMKM-0107,Ritel & Perdagangan,89.19,51.83,19.09,21.56,65.33,58,Berisiko Likuiditas
+UMKM-0108,Kuliner / F&B,47.17,27.04,12.26,0.92,125.28,40,Sehat / Layak Kredit
+UMKM-0109,Ritel & Perdagangan,44.1,24.66,8.84,0.72,52.49,105,Sehat / Layak Kredit
+UMKM-0110,Kuliner / F&B,38.51,15.02,7.5,6.04,46.55,107,Sehat / Layak Kredit
+UMKM-0111,Ritel & Perdagangan,25.43,15.72,5.95,6.13,51.48,85,Berisiko Likuiditas
+UMKM-0112,Ritel & Perdagangan,55.49,38.73,13.16,4.76,115.84,72,Berisiko Likuiditas
+UMKM-0113,Ritel & Perdagangan,43.47,22.71,7.15,3.75,35.83,77,Sehat / Layak Kredit
+UMKM-0114,Kuliner / F&B,53.93,18.16,14.82,1.4,22.45,103,Sehat / Layak Kredit
+UMKM-0115,Manufaktur Ringan,28.4,15.38,8.38,7.9,94.01,115,Berisiko Likuiditas
+UMKM-0116,Ritel & Perdagangan,101.75,69.25,25.94,17.89,224.15,47,Berisiko Likuiditas
+UMKM-0117,Jasa & Kreatif,22.16,7.69,4.61,3.71,20.86,49,Berisiko Likuiditas
+UMKM-0118,Jasa & Kreatif,59.91,16.55,13.24,17.91,72.97,5,Berisiko Likuiditas
+UMKM-0119,Kuliner / F&B,27.19,9.8,4.08,8.62,34.53,4,Berisiko Likuiditas
+UMKM-0120,Kuliner / F&B,15.91,5.1,2.52,2.49,23.84,37,Sehat / Layak Kredit
+UMKM-0121,Kuliner / F&B,60.98,34.71,17.95,2.96,151.26,11,Sehat / Layak Kredit
+UMKM-0122,Kuliner / F&B,29.62,17.71,7.57,0.74,74.58,13,Sehat / Layak Kredit
+UMKM-0123,Jasa & Kreatif,23.11,6.91,3.84,6.07,42.54,28,Berisiko Likuiditas
+UMKM-0124,Manufaktur Ringan,43.71,25.58,10.9,6.56,114.92,34,Berisiko Likuiditas
+UMKM-0125,Ritel & Perdagangan,51.17,34.0,11.28,4.2,158.77,68,Berisiko Likuiditas
+UMKM-0126,Ritel & Perdagangan,123.78,78.89,19.64,37.3,328.76,74,Sehat / Layak Kredit
+UMKM-0127,Jasa & Kreatif,20.84,10.7,4.57,5.0,45.85,31,Sehat / Layak Kredit
+UMKM-0128,Kuliner / F&B,25.77,10.17,6.68,0.53,39.15,12,Sehat / Layak Kredit
+UMKM-0129,Ritel & Perdagangan,105.56,55.17,23.84,13.45,178.01,54,Sehat / Layak Kredit
+UMKM-0130,Ritel & Perdagangan,110.68,58.99,19.55,25.89,280.72,97,Berisiko Likuiditas
+UMKM-0131,Ritel & Perdagangan,82.86,54.49,19.54,22.07,324.94,106,Berisiko Likuiditas
+UMKM-0132,Ritel & Perdagangan,63.1,37.96,18.4,3.63,137.98,64,Berisiko Likuiditas
+UMKM-0133,Kuliner / F&B,22.59,12.15,5.31,0.94,60.06,7,Sehat / Layak Kredit
+UMKM-0134,Manufaktur Ringan,73.04,35.43,16.96,14.47,122.35,31,Sehat / Layak Kredit
+UMKM-0135,Kuliner / F&B,55.91,33.17,8.93,4.65,50.49,38,Sehat / Layak Kredit
+UMKM-0136,Kuliner / F&B,60.49,35.14,13.49,11.69,105.99,75,Sehat / Layak Kredit
+UMKM-0137,Jasa & Kreatif,23.36,11.36,5.53,1.06,32.35,92,Sehat / Layak Kredit
+UMKM-0138,Manufaktur Ringan,45.98,24.36,11.86,6.91,53.97,110,Berisiko Likuiditas
+UMKM-0139,Manufaktur Ringan,38.62,22.51,6.43,0.79,44.69,31,Sehat / Layak Kredit
+UMKM-0140,Ritel & Perdagangan,90.87,45.7,22.37,5.92,250.61,51,Sehat / Layak Kredit
+UMKM-0141,Ritel & Perdagangan,118.28,73.06,20.05,12.17,157.8,96,Sehat / Layak Kredit
+UMKM-0142,Jasa & Kreatif,23.64,12.28,4.09,1.63,12.71,32,Sehat / Layak Kredit
+UMKM-0143,Manufaktur Ringan,64.06,33.16,16.29,11.12,130.22,115,Berisiko Likuiditas
+UMKM-0144,Ritel & Perdagangan,82.16,43.89,13.89,22.77,269.34,34,Berisiko Likuiditas
+UMKM-0145,Kuliner / F&B,59.15,28.27,15.86,18.54,190.23,9,Berisiko Likuiditas
+UMKM-0146,Jasa & Kreatif,11.76,3.72,2.08,2.57,5.5,56,Sehat / Layak Kredit
+UMKM-0147,Kuliner / F&B,40.46,23.72,9.27,9.45,124.58,90,Berisiko Likuiditas
+UMKM-0148,Jasa & Kreatif,65.62,32.75,13.36,14.25,72.1,97,Sehat / Layak Kredit
+UMKM-0149,Kuliner / F&B,12.95,6.6,3.34,3.53,12.88,21,Berisiko Likuiditas
+UMKM-0150,Ritel & Perdagangan,65.57,45.66,17.76,7.6,96.04,4,Berisiko Likuiditas
+UMKM-0151,Ritel & Perdagangan,19.11,13.05,3.73,4.78,35.62,55,Berisiko Likuiditas
+UMKM-0152,Kuliner / F&B,62.06,34.08,10.08,17.33,123.81,112,Berisiko Likuiditas
+UMKM-0153,Ritel & Perdagangan,36.85,22.36,8.18,8.84,103.44,27,Berisiko Likuiditas
+UMKM-0154,Kuliner / F&B,15.94,9.09,4.74,2.76,18.21,89,Berisiko Likuiditas
+UMKM-0155,Jasa & Kreatif,63.47,25.95,17.16,10.43,42.55,39,Sehat / Layak Kredit
+UMKM-0156,Jasa & Kreatif,63.93,19.94,9.06,3.35,103.85,8,Sehat / Layak Kredit
+UMKM-0157,Jasa & Kreatif,26.3,11.57,5.76,4.94,67.49,87,Sehat / Layak Kredit
+UMKM-0158,Ritel & Perdagangan,77.27,39.43,12.87,18.45,59.44,38,Berisiko Likuiditas
+UMKM-0159,Jasa & Kreatif,14.44,7.24,3.03,4.24,39.07,106,Berisiko Likuiditas
+UMKM-0160,Ritel & Perdagangan,72.13,46.6,20.91,17.1,103.51,38,Berisiko Likuiditas
+UMKM-0161,Ritel & Perdagangan,34.44,23.6,9.49,10.54,45.75,75,Berisiko Likuiditas
+UMKM-0162,Jasa & Kreatif,16.93,4.61,4.34,2.77,30.43,44,Sehat / Layak Kredit
+UMKM-0163,Ritel & Perdagangan,24.11,12.47,3.38,7.47,14.35,14,Berisiko Likuiditas
+UMKM-0164,Ritel & Perdagangan,25.99,18.24,4.21,7.92,57.5,49,Sehat / Layak Kredit
+UMKM-0165,Kuliner / F&B,62.62,34.29,15.17,15.36,175.01,82,Berisiko Likuiditas
+UMKM-0166,Manufaktur Ringan,38.73,21.79,6.79,12.25,136.28,49,Sehat / Layak Kredit
+UMKM-0167,Kuliner / F&B,41.53,25.74,9.51,6.51,62.94,81,Berisiko Likuiditas
+UMKM-0168,Jasa & Kreatif,29.33,15.47,8.66,8.88,65.2,96,Berisiko Likuiditas
+UMKM-0169,Kuliner / F&B,33.94,16.18,8.25,7.18,52.4,110,Berisiko Likuiditas
+UMKM-0170,Kuliner / F&B,12.39,6.55,2.41,2.91,9.37,17,Berisiko Likuiditas
+UMKM-0171,Jasa & Kreatif,45.0,20.18,11.61,7.71,72.59,110,Sehat / Layak Kredit
+UMKM-0172,Kuliner / F&B,9.39,5.46,1.35,2.64,20.17,34,Sehat / Layak Kredit
+UMKM-0173,Manufaktur Ringan,25.25,11.42,3.75,0.95,11.43,110,Sehat / Layak Kredit
+UMKM-0174,Ritel & Perdagangan,119.84,85.87,31.51,16.72,244.32,7,Berisiko Likuiditas
+UMKM-0175,Jasa & Kreatif,10.22,3.99,1.92,2.8,23.3,39,Berisiko Likuiditas
+UMKM-0176,Kuliner / F&B,9.02,5.56,1.88,1.16,22.11,14,Berisiko Likuiditas
+UMKM-0177,Manufaktur Ringan,79.85,40.69,18.7,25.11,267.37,90,Berisiko Likuiditas
+UMKM-0178,Ritel & Perdagangan,88.61,47.56,26.46,7.25,270.95,65,Berisiko Likuiditas
+UMKM-0179,Kuliner / F&B,55.35,19.71,8.16,7.14,24.74,5,Sehat / Layak Kredit
+UMKM-0180,Jasa & Kreatif,62.05,27.24,10.83,10.59,113.48,115,Berisiko Likuiditas
+UMKM-0181,Kuliner / F&B,30.59,16.75,7.69,1.77,77.74,104,Sehat / Layak Kredit
+UMKM-0182,Ritel & Perdagangan,104.74,53.17,29.66,28.98,215.41,58,Berisiko Likuiditas
+UMKM-0183,Kuliner / F&B,15.38,9.02,4.5,4.26,52.41,42,Berisiko Likuiditas
+UMKM-0184,Manufaktur Ringan,75.14,38.68,13.56,0.87,139.02,50,Sehat / Layak Kredit
+UMKM-0185,Ritel & Perdagangan,24.73,13.56,6.17,0.83,63.09,42,Sehat / Layak Kredit
+UMKM-0186,Manufaktur Ringan,58.71,38.66,13.59,12.64,141.26,79,Berisiko Likuiditas
+UMKM-0187,Kuliner / F&B,58.08,32.48,14.25,15.9,195.1,43,Berisiko Likuiditas
+UMKM-0188,Kuliner / F&B,21.61,12.94,3.39,4.9,24.39,7,Berisiko Likuiditas
+UMKM-0189,Manufaktur Ringan,85.39,39.0,23.24,4.27,104.54,32,Sehat / Layak Kredit
+UMKM-0190,Manufaktur Ringan,20.08,11.6,5.24,1.81,21.64,15,Berisiko Likuiditas
+UMKM-0191,Ritel & Perdagangan,132.74,84.82,24.1,27.42,295.31,37,Berisiko Likuiditas
+UMKM-0192,Kuliner / F&B,24.15,7.86,5.05,6.53,33.77,81,Berisiko Likuiditas
+UMKM-0193,Manufaktur Ringan,27.69,18.43,6.92,0.86,38.6,19,Berisiko Likuiditas
+UMKM-0194,Jasa & Kreatif,56.06,21.98,8.37,1.86,98.95,16,Sehat / Layak Kredit
+UMKM-0195,Manufaktur Ringan,92.67,57.68,14.9,22.71,63.97,13,Berisiko Likuiditas
+UMKM-0196,Jasa & Kreatif,34.17,16.94,6.16,0.35,24.88,100,Sehat / Layak Kredit
+UMKM-0197,Manufaktur Ringan,51.96,28.78,8.63,13.32,132.49,118,Berisiko Likuiditas
+UMKM-0198,Manufaktur Ringan,77.96,39.21,12.55,21.76,249.48,58,Berisiko Likuiditas
+UMKM-0199,Ritel & Perdagangan,128.23,75.96,31.05,17.09,173.15,5,Berisiko Likuiditas
+UMKM-0200,Kuliner / F&B,26.28,14.12,6.82,1.9,71.2,26,Sehat / Layak Kredit
+UMKM-0201,Ritel & Perdagangan,118.72,71.72,35.01,8.02,357.91,55,Berisiko Likuiditas
+UMKM-0202,Kuliner / F&B,33.86,16.22,4.84,8.7,43.24,26,Berisiko Likuiditas
+UMKM-0203,Manufaktur Ringan,66.25,41.95,14.38,3.07,57.2,110,Berisiko Likuiditas
+UMKM-0204,Kuliner / F&B,39.83,15.44,6.6,8.44,47.1,4,Sehat / Layak Kredit
+UMKM-0205,Jasa & Kreatif,30.17,11.66,4.28,0.98,29.41,112,Sehat / Layak Kredit
+UMKM-0206,Manufaktur Ringan,74.14,44.57,19.36,22.64,279.85,13,Berisiko Likuiditas
+UMKM-0207,Ritel & Perdagangan,27.59,15.26,8.22,1.49,51.11,88,Sehat / Layak Kredit
+UMKM-0208,Kuliner / F&B,27.72,15.32,8.06,0.9,52.19,107,Sehat / Layak Kredit
+UMKM-0209,Kuliner / F&B,9.89,3.4,2.01,0.51,13.3,48,Sehat / Layak Kredit
+UMKM-0210,Jasa & Kreatif,63.39,16.63,15.67,19.33,49.58,8,Berisiko Likuiditas
+UMKM-0211,Ritel & Perdagangan,88.99,56.5,16.71,26.69,334.4,94,Berisiko Likuiditas
+UMKM-0212,Jasa & Kreatif,32.06,15.85,4.9,9.21,65.55,60,Berisiko Likuiditas
+UMKM-0213,Jasa & Kreatif,41.26,10.82,6.86,6.02,64.04,14,Sehat / Layak Kredit
+UMKM-0214,Kuliner / F&B,17.09,9.94,2.99,5.34,28.81,10,Berisiko Likuiditas
+UMKM-0215,Manufaktur Ringan,52.52,24.16,8.71,0.86,84.14,39,Sehat / Layak Kredit
+UMKM-0216,Manufaktur Ringan,93.11,55.83,16.01,20.57,74.79,65,Berisiko Likuiditas
+UMKM-0217,Kuliner / F&B,55.91,20.81,16.42,7.77,137.44,39,Sehat / Layak Kredit
+UMKM-0218,Kuliner / F&B,29.15,17.96,4.27,8.13,69.16,38,Berisiko Likuiditas
+UMKM-0219,Kuliner / F&B,30.54,15.33,7.2,7.81,75.84,117,Berisiko Likuiditas
+UMKM-0220,Ritel & Perdagangan,124.48,68.01,29.83,25.62,336.56,101,Berisiko Likuiditas
+UMKM-0221,Jasa & Kreatif,36.35,15.65,8.77,4.56,60.47,39,Sehat / Layak Kredit
+UMKM-0222,Manufaktur Ringan,56.92,28.85,15.9,8.43,111.3,91,Sehat / Layak Kredit
+UMKM-0223,Jasa & Kreatif,16.19,7.21,3.08,2.16,38.45,7,Sehat / Layak Kredit
+UMKM-0224,Kuliner / F&B,52.09,18.71,15.38,7.85,53.87,69,Sehat / Layak Kredit
+UMKM-0225,Ritel & Perdagangan,54.71,32.76,13.52,3.02,93.84,10,Sehat / Layak Kredit
+UMKM-0226,Ritel & Perdagangan,99.81,53.57,16.65,2.13,197.92,103,Sehat / Layak Kredit
+UMKM-0227,Ritel & Perdagangan,108.81,71.29,23.0,30.24,276.28,63,Berisiko Likuiditas
+UMKM-0228,Kuliner / F&B,64.24,22.93,11.37,1.67,88.34,37,Sehat / Layak Kredit
+UMKM-0229,Ritel & Perdagangan,127.07,72.37,28.1,2.91,106.5,55,Sehat / Layak Kredit
+UMKM-0230,Ritel & Perdagangan,97.32,49.03,18.66,30.33,223.71,58,Berisiko Likuiditas
+UMKM-0231,Ritel & Perdagangan,73.66,47.64,11.96,1.42,91.1,82,Sehat / Layak Kredit
+UMKM-0232,Manufaktur Ringan,74.97,36.54,12.76,17.73,70.57,104,Berisiko Likuiditas
+UMKM-0233,Manufaktur Ringan,33.29,20.28,9.12,10.08,101.91,116,Berisiko Likuiditas
+UMKM-0234,Kuliner / F&B,55.36,32.07,14.56,2.49,142.79,70,Sehat / Layak Kredit
+UMKM-0235,Jasa & Kreatif,24.02,10.75,4.88,5.09,18.84,94,Sehat / Layak Kredit
+UMKM-0236,Kuliner / F&B,42.48,17.65,11.84,13.51,119.63,119,Berisiko Likuiditas
+UMKM-0237,Ritel & Perdagangan,103.61,71.83,21.21,11.54,265.22,72,Berisiko Likuiditas
+UMKM-0238,Manufaktur Ringan,85.84,44.89,23.95,10.86,116.44,73,Berisiko Likuiditas
+UMKM-0239,Kuliner / F&B,26.5,11.39,5.39,5.98,39.3,91,Sehat / Layak Kredit
+UMKM-0240,Ritel & Perdagangan,80.48,48.11,11.46,15.45,81.66,80,Berisiko Likuiditas
+UMKM-0241,Ritel & Perdagangan,70.62,41.21,19.64,12.07,145.08,119,Berisiko Likuiditas
+UMKM-0242,Jasa & Kreatif,17.08,5.03,3.83,1.47,20.48,45,Sehat / Layak Kredit
+UMKM-0243,Jasa & Kreatif,62.84,29.25,18.4,0.98,56.79,82,Sehat / Layak Kredit
+UMKM-0244,Jasa & Kreatif,68.37,22.09,19.71,1.96,144.84,88,Sehat / Layak Kredit
+UMKM-0245,Kuliner / F&B,17.48,8.83,3.91,3.81,54.55,30,Berisiko Likuiditas
+UMKM-0246,Ritel & Perdagangan,52.36,33.21,13.33,4.95,92.65,91,Berisiko Likuiditas
+UMKM-0247,Ritel & Perdagangan,29.79,20.53,7.98,2.0,44.43,115,Berisiko Likuiditas
+UMKM-0248,Ritel & Perdagangan,45.79,32.6,9.95,11.9,119.55,47,Berisiko Likuiditas
+UMKM-0249,Ritel & Perdagangan,129.17,81.68,35.01,36.7,193.49,11,Berisiko Likuiditas
+UMKM-0250,Jasa & Kreatif,21.36,7.65,6.09,5.31,42.18,93,Berisiko Likuiditas
+UMKM-0251,Jasa & Kreatif,27.86,13.84,5.79,6.04,22.51,38,Berisiko Likuiditas
+UMKM-0252,Kuliner / F&B,32.16,11.77,5.71,8.99,52.18,23,Berisiko Likuiditas
+UMKM-0253,Kuliner / F&B,9.35,4.79,2.22,1.68,11.06,80,Berisiko Likuiditas
+UMKM-0254,Ritel & Perdagangan,22.01,11.69,4.05,4.29,51.28,44,Sehat / Layak Kredit
+UMKM-0255,Ritel & Perdagangan,101.11,65.96,30.19,5.04,91.27,92,Sehat / Layak Kredit
+UMKM-0256,Kuliner / F&B,59.61,32.89,10.87,12.52,131.0,75,Berisiko Likuiditas
+UMKM-0257,Kuliner / F&B,20.92,8.92,3.16,3.58,12.47,7,Sehat / Layak Kredit
+UMKM-0258,Kuliner / F&B,44.49,17.86,10.45,9.83,48.42,60,Sehat / Layak Kredit
+UMKM-0259,Kuliner / F&B,46.16,28.54,11.35,8.44,131.4,32,Berisiko Likuiditas
+UMKM-0260,Kuliner / F&B,41.09,14.24,12.07,8.5,97.09,57,Berisiko Likuiditas
+UMKM-0261,Ritel & Perdagangan,26.6,15.94,6.94,3.13,65.76,86,Berisiko Likuiditas
+UMKM-0262,Ritel & Perdagangan,60.9,32.06,18.02,0.99,139.82,110,Sehat / Layak Kredit
+UMKM-0263,Kuliner / F&B,46.28,16.1,8.38,11.77,112.65,119,Berisiko Likuiditas
+UMKM-0264,Jasa & Kreatif,60.83,28.14,8.87,6.32,59.06,68,Sehat / Layak Kredit
+UMKM-0265,Ritel & Perdagangan,56.56,31.25,12.53,15.04,83.0,28,Berisiko Likuiditas
+UMKM-0266,Ritel & Perdagangan,76.88,53.99,16.88,24.41,292.43,108,Berisiko Likuiditas
+UMKM-0267,Ritel & Perdagangan,62.66,38.77,15.07,13.72,144.86,80,Berisiko Likuiditas
+UMKM-0268,Jasa & Kreatif,61.35,20.95,9.38,8.28,42.6,4,Sehat / Layak Kredit
+UMKM-0269,Kuliner / F&B,62.57,30.78,18.1,11.78,120.72,35,Berisiko Likuiditas
+UMKM-0270,Manufaktur Ringan,56.53,33.32,14.83,3.63,106.53,43,Sehat / Layak Kredit
+UMKM-0271,Jasa & Kreatif,53.31,15.27,11.54,8.9,45.51,47,Sehat / Layak Kredit
+UMKM-0272,Ritel & Perdagangan,130.9,77.91,24.86,21.85,233.61,62,Berisiko Likuiditas
+UMKM-0273,Manufaktur Ringan,20.02,9.09,4.73,2.46,28.01,7,Sehat / Layak Kredit
+UMKM-0274,Jasa & Kreatif,39.89,10.67,11.93,1.11,62.02,75,Sehat / Layak Kredit
+UMKM-0275,Ritel & Perdagangan,35.48,18.32,9.41,3.27,34.58,18,Sehat / Layak Kredit
+UMKM-0276,Kuliner / F&B,37.04,22.93,10.01,7.43,60.08,54,Berisiko Likuiditas
+UMKM-0277,Jasa & Kreatif,65.12,30.43,17.37,8.82,141.37,101,Sehat / Layak Kredit
+UMKM-0278,Ritel & Perdagangan,64.7,44.13,16.65,16.08,48.57,4,Sehat / Layak Kredit
+UMKM-0279,Kuliner / F&B,31.86,17.75,7.43,7.04,37.06,7,Berisiko Likuiditas
+UMKM-0280,Kuliner / F&B,8.69,3.41,2.57,2.25,27.84,38,Berisiko Likuiditas
+UMKM-0281,Ritel & Perdagangan,46.9,30.12,10.31,4.34,46.24,70,Berisiko Likuiditas
+UMKM-0282,Manufaktur Ringan,38.26,22.95,10.32,7.67,126.62,44,Berisiko Likuiditas
+UMKM-0283,Jasa & Kreatif,67.99,36.48,18.08,7.33,160.64,62,Sehat / Layak Kredit
+UMKM-0284,Kuliner / F&B,23.92,14.33,4.32,6.03,73.86,36,Berisiko Likuiditas
+UMKM-0285,Ritel & Perdagangan,69.01,37.95,19.48,10.33,214.06,71,Berisiko Likuiditas
+UMKM-0286,Jasa & Kreatif,43.29,19.66,6.35,1.57,73.84,111,Sehat / Layak Kredit
+UMKM-0287,Jasa & Kreatif,16.85,4.39,3.73,2.19,20.0,102,Sehat / Layak Kredit
+UMKM-0288,Kuliner / F&B,52.16,27.04,8.85,3.34,34.73,96,Sehat / Layak Kredit
+UMKM-0289,Manufaktur Ringan,25.15,13.77,3.85,4.26,70.17,10,Sehat / Layak Kredit
+UMKM-0290,Jasa & Kreatif,50.6,18.45,8.75,2.41,70.58,80,Sehat / Layak Kredit
+UMKM-0291,Kuliner / F&B,62.71,29.06,17.77,6.89,51.74,93,Sehat / Layak Kredit
+UMKM-0292,Manufaktur Ringan,65.14,38.04,16.92,17.04,180.27,13,Berisiko Likuiditas
+UMKM-0293,Kuliner / F&B,14.32,7.15,2.22,1.81,24.54,91,Sehat / Layak Kredit
+UMKM-0294,Kuliner / F&B,23.61,14.13,5.86,3.87,15.2,23,Berisiko Likuiditas
+UMKM-0295,Kuliner / F&B,54.51,31.53,15.01,16.07,83.37,15,Berisiko Likuiditas
+UMKM-0296,Kuliner / F&B,63.77,34.72,14.62,4.21,40.49,88,Sehat / Layak Kredit
+UMKM-0297,Jasa & Kreatif,27.51,11.33,7.06,1.2,50.69,54,Sehat / Layak Kredit
+UMKM-0298,Jasa & Kreatif,23.88,9.59,6.56,5.66,47.38,63,Berisiko Likuiditas
+UMKM-0299,Jasa & Kreatif,49.78,14.03,8.18,1.94,54.91,27,Sehat / Layak Kredit
+UMKM-0300,Jasa & Kreatif,20.4,7.92,2.89,1.76,34.02,67,Sehat / Layak Kredit
+UMKM-0301,Kuliner / F&B,19.06,11.13,4.67,2.03,49.08,48,Sehat / Layak Kredit
+UMKM-0302,Ritel & Perdagangan,37.56,21.72,9.97,6.83,23.7,92,Berisiko Likuiditas
+UMKM-0303,Manufaktur Ringan,82.45,37.31,21.43,20.22,202.71,18,Berisiko Likuiditas
+UMKM-0304,Kuliner / F&B,25.42,14.82,7.61,3.16,48.65,22,Berisiko Likuiditas
+UMKM-0305,Jasa & Kreatif,24.12,7.03,5.94,0.26,14.78,76,Sehat / Layak Kredit
+UMKM-0306,Ritel & Perdagangan,57.66,38.9,8.93,11.09,117.53,16,Berisiko Likuiditas
+UMKM-0307,Jasa & Kreatif,16.77,5.33,4.23,0.44,20.11,32,Sehat / Layak Kredit
+UMKM-0308,Jasa & Kreatif,27.54,13.7,6.05,0.93,15.92,111,Sehat / Layak Kredit
+UMKM-0309,Jasa & Kreatif,73.83,23.11,20.08,12.65,93.98,96,Sehat / Layak Kredit
+UMKM-0310,Kuliner / F&B,32.74,11.35,5.74,6.4,64.21,77,Sehat / Layak Kredit
+UMKM-0311,Jasa & Kreatif,29.46,8.9,7.13,4.83,23.3,17,Sehat / Layak Kredit
+UMKM-0312,Ritel & Perdagangan,115.78,67.67,26.8,22.25,132.47,63,Berisiko Likuiditas
+UMKM-0313,Manufaktur Ringan,32.4,19.8,7.57,6.21,88.09,111,Berisiko Likuiditas
+UMKM-0314,Jasa & Kreatif,13.65,6.9,2.4,1.73,21.39,86,Sehat / Layak Kredit
+UMKM-0315,Jasa & Kreatif,39.78,15.71,6.42,1.39,63.76,116,Sehat / Layak Kredit
+UMKM-0316,Manufaktur Ringan,78.52,35.46,11.71,6.27,52.42,59,Berisiko Likuiditas
+UMKM-0317,Jasa & Kreatif,52.7,28.3,7.96,1.46,53.5,94,Sehat / Layak Kredit
+UMKM-0318,Kuliner / F&B,23.71,13.19,7.02,2.97,42.74,91,Berisiko Likuiditas
+UMKM-0319,Jasa & Kreatif,14.25,5.65,2.07,0.42,26.28,59,Sehat / Layak Kredit
+UMKM-0320,Kuliner / F&B,25.97,14.32,3.99,2.17,55.79,77,Sehat / Layak Kredit
+UMKM-0321,Manufaktur Ringan,62.01,41.27,9.2,8.67,80.1,59,Berisiko Likuiditas
+UMKM-0322,Ritel & Perdagangan,132.55,70.5,33.94,9.18,179.63,117,Sehat / Layak Kredit
+UMKM-0323,Manufaktur Ringan,65.64,34.81,10.39,3.73,61.33,108,Sehat / Layak Kredit
+UMKM-0324,Kuliner / F&B,46.97,22.71,13.94,3.78,71.62,45,Sehat / Layak Kredit
+UMKM-0325,Kuliner / F&B,48.35,23.36,7.4,7.35,76.43,87,Sehat / Layak Kredit
+UMKM-0326,Kuliner / F&B,45.86,17.65,7.14,12.71,72.54,41,Berisiko Likuiditas
+UMKM-0327,Ritel & Perdagangan,22.47,13.77,6.04,3.42,17.44,65,Berisiko Likuiditas
+UMKM-0328,Ritel & Perdagangan,55.77,38.59,12.67,13.67,180.95,17,Berisiko Likuiditas
+UMKM-0329,Kuliner / F&B,58.04,33.89,16.21,4.88,104.93,60,Berisiko Likuiditas
+UMKM-0330,Jasa & Kreatif,46.27,19.24,7.17,5.39,45.13,44,Sehat / Layak Kredit
+UMKM-0331,Ritel & Perdagangan,27.66,17.83,7.51,3.54,82.29,53,Berisiko Likuiditas
+UMKM-0332,Kuliner / F&B,18.64,6.49,3.67,4.56,20.63,74,Sehat / Layak Kredit
+UMKM-0333,Jasa & Kreatif,35.74,18.75,8.05,2.11,75.69,14,Sehat / Layak Kredit
+UMKM-0334,Kuliner / F&B,42.97,18.43,12.18,2.68,68.93,94,Sehat / Layak Kredit
+UMKM-0335,Kuliner / F&B,18.5,10.88,4.53,1.06,30.91,72,Sehat / Layak Kredit
+UMKM-0336,Manufaktur Ringan,84.27,40.2,21.77,9.19,246.67,111,Sehat / Layak Kredit
+UMKM-0337,Manufaktur Ringan,70.09,41.77,11.67,19.86,134.85,29,Berisiko Likuiditas
+UMKM-0338,Jasa & Kreatif,16.05,4.15,4.36,1.2,16.5,101,Berisiko Likuiditas
+UMKM-0339,Kuliner / F&B,56.92,32.2,12.89,13.1,87.96,13,Berisiko Likuiditas
+UMKM-0340,Manufaktur Ringan,68.88,35.97,12.45,18.18,209.89,32,Berisiko Likuiditas
+UMKM-0341,Kuliner / F&B,48.58,27.58,7.58,4.1,39.72,43,Sehat / Layak Kredit
+UMKM-0342,Jasa & Kreatif,22.43,9.74,4.7,4.24,51.19,110,Sehat / Layak Kredit
+UMKM-0343,Ritel & Perdagangan,132.49,84.73,21.23,29.1,208.37,42,Berisiko Likuiditas
+UMKM-0344,Kuliner / F&B,46.86,17.34,11.47,14.88,35.42,65,Berisiko Likuiditas
+UMKM-0345,Kuliner / F&B,57.38,22.07,11.34,1.79,99.02,55,Sehat / Layak Kredit
+UMKM-0346,Jasa & Kreatif,70.99,36.3,18.64,18.06,184.58,84,Berisiko Likuiditas
+UMKM-0347,Jasa & Kreatif,66.82,16.71,11.16,8.74,62.26,16,Sehat / Layak Kredit
+UMKM-0348,Manufaktur Ringan,61.0,32.79,18.07,2.7,97.77,27,Berisiko Likuiditas
+UMKM-0349,Ritel & Perdagangan,18.26,13.01,2.93,4.19,68.87,5,Berisiko Likuiditas
+UMKM-0350,Jasa & Kreatif,62.32,15.92,18.33,14.66,72.57,21,Sehat / Layak Kredit
+UMKM-0351,Manufaktur Ringan,28.44,17.4,6.44,1.14,32.51,66,Sehat / Layak Kredit
+UMKM-0352,Ritel & Perdagangan,49.06,33.43,7.45,3.93,121.78,43,Sehat / Layak Kredit
+UMKM-0353,Kuliner / F&B,59.47,34.24,14.68,11.53,192.7,57,Berisiko Likuiditas
+UMKM-0354,Ritel & Perdagangan,115.58,65.04,24.12,10.75,288.6,87,Sehat / Layak Kredit
+UMKM-0355,Ritel & Perdagangan,22.64,15.46,5.34,1.03,19.04,63,Berisiko Likuiditas
+UMKM-0356,Kuliner / F&B,57.51,19.52,16.85,1.02,97.73,42,Sehat / Layak Kredit
+UMKM-0357,Kuliner / F&B,32.77,18.09,7.74,9.39,66.42,106,Berisiko Likuiditas
+UMKM-0358,Manufaktur Ringan,53.39,33.71,12.94,11.73,57.32,6,Sehat / Layak Kredit
+UMKM-0359,Ritel & Perdagangan,73.52,47.31,21.47,14.42,229.33,3,Berisiko Likuiditas
+UMKM-0360,Kuliner / F&B,31.2,18.33,4.38,0.7,55.06,29,Sehat / Layak Kredit
+UMKM-0361,Kuliner / F&B,23.78,14.54,4.59,3.79,26.79,37,Berisiko Likuiditas
+UMKM-0362,Ritel & Perdagangan,71.91,45.3,16.25,19.76,60.46,10,Berisiko Likuiditas
+UMKM-0363,Kuliner / F&B,14.16,5.97,3.8,2.65,25.92,109,Sehat / Layak Kredit
+UMKM-0364,Kuliner / F&B,23.84,13.47,4.42,6.29,51.78,61,Berisiko Likuiditas
+UMKM-0365,Ritel & Perdagangan,119.91,72.97,30.26,38.1,138.69,48,Berisiko Likuiditas
+UMKM-0366,Kuliner / F&B,30.22,16.29,8.5,6.59,42.32,63,Berisiko Likuiditas
+UMKM-0367,Kuliner / F&B,54.96,33.33,14.92,0.58,119.42,89,Sehat / Layak Kredit
+UMKM-0368,Jasa & Kreatif,63.92,16.76,17.86,5.73,102.06,35,Sehat / Layak Kredit
+UMKM-0369,Ritel & Perdagangan,59.29,31.22,12.27,14.4,46.65,117,Berisiko Likuiditas
+UMKM-0370,Kuliner / F&B,61.68,32.11,15.33,7.54,127.64,12,Sehat / Layak Kredit
+UMKM-0371,Ritel & Perdagangan,31.66,16.64,5.21,2.0,58.43,119,Sehat / Layak Kredit
+UMKM-0372,Manufaktur Ringan,24.98,14.31,4.07,0.34,34.14,37,Sehat / Layak Kredit
+UMKM-0373,Ritel & Perdagangan,25.13,14.77,7.18,6.55,34.96,27,Berisiko Likuiditas
+UMKM-0374,Jasa & Kreatif,52.4,26.39,13.14,7.51,120.03,75,Sehat / Layak Kredit
+UMKM-0375,Kuliner / F&B,52.97,24.04,14.18,14.03,161.29,81,Berisiko Likuiditas
+UMKM-0376,Jasa & Kreatif,16.43,8.49,2.33,2.05,8.75,35,Sehat / Layak Kredit
+UMKM-0377,Ritel & Perdagangan,76.4,40.98,18.59,1.82,172.48,49,Sehat / Layak Kredit
+UMKM-0378,Kuliner / F&B,9.45,4.85,2.29,1.09,6.65,13,Sehat / Layak Kredit
+UMKM-0379,Kuliner / F&B,46.6,23.38,9.24,3.61,125.55,67,Berisiko Likuiditas
+UMKM-0380,Kuliner / F&B,17.54,10.73,3.1,5.49,41.39,47,Berisiko Likuiditas
+UMKM-0381,Ritel & Perdagangan,19.68,9.97,3.98,1.17,10.1,61,Sehat / Layak Kredit
+UMKM-0382,Kuliner / F&B,35.81,12.86,9.8,4.47,45.77,37,Sehat / Layak Kredit
+UMKM-0383,Manufaktur Ringan,65.22,41.75,19.4,6.48,229.08,118,Berisiko Likuiditas
+UMKM-0384,Kuliner / F&B,63.33,34.96,18.8,10.02,136.72,111,Berisiko Likuiditas
+UMKM-0385,Jasa & Kreatif,64.19,24.53,12.09,5.8,49.39,115,Sehat / Layak Kredit
+UMKM-0386,Ritel & Perdagangan,96.29,53.12,26.28,17.23,104.28,65,Berisiko Likuiditas
+UMKM-0387,Kuliner / F&B,33.31,16.92,7.27,4.48,99.83,84,Sehat / Layak Kredit
+UMKM-0388,Ritel & Perdagangan,83.33,53.04,14.35,11.04,56.03,19,Berisiko Likuiditas
+UMKM-0389,Jasa & Kreatif,68.95,19.98,16.2,13.5,80.73,49,Sehat / Layak Kredit
+UMKM-0390,Manufaktur Ringan,29.8,18.83,4.77,7.63,43.71,48,Berisiko Likuiditas
+UMKM-0391,Kuliner / F&B,63.27,38.26,14.05,2.47,152.75,72,Berisiko Likuiditas
+UMKM-0392,Ritel & Perdagangan,60.04,33.79,10.36,14.78,101.42,77,Berisiko Likuiditas
+UMKM-0393,Manufaktur Ringan,47.17,29.1,13.35,7.14,93.53,49,Sehat / Layak Kredit
+UMKM-0394,Jasa & Kreatif,47.28,25.38,8.14,2.07,109.49,83,Sehat / Layak Kredit
+UMKM-0395,Jasa & Kreatif,29.4,9.47,5.58,2.63,12.19,49,Berisiko Likuiditas
+UMKM-0396,Ritel & Perdagangan,126.17,63.62,27.29,28.16,320.99,56,Berisiko Likuiditas
+UMKM-0397,Ritel & Perdagangan,90.91,58.34,24.65,10.31,254.32,32,Berisiko Likuiditas
+UMKM-0398,Manufaktur Ringan,20.66,14.04,5.13,5.51,35.89,9,Berisiko Likuiditas
+UMKM-0399,Kuliner / F&B,27.48,14.01,4.15,0.32,61.31,62,Sehat / Layak Kredit
+UMKM-0400,Jasa & Kreatif,59.8,30.13,14.24,2.24,93.88,48,Sehat / Layak Kredit
+UMKM-0401,Kuliner / F&B,47.18,15.44,8.92,8.5,79.95,79,Sehat / Layak Kredit
+UMKM-0402,Manufaktur Ringan,25.42,17.02,5.68,2.61,20.83,36,Berisiko Likuiditas
+UMKM-0403,Jasa & Kreatif,55.96,14.83,8.49,7.55,44.96,36,Sehat / Layak Kredit
+UMKM-0404,Kuliner / F&B,53.8,32.21,11.02,15.65,90.22,55,Berisiko Likuiditas
+UMKM-0405,Manufaktur Ringan,61.17,30.61,8.89,4.68,79.82,27,Sehat / Layak Kredit
+UMKM-0406,Kuliner / F&B,58.65,27.62,12.43,11.24,123.7,54,Sehat / Layak Kredit
+UMKM-0407,Ritel & Perdagangan,78.15,47.04,13.88,8.13,99.5,32,Sehat / Layak Kredit
+UMKM-0408,Ritel & Perdagangan,32.15,21.56,5.9,5.27,46.62,84,Berisiko Likuiditas
+UMKM-0409,Jasa & Kreatif,56.91,18.86,11.63,2.38,37.74,95,Sehat / Layak Kredit
+UMKM-0410,Kuliner / F&B,23.74,12.63,3.56,6.41,13.81,71,Berisiko Likuiditas
+UMKM-0411,Manufaktur Ringan,26.2,17.4,7.13,1.32,57.86,36,Berisiko Likuiditas
+UMKM-0412,Kuliner / F&B,52.97,31.12,11.09,15.47,97.72,78,Sehat / Layak Kredit
+UMKM-0413,Jasa & Kreatif,17.54,4.61,4.04,5.23,42.31,57,Berisiko Likuiditas
+UMKM-0414,Kuliner / F&B,17.52,9.35,4.32,5.42,53.59,19,Berisiko Likuiditas
+UMKM-0415,Jasa & Kreatif,71.36,23.6,15.42,14.75,188.11,19,Sehat / Layak Kredit
+UMKM-0416,Ritel & Perdagangan,129.82,79.2,27.16,19.72,152.02,80,Berisiko Likuiditas
+UMKM-0417,Jasa & Kreatif,10.19,5.17,1.73,1.85,15.8,4,Sehat / Layak Kredit
+UMKM-0418,Kuliner / F&B,45.47,20.99,12.77,3.5,95.6,47,Sehat / Layak Kredit
+UMKM-0419,Kuliner / F&B,30.5,18.28,4.88,7.27,104.26,46,Berisiko Likuiditas
+UMKM-0420,Ritel & Perdagangan,100.58,54.7,28.41,9.97,155.13,59,Sehat / Layak Kredit
+UMKM-0421,Jasa & Kreatif,60.83,25.13,9.49,13.58,62.73,104,Sehat / Layak Kredit
+UMKM-0422,Kuliner / F&B,9.1,3.25,1.88,1.48,11.72,19,Sehat / Layak Kredit
+UMKM-0423,Manufaktur Ringan,40.0,24.67,11.22,0.92,64.53,67,Berisiko Likuiditas
+UMKM-0424,Kuliner / F&B,52.12,28.76,11.64,16.29,54.65,55,Berisiko Likuiditas
+UMKM-0425,Kuliner / F&B,29.81,12.83,5.04,4.32,34.68,27,Berisiko Likuiditas
+UMKM-0426,Jasa & Kreatif,43.67,15.48,8.71,0.46,36.22,102,Sehat / Layak Kredit
+UMKM-0427,Ritel & Perdagangan,120.51,78.17,27.42,32.2,324.88,74,Berisiko Likuiditas
+UMKM-0428,Kuliner / F&B,16.68,9.84,4.23,5.01,44.83,79,Berisiko Likuiditas
+UMKM-0429,Jasa & Kreatif,40.8,10.91,11.96,12.33,101.27,98,Berisiko Likuiditas
+UMKM-0430,Jasa & Kreatif,51.9,21.71,13.72,3.82,106.14,73,Sehat / Layak Kredit
+UMKM-0431,Kuliner / F&B,43.48,24.11,10.11,2.42,108.17,106,Sehat / Layak Kredit
+UMKM-0432,Manufaktur Ringan,32.29,19.3,8.7,9.81,59.68,56,Berisiko Likuiditas
+UMKM-0433,Ritel & Perdagangan,121.82,79.88,18.27,6.78,65.34,54,Sehat / Layak Kredit
+UMKM-0434,Kuliner / F&B,10.54,4.69,1.98,2.59,15.07,23,Sehat / Layak Kredit
+UMKM-0435,Manufaktur Ringan,66.57,44.18,17.42,11.95,82.59,97,Berisiko Likuiditas
+UMKM-0436,Kuliner / F&B,17.45,7.92,3.03,0.44,34.7,114,Sehat / Layak Kredit
+UMKM-0437,Manufaktur Ringan,59.54,32.16,14.61,2.61,120.78,50,Sehat / Layak Kredit
+UMKM-0438,Ritel & Perdagangan,129.36,79.55,22.65,19.7,398.15,89,Berisiko Likuiditas
+UMKM-0439,Kuliner / F&B,43.47,26.71,7.41,11.12,146.26,100,Berisiko Likuiditas
+UMKM-0440,Jasa & Kreatif,35.69,19.13,10.52,4.7,105.7,96,Berisiko Likuiditas
+UMKM-0441,Jasa & Kreatif,26.08,11.53,6.43,1.58,43.75,88,Sehat / Layak Kredit
+UMKM-0442,Manufaktur Ringan,65.23,41.89,17.32,8.28,148.53,45,Berisiko Likuiditas
+UMKM-0443,Kuliner / F&B,54.06,20.18,12.02,14.09,61.85,29,Berisiko Likuiditas
+UMKM-0444,Kuliner / F&B,35.41,18.37,5.63,3.53,48.28,29,Sehat / Layak Kredit
+UMKM-0445,Manufaktur Ringan,57.1,32.43,12.39,11.82,48.89,96,Berisiko Likuiditas
+UMKM-0446,Manufaktur Ringan,91.32,53.22,18.0,23.21,125.39,86,Berisiko Likuiditas
+UMKM-0447,Ritel & Perdagangan,64.87,44.53,18.45,18.29,278.4,89,Berisiko Likuiditas
+UMKM-0448,Ritel & Perdagangan,41.5,21.11,6.05,2.67,92.88,111,Sehat / Layak Kredit
+UMKM-0449,Kuliner / F&B,32.59,17.46,7.5,4.64,45.77,117,Sehat / Layak Kredit
+UMKM-0450,Kuliner / F&B,28.12,16.54,8.2,8.06,59.58,6,Berisiko Likuiditas
+UMKM-0451,Jasa & Kreatif,67.78,28.02,11.71,6.04,66.71,114,Sehat / Layak Kredit
+UMKM-0452,Manufaktur Ringan,35.53,16.57,5.37,10.72,67.61,69,Berisiko Likuiditas
+UMKM-0453,Kuliner / F&B,55.12,18.43,14.13,13.78,75.19,6,Berisiko Likuiditas
+UMKM-0454,Kuliner / F&B,57.93,27.91,10.73,8.22,33.22,55,Sehat / Layak Kredit
+UMKM-0455,Jasa & Kreatif,10.0,3.75,2.24,0.27,21.42,9,Berisiko Likuiditas
+UMKM-0456,Kuliner / F&B,8.58,3.87,2.41,0.22,7.5,78,Sehat / Layak Kredit
+UMKM-0457,Kuliner / F&B,45.79,24.84,12.63,6.46,64.95,64,Berisiko Likuiditas
+UMKM-0458,Jasa & Kreatif,26.43,8.76,4.23,3.03,56.05,102,Sehat / Layak Kredit
+UMKM-0459,Manufaktur Ringan,76.57,41.38,17.96,16.46,62.73,33,Berisiko Likuiditas
+UMKM-0460,Jasa & Kreatif,11.34,3.75,2.53,1.06,17.78,88,Sehat / Layak Kredit
+UMKM-0461,Kuliner / F&B,42.29,17.3,10.75,10.37,34.47,67,Berisiko Likuiditas
+UMKM-0462,Jasa & Kreatif,21.19,11.48,4.49,1.26,19.34,41,Sehat / Layak Kredit
+UMKM-0463,Ritel & Perdagangan,125.52,81.94,32.21,34.78,207.73,43,Berisiko Likuiditas
+UMKM-0464,Kuliner / F&B,27.68,11.64,8.21,7.63,72.37,78,Berisiko Likuiditas
+UMKM-0465,Jasa & Kreatif,38.3,15.89,7.27,6.11,60.57,98,Berisiko Likuiditas
+UMKM-0466,Jasa & Kreatif,34.98,9.01,9.59,0.47,50.36,16,Sehat / Layak Kredit
+UMKM-0467,Manufaktur Ringan,27.31,15.8,6.01,6.25,60.31,42,Berisiko Likuiditas
+UMKM-0468,Kuliner / F&B,36.77,19.69,10.22,2.41,94.37,101,Sehat / Layak Kredit
+UMKM-0469,Manufaktur Ringan,37.0,24.13,9.97,8.14,101.91,4,Berisiko Likuiditas
+UMKM-0470,Manufaktur Ringan,70.45,44.61,12.69,14.35,161.79,18,Berisiko Likuiditas
+UMKM-0471,Manufaktur Ringan,67.1,34.01,11.14,4.56,32.68,55,Sehat / Layak Kredit
+UMKM-0472,Kuliner / F&B,28.12,14.24,5.44,6.67,46.72,61,Berisiko Likuiditas
+UMKM-0473,Kuliner / F&B,12.78,5.37,3.17,0.41,10.7,41,Sehat / Layak Kredit
+UMKM-0474,Manufaktur Ringan,68.13,41.18,16.43,4.88,113.3,56,Sehat / Layak Kredit
+UMKM-0475,Ritel & Perdagangan,133.84,76.5,38.89,39.29,97.96,64,Berisiko Likuiditas
+UMKM-0476,Ritel & Perdagangan,36.52,26.06,5.77,4.93,100.72,92,Sehat / Layak Kredit
+UMKM-0477,Ritel & Perdagangan,39.53,24.28,6.0,7.82,79.96,37,Berisiko Likuiditas
+UMKM-0478,Kuliner / F&B,24.39,12.61,7.19,4.81,20.26,31,Sehat / Layak Kredit
+UMKM-0479,Manufaktur Ringan,25.13,13.8,6.32,3.82,20.76,68,Berisiko Likuiditas
+UMKM-0480,Kuliner / F&B,8.86,5.4,1.6,1.95,23.71,50,Berisiko Likuiditas
+UMKM-0481,Ritel & Perdagangan,78.09,43.33,10.96,5.0,55.7,91,Sehat / Layak Kredit
+UMKM-0482,Kuliner / F&B,61.85,33.46,17.4,4.5,127.55,100,Sehat / Layak Kredit
+UMKM-0483,Ritel & Perdagangan,21.06,13.44,4.25,6.32,52.14,85,Berisiko Likuiditas
+UMKM-0484,Manufaktur Ringan,49.93,32.11,8.5,10.91,176.88,19,Berisiko Likuiditas
+UMKM-0485,Ritel & Perdagangan,104.14,59.56,29.41,3.76,272.7,113,Berisiko Likuiditas
+UMKM-0486,Kuliner / F&B,32.76,17.59,4.63,6.31,67.86,43,Sehat / Layak Kredit
+UMKM-0487,Kuliner / F&B,48.7,16.92,8.37,13.73,107.0,49,Berisiko Likuiditas
+UMKM-0488,Kuliner / F&B,28.29,9.19,4.31,8.27,35.47,52,Berisiko Likuiditas
+UMKM-0489,Jasa & Kreatif,49.44,22.34,7.56,15.08,136.36,40,Berisiko Likuiditas
+UMKM-0490,Ritel & Perdagangan,74.22,41.74,19.73,9.89,149.1,93,Berisiko Likuiditas
+UMKM-0491,Ritel & Perdagangan,23.22,13.51,6.67,4.44,53.21,115,Berisiko Likuiditas
+UMKM-0492,Manufaktur Ringan,88.64,57.42,12.91,22.52,166.47,60,Sehat / Layak Kredit
+UMKM-0493,Kuliner / F&B,48.21,21.61,10.16,10.19,139.11,94,Sehat / Layak Kredit
+UMKM-0494,Ritel & Perdagangan,75.01,50.46,17.69,5.43,170.09,9,Berisiko Likuiditas
+UMKM-0495,Kuliner / F&B,35.99,21.53,5.65,8.89,64.49,116,Berisiko Likuiditas
+UMKM-0496,Ritel & Perdagangan,125.88,66.04,28.02,31.95,420.03,116,Berisiko Likuiditas
+UMKM-0497,Manufaktur Ringan,81.06,49.25,12.78,8.08,105.06,62,Sehat / Layak Kredit
+UMKM-0498,Ritel & Perdagangan,81.41,45.27,21.07,2.75,216.3,111,Sehat / Layak Kredit
+UMKM-0499,Kuliner / F&B,60.09,36.41,11.55,7.2,113.98,41,Sehat / Layak Kredit
+UMKM-0500,Kuliner / F&B,26.16,15.46,3.99,6.98,42.6,43,Sehat / Layak Kredit
+UMKM-0501,Manufaktur Ringan,70.77,45.49,19.63,17.13,154.11,88,Sehat / Layak Kredit
+UMKM-0502,Kuliner / F&B,34.17,15.15,8.73,4.42,57.14,47,Sehat / Layak Kredit
+UMKM-0503,Kuliner / F&B,8.11,4.34,2.09,1.38,8.34,35,Berisiko Likuiditas
+UMKM-0504,Kuliner / F&B,31.61,17.06,8.88,1.51,66.99,117,Sehat / Layak Kredit
+UMKM-0505,Kuliner / F&B,37.6,18.89,6.74,1.05,46.26,21,Berisiko Likuiditas
+UMKM-0506,Kuliner / F&B,50.72,24.93,15.1,7.03,131.12,99,Berisiko Likuiditas
+UMKM-0507,Ritel & Perdagangan,98.57,64.51,16.51,16.27,174.6,3,Berisiko Likuiditas
+UMKM-0508,Ritel & Perdagangan,78.9,41.45,18.69,3.66,100.67,90,Sehat / Layak Kredit
+UMKM-0509,Jasa & Kreatif,23.41,8.6,6.63,1.72,35.13,55,Sehat / Layak Kredit
+UMKM-0510,Jasa & Kreatif,49.74,25.23,12.32,6.79,140.48,109,Sehat / Layak Kredit
+UMKM-0511,Jasa & Kreatif,26.46,6.69,6.77,4.66,54.81,88,Berisiko Likuiditas
+UMKM-0512,Manufaktur Ringan,56.38,29.7,15.03,8.45,60.2,68,Berisiko Likuiditas
+UMKM-0513,Ritel & Perdagangan,73.12,36.78,15.03,15.41,43.36,50,Berisiko Likuiditas
+UMKM-0514,Kuliner / F&B,10.39,4.82,1.76,2.5,27.78,118,Sehat / Layak Kredit
+UMKM-0515,Jasa & Kreatif,14.82,5.37,3.98,2.14,40.12,108,Sehat / Layak Kredit
+UMKM-0516,Kuliner / F&B,20.55,8.74,4.1,0.64,22.54,62,Sehat / Layak Kredit
+UMKM-0517,Jasa & Kreatif,52.69,24.38,7.45,4.08,90.45,51,Berisiko Likuiditas
+UMKM-0518,Ritel & Perdagangan,90.84,47.33,14.22,2.28,145.85,75,Sehat / Layak Kredit
+UMKM-0519,Ritel & Perdagangan,108.84,72.42,29.22,18.57,121.04,103,Berisiko Likuiditas
+UMKM-0520,Kuliner / F&B,48.65,21.21,11.97,5.72,67.42,60,Sehat / Layak Kredit
+UMKM-0521,Manufaktur Ringan,76.9,45.17,18.81,21.96,195.82,88,Berisiko Likuiditas
+UMKM-0522,Jasa & Kreatif,29.95,11.22,7.61,3.89,52.41,59,Sehat / Layak Kredit
+UMKM-0523,Kuliner / F&B,20.25,9.06,5.78,3.39,20.87,83,Sehat / Layak Kredit
+UMKM-0524,Ritel & Perdagangan,31.04,18.55,6.58,9.53,64.13,64,Berisiko Likuiditas
+UMKM-0525,Jasa & Kreatif,27.16,14.44,6.57,3.0,33.17,30,Berisiko Likuiditas
+UMKM-0526,Ritel & Perdagangan,48.41,31.18,13.16,1.43,130.57,81,Berisiko Likuiditas
+UMKM-0527,Jasa & Kreatif,59.46,18.21,9.17,13.48,68.16,30,Sehat / Layak Kredit
+UMKM-0528,Kuliner / F&B,34.45,13.75,7.11,9.83,91.78,62,Berisiko Likuiditas
+UMKM-0529,Kuliner / F&B,46.01,19.18,13.05,13.13,70.01,31,Berisiko Likuiditas
+UMKM-0530,Ritel & Perdagangan,95.01,49.48,24.67,24.89,262.44,40,Berisiko Likuiditas
+UMKM-0531,Kuliner / F&B,64.94,27.14,16.87,16.89,188.08,111,Berisiko Likuiditas
+UMKM-0532,Ritel & Perdagangan,83.54,47.36,15.95,25.73,283.68,23,Berisiko Likuiditas
+UMKM-0533,Jasa & Kreatif,46.8,16.09,11.45,3.83,20.13,80,Sehat / Layak Kredit
+UMKM-0534,Manufaktur Ringan,72.96,38.02,11.76,12.3,38.21,5,Sehat / Layak Kredit
+UMKM-0535,Ritel & Perdagangan,118.73,74.7,27.66,37.65,391.26,45,Berisiko Likuiditas
+UMKM-0536,Jasa & Kreatif,19.0,8.05,4.39,5.3,30.15,100,Berisiko Likuiditas
+UMKM-0537,Kuliner / F&B,38.08,14.6,11.4,11.96,94.28,115,Sehat / Layak Kredit
+UMKM-0538,Ritel & Perdagangan,127.79,78.06,37.3,34.27,247.05,56,Berisiko Likuiditas
+UMKM-0539,Ritel & Perdagangan,128.0,68.71,28.17,28.69,329.21,107,Berisiko Likuiditas
+UMKM-0540,Kuliner / F&B,39.62,21.57,10.68,5.48,44.98,24,Berisiko Likuiditas
+UMKM-0541,Ritel & Perdagangan,95.13,65.09,15.9,1.52,235.93,61,Sehat / Layak Kredit
+UMKM-0542,Jasa & Kreatif,64.48,31.65,18.94,11.36,124.93,96,Berisiko Likuiditas
+UMKM-0543,Manufaktur Ringan,63.84,40.97,15.5,2.19,161.18,110,Sehat / Layak Kredit
+UMKM-0544,Kuliner / F&B,10.96,3.61,2.28,0.4,14.84,118,Sehat / Layak Kredit
+UMKM-0545,Kuliner / F&B,47.37,23.64,10.43,14.81,126.21,29,Berisiko Likuiditas
+UMKM-0546,Jasa & Kreatif,28.62,14.05,8.57,0.55,74.2,113,Sehat / Layak Kredit
+UMKM-0547,Ritel & Perdagangan,89.28,63.12,23.58,4.43,146.52,55,Berisiko Likuiditas
+UMKM-0548,Manufaktur Ringan,81.27,52.51,23.57,2.96,135.81,52,Berisiko Likuiditas
+UMKM-0549,Ritel & Perdagangan,35.17,21.26,5.23,10.63,30.33,17,Berisiko Likuiditas
+UMKM-0550,Kuliner / F&B,63.47,34.77,18.71,9.29,88.33,106,Berisiko Likuiditas
+UMKM-0551,Kuliner / F&B,43.94,16.96,6.3,11.7,58.04,38,Berisiko Likuiditas
+UMKM-0552,Jasa & Kreatif,14.07,4.41,3.79,0.78,14.31,90,Sehat / Layak Kredit
+UMKM-0553,Kuliner / F&B,12.72,5.92,2.4,2.35,31.27,71,Sehat / Layak Kredit
+UMKM-0554,Ritel & Perdagangan,108.67,61.59,20.63,1.19,92.19,89,Sehat / Layak Kredit
+UMKM-0555,Kuliner / F&B,34.2,14.09,9.29,0.95,44.13,11,Sehat / Layak Kredit
+UMKM-0556,Kuliner / F&B,27.78,13.45,8.3,6.0,32.68,81,Berisiko Likuiditas
+UMKM-0557,Ritel & Perdagangan,115.81,83.11,32.7,14.49,151.93,84,Berisiko Likuiditas
+UMKM-0558,Ritel & Perdagangan,93.73,58.4,23.43,20.06,95.71,50,Berisiko Likuiditas
+UMKM-0559,Ritel & Perdagangan,54.39,32.63,14.25,2.67,57.95,83,Sehat / Layak Kredit
+UMKM-0560,Jasa & Kreatif,43.16,20.32,9.58,12.07,74.21,41,Sehat / Layak Kredit
+UMKM-0561,Manufaktur Ringan,75.62,38.89,12.18,20.79,77.56,69,Berisiko Likuiditas
+UMKM-0562,Kuliner / F&B,18.42,10.46,3.42,5.48,66.07,74,Berisiko Likuiditas
+UMKM-0563,Ritel & Perdagangan,109.28,60.72,31.72,31.38,195.47,61,Berisiko Likuiditas
+UMKM-0564,Manufaktur Ringan,79.69,39.07,19.73,6.24,80.18,86,Berisiko Likuiditas
+UMKM-0565,Kuliner / F&B,23.01,7.37,6.43,5.88,47.61,79,Berisiko Likuiditas
+UMKM-0566,Kuliner / F&B,23.13,11.25,3.98,2.34,22.62,93,Sehat / Layak Kredit
+UMKM-0567,Kuliner / F&B,24.61,9.41,4.38,7.18,41.05,115,Berisiko Likuiditas
+UMKM-0568,Jasa & Kreatif,55.66,24.19,14.56,9.41,127.23,15,Sehat / Layak Kredit
+UMKM-0569,Jasa & Kreatif,35.86,17.87,6.0,0.7,29.31,57,Sehat / Layak Kredit
+UMKM-0570,Jasa & Kreatif,24.74,11.16,5.32,6.18,21.71,54,Berisiko Likuiditas
+UMKM-0571,Kuliner / F&B,56.62,33.89,16.95,14.54,182.14,82,Sehat / Layak Kredit
+UMKM-0572,Kuliner / F&B,10.83,5.82,1.71,2.15,13.7,64,Sehat / Layak Kredit
+UMKM-0573,Jasa & Kreatif,49.7,15.4,7.4,9.26,79.81,99,Sehat / Layak Kredit
+UMKM-0574,Kuliner / F&B,46.61,22.83,13.45,6.06,33.53,39,Berisiko Likuiditas
+UMKM-0575,Jasa & Kreatif,38.02,10.5,7.04,5.31,33.09,23,Sehat / Layak Kredit
+UMKM-0576,Manufaktur Ringan,70.09,46.58,12.79,13.99,188.36,104,Berisiko Likuiditas
+UMKM-0577,Kuliner / F&B,43.32,21.66,9.57,5.14,118.11,38,Sehat / Layak Kredit
+UMKM-0578,Manufaktur Ringan,20.77,12.77,5.25,4.22,77.2,60,Berisiko Likuiditas
+UMKM-0579,Kuliner / F&B,16.11,6.67,4.45,0.61,40.77,99,Sehat / Layak Kredit
+UMKM-0580,Manufaktur Ringan,33.93,18.18,9.79,0.99,25.13,18,Sehat / Layak Kredit
+UMKM-0581,Jasa & Kreatif,27.74,9.78,5.88,8.13,27.34,26,Berisiko Likuiditas
+UMKM-0582,Ritel & Perdagangan,94.43,62.82,24.61,17.86,339.31,7,Berisiko Likuiditas
+UMKM-0583,Kuliner / F&B,61.67,34.24,13.2,17.15,85.48,49,Berisiko Likuiditas
+UMKM-0584,Ritel & Perdagangan,121.15,84.44,34.58,13.0,343.79,3,Berisiko Likuiditas
+UMKM-0585,Ritel & Perdagangan,102.57,72.5,24.27,28.47,373.87,87,Berisiko Likuiditas
+UMKM-0586,Jasa & Kreatif,44.54,14.98,9.75,4.59,68.28,48,Sehat / Layak Kredit
+UMKM-0587,Ritel & Perdagangan,85.03,49.81,16.74,2.04,84.5,89,Sehat / Layak Kredit
+UMKM-0588,Jasa & Kreatif,70.55,35.01,16.27,15.08,212.71,116,Berisiko Likuiditas
+UMKM-0589,Ritel & Perdagangan,128.12,66.39,23.14,32.26,107.95,55,Berisiko Likuiditas
+UMKM-0590,Ritel & Perdagangan,29.25,20.93,5.1,0.9,62.61,67,Berisiko Likuiditas
+UMKM-0591,Jasa & Kreatif,50.1,25.5,8.8,14.06,139.74,74,Berisiko Likuiditas
+UMKM-0592,Kuliner / F&B,61.48,34.77,18.28,5.56,199.99,87,Berisiko Likuiditas
+UMKM-0593,Kuliner / F&B,16.23,5.76,2.34,2.8,13.44,103,Sehat / Layak Kredit
+UMKM-0594,Ritel & Perdagangan,45.34,28.43,8.95,12.03,147.24,40,Berisiko Likuiditas
+UMKM-0595,Manufaktur Ringan,79.54,38.69,11.79,14.54,68.43,40,Sehat / Layak Kredit
+UMKM-0596,Ritel & Perdagangan,72.86,49.91,12.78,9.33,212.05,56,Berisiko Likuiditas
+UMKM-0597,Jasa & Kreatif,60.8,20.23,10.5,0.92,81.33,60,Sehat / Layak Kredit
+UMKM-0598,Jasa & Kreatif,44.55,11.57,9.63,6.08,29.12,66,Sehat / Layak Kredit
+UMKM-0599,Ritel & Perdagangan,54.85,38.62,15.09,4.36,75.11,17,Berisiko Likuiditas
+UMKM-0600,Ritel & Perdagangan,127.62,82.39,19.44,15.31,257.35,34,Sehat / Layak Kredit
+UMKM-0601,Manufaktur Ringan,23.51,12.31,4.94,6.79,81.51,101,Berisiko Likuiditas
+UMKM-0602,Kuliner / F&B,31.55,16.49,7.74,1.0,44.06,70,Sehat / Layak Kredit
+UMKM-0603,Ritel & Perdagangan,18.5,12.94,3.05,1.45,36.68,68,Berisiko Likuiditas
+UMKM-0604,Ritel & Perdagangan,42.77,26.11,10.99,13.13,62.25,10,Berisiko Likuiditas
+UMKM-0605,Kuliner / F&B,34.48,14.96,6.57,3.4,21.56,104,Sehat / Layak Kredit
+UMKM-0606,Ritel & Perdagangan,96.29,57.22,24.75,25.57,110.19,71,Berisiko Likuiditas
+UMKM-0607,Kuliner / F&B,61.76,24.16,9.71,15.32,100.91,108,Sehat / Layak Kredit
+UMKM-0608,Manufaktur Ringan,56.3,31.99,10.66,10.56,82.11,65,Berisiko Likuiditas
+UMKM-0609,Kuliner / F&B,8.36,5.13,2.46,1.11,23.6,7,Berisiko Likuiditas
+UMKM-0610,Manufaktur Ringan,81.53,44.95,13.14,10.48,164.3,79,Sehat / Layak Kredit
+UMKM-0611,Manufaktur Ringan,21.93,12.91,5.38,4.9,22.01,107,Berisiko Likuiditas
+UMKM-0612,Kuliner / F&B,11.74,6.88,2.43,1.93,36.63,27,Berisiko Likuiditas
+UMKM-0613,Kuliner / F&B,17.74,7.9,4.63,5.12,14.9,60,Berisiko Likuiditas
+UMKM-0614,Kuliner / F&B,53.88,18.09,8.92,6.14,27.27,77,Sehat / Layak Kredit
+UMKM-0615,Kuliner / F&B,55.59,34.04,8.99,4.54,148.34,78,Sehat / Layak Kredit
+UMKM-0616,Kuliner / F&B,60.83,23.37,12.6,0.79,113.52,61,Sehat / Layak Kredit
+UMKM-0617,Ritel & Perdagangan,16.36,11.01,3.09,0.37,33.37,79,Sehat / Layak Kredit
+UMKM-0618,Ritel & Perdagangan,15.75,8.09,3.55,2.92,40.47,65,Berisiko Likuiditas
+UMKM-0619,Ritel & Perdagangan,80.98,41.39,16.86,21.71,234.79,83,Sehat / Layak Kredit
+UMKM-0620,Kuliner / F&B,54.59,32.71,8.48,8.16,77.9,78,Sehat / Layak Kredit
+UMKM-0621,Kuliner / F&B,23.95,10.05,5.89,6.7,63.42,31,Berisiko Likuiditas
+UMKM-0622,Kuliner / F&B,30.49,14.6,5.06,5.71,74.48,29,Sehat / Layak Kredit
+UMKM-0623,Manufaktur Ringan,61.06,37.78,11.93,8.33,55.96,20,Berisiko Likuiditas
+UMKM-0624,Kuliner / F&B,9.98,4.37,2.51,0.7,18.65,95,Sehat / Layak Kredit
+UMKM-0625,Kuliner / F&B,27.23,11.26,4.34,1.21,41.68,118,Sehat / Layak Kredit
+UMKM-0626,Jasa & Kreatif,63.69,28.78,17.32,8.48,57.49,77,Sehat / Layak Kredit
+UMKM-0627,Ritel & Perdagangan,95.55,53.46,14.62,30.36,103.66,9,Berisiko Likuiditas
+UMKM-0628,Kuliner / F&B,17.64,7.51,4.62,2.95,36.94,97,Berisiko Likuiditas
+UMKM-0629,Ritel & Perdagangan,89.33,52.75,18.62,10.04,182.05,18,Sehat / Layak Kredit
+UMKM-0630,Jasa & Kreatif,11.53,4.37,2.13,0.58,6.29,73,Sehat / Layak Kredit
+UMKM-0631,Kuliner / F&B,54.65,18.15,15.43,17.35,73.99,94,Berisiko Likuiditas
+UMKM-0632,Jasa & Kreatif,61.45,26.47,13.63,1.78,60.09,52,Sehat / Layak Kredit
+UMKM-0633,Jasa & Kreatif,65.05,22.59,16.15,12.63,120.68,18,Sehat / Layak Kredit
+UMKM-0634,Kuliner / F&B,8.08,3.5,1.32,0.13,9.63,44,Sehat / Layak Kredit
+UMKM-0635,Kuliner / F&B,43.64,23.75,7.64,1.25,31.98,24,Sehat / Layak Kredit
+UMKM-0636,Kuliner / F&B,47.98,16.99,14.37,3.21,80.31,14,Berisiko Likuiditas
+UMKM-0637,Kuliner / F&B,34.52,11.19,5.28,3.11,13.33,62,Sehat / Layak Kredit
+UMKM-0638,Jasa & Kreatif,53.74,25.11,11.76,11.09,140.81,68,Sehat / Layak Kredit
+UMKM-0639,Kuliner / F&B,58.75,28.97,13.53,9.7,41.82,80,Berisiko Likuiditas
+UMKM-0640,Manufaktur Ringan,29.56,18.74,8.22,1.68,87.91,47,Berisiko Likuiditas
+UMKM-0641,Kuliner / F&B,37.95,20.09,10.78,9.7,103.92,38,Berisiko Likuiditas
+UMKM-0642,Ritel & Perdagangan,84.74,47.1,22.12,2.99,236.88,23,Sehat / Layak Kredit
+UMKM-0643,Ritel & Perdagangan,86.22,43.42,22.12,9.51,189.78,16,Sehat / Layak Kredit
+UMKM-0644,Kuliner / F&B,15.2,8.57,4.38,2.32,31.26,7,Berisiko Likuiditas
+UMKM-0645,Kuliner / F&B,30.92,16.66,8.19,1.44,15.78,33,Berisiko Likuiditas
+UMKM-0646,Kuliner / F&B,39.6,14.43,6.13,10.4,98.88,86,Berisiko Likuiditas
+UMKM-0647,Ritel & Perdagangan,76.74,39.81,17.48,9.81,158.4,93,Sehat / Layak Kredit
+UMKM-0648,Kuliner / F&B,13.41,5.56,2.08,0.87,29.47,90,Sehat / Layak Kredit
+UMKM-0649,Ritel & Perdagangan,25.52,13.13,7.21,3.92,37.07,55,Berisiko Likuiditas
+UMKM-0650,Kuliner / F&B,30.95,16.15,7.71,3.33,26.82,5,Berisiko Likuiditas
+UMKM-0651,Jasa & Kreatif,53.33,15.25,12.35,4.78,94.93,117,Sehat / Layak Kredit
+UMKM-0652,Ritel & Perdagangan,102.63,65.3,17.43,1.84,120.53,54,Sehat / Layak Kredit
+UMKM-0653,Ritel & Perdagangan,110.58,60.95,19.48,20.0,212.74,117,Sehat / Layak Kredit
+UMKM-0654,Ritel & Perdagangan,85.27,52.79,13.11,2.36,61.84,14,Sehat / Layak Kredit
+UMKM-0655,Ritel & Perdagangan,23.0,11.74,4.31,6.88,48.55,21,Berisiko Likuiditas
+UMKM-0656,Jasa & Kreatif,26.4,9.04,6.29,7.61,67.65,61,Berisiko Likuiditas
+UMKM-0657,Kuliner / F&B,58.94,20.18,16.81,18.8,146.8,104,Berisiko Likuiditas
+UMKM-0658,Ritel & Perdagangan,58.03,40.65,8.32,6.26,42.25,91,Berisiko Likuiditas
+UMKM-0659,Manufaktur Ringan,42.73,28.73,10.28,12.75,132.54,13,Berisiko Likuiditas
+UMKM-0660,Ritel & Perdagangan,81.06,54.62,15.47,15.38,136.95,27,Berisiko Likuiditas
+UMKM-0661,Kuliner / F&B,27.34,12.9,4.54,5.85,81.36,82,Sehat / Layak Kredit
+UMKM-0662,Kuliner / F&B,61.64,35.86,13.09,19.45,41.08,49,Berisiko Likuiditas
+UMKM-0663,Ritel & Perdagangan,69.89,41.05,14.88,9.69,178.38,83,Berisiko Likuiditas
+UMKM-0664,Manufaktur Ringan,31.36,17.56,7.41,5.97,54.59,54,Berisiko Likuiditas
+UMKM-0665,Kuliner / F&B,17.26,9.02,2.52,3.49,39.45,6,Sehat / Layak Kredit
+UMKM-0666,Ritel & Perdagangan,86.43,59.79,20.08,10.12,263.56,52,Berisiko Likuiditas
+UMKM-0667,Ritel & Perdagangan,96.41,60.78,15.79,6.11,260.31,101,Sehat / Layak Kredit
+UMKM-0668,Kuliner / F&B,32.67,16.29,5.0,9.84,86.85,41,Berisiko Likuiditas
+UMKM-0669,Ritel & Perdagangan,39.09,22.25,10.42,11.49,72.57,92,Berisiko Likuiditas
+UMKM-0670,Kuliner / F&B,61.63,22.02,17.26,19.17,65.1,72,Berisiko Likuiditas
+UMKM-0671,Ritel & Perdagangan,111.2,67.09,23.09,35.43,79.19,44,Berisiko Likuiditas
+UMKM-0672,Ritel & Perdagangan,112.16,79.53,16.1,35.28,111.25,31,Berisiko Likuiditas
+UMKM-0673,Kuliner / F&B,15.53,7.02,3.77,1.99,9.69,5,Sehat / Layak Kredit
+UMKM-0674,Kuliner / F&B,34.18,18.65,9.74,9.19,44.01,13,Berisiko Likuiditas
+UMKM-0675,Jasa & Kreatif,48.22,17.16,12.92,8.77,116.36,8,Sehat / Layak Kredit
+UMKM-0676,Ritel & Perdagangan,68.45,34.44,12.29,19.07,70.89,98,Berisiko Likuiditas
+UMKM-0677,Kuliner / F&B,43.66,21.46,7.4,1.24,70.81,44,Sehat / Layak Kredit
+UMKM-0678,Kuliner / F&B,55.72,26.91,11.13,11.36,31.41,5,Berisiko Likuiditas
+UMKM-0679,Kuliner / F&B,19.53,8.52,2.89,2.6,29.2,21,Sehat / Layak Kredit
+UMKM-0680,Manufaktur Ringan,40.3,19.93,8.7,0.49,19.65,10,Sehat / Layak Kredit
+UMKM-0681,Ritel & Perdagangan,82.92,57.48,19.01,25.5,75.6,17,Berisiko Likuiditas
+UMKM-0682,Jasa & Kreatif,63.45,33.05,14.21,9.51,88.46,82,Berisiko Likuiditas
+UMKM-0683,Manufaktur Ringan,42.25,19.76,7.06,2.09,27.68,114,Sehat / Layak Kredit
+UMKM-0684,Jasa & Kreatif,20.79,5.57,5.21,4.9,11.54,64,Sehat / Layak Kredit
+UMKM-0685,Ritel & Perdagangan,81.57,42.16,11.47,17.77,175.74,29,Sehat / Layak Kredit
+UMKM-0686,Jasa & Kreatif,36.89,16.45,8.59,0.62,88.96,114,Sehat / Layak Kredit
+UMKM-0687,Manufaktur Ringan,64.95,40.11,12.37,8.57,78.58,27,Berisiko Likuiditas
+UMKM-0688,Kuliner / F&B,43.2,16.52,10.11,1.94,44.65,78,Sehat / Layak Kredit
+UMKM-0689,Kuliner / F&B,23.99,10.2,6.36,7.62,31.38,112,Berisiko Likuiditas
+UMKM-0690,Manufaktur Ringan,74.77,42.07,18.01,17.89,185.23,58,Berisiko Likuiditas
+UMKM-0691,Jasa & Kreatif,31.72,14.88,6.57,6.0,82.75,54,Sehat / Layak Kredit
+UMKM-0692,Manufaktur Ringan,24.47,14.91,3.97,3.4,48.81,79,Sehat / Layak Kredit
+UMKM-0693,Ritel & Perdagangan,83.23,42.7,20.08,20.67,290.64,74,Sehat / Layak Kredit
+UMKM-0694,Kuliner / F&B,62.11,36.26,17.71,19.71,88.72,25,Berisiko Likuiditas
+UMKM-0695,Kuliner / F&B,49.66,26.33,11.63,14.95,85.43,81,Berisiko Likuiditas
+UMKM-0696,Kuliner / F&B,34.89,16.96,8.07,2.62,76.11,42,Sehat / Layak Kredit
+UMKM-0697,Kuliner / F&B,34.96,11.64,8.81,3.93,67.28,59,Sehat / Layak Kredit
+UMKM-0698,Jasa & Kreatif,57.78,25.02,12.6,2.96,55.1,119,Sehat / Layak Kredit
+UMKM-0699,Kuliner / F&B,47.56,17.83,9.09,6.6,108.38,40,Sehat / Layak Kredit
+UMKM-0700,Kuliner / F&B,26.17,9.2,4.2,4.92,14.23,21,Sehat / Layak Kredit
+UMKM-0701,Ritel & Perdagangan,81.06,47.79,18.11,23.34,104.34,47,Berisiko Likuiditas
+UMKM-0702,Ritel & Perdagangan,29.6,18.63,5.64,6.05,89.27,27,Berisiko Likuiditas
+UMKM-0703,Jasa & Kreatif,69.35,29.24,11.71,6.47,55.77,57,Sehat / Layak Kredit
+UMKM-0704,Ritel & Perdagangan,67.32,42.46,15.78,2.08,181.65,109,Sehat / Layak Kredit
+UMKM-0705,Kuliner / F&B,17.79,8.46,3.1,1.74,23.42,75,Sehat / Layak Kredit
+UMKM-0706,Ritel & Perdagangan,61.49,42.43,11.65,6.21,82.68,17,Berisiko Likuiditas
+UMKM-0707,Kuliner / F&B,58.51,26.77,13.48,12.61,135.81,15,Sehat / Layak Kredit
+UMKM-0708,Kuliner / F&B,49.95,19.11,8.06,10.39,57.36,11,Sehat / Layak Kredit
+UMKM-0709,Kuliner / F&B,8.05,4.76,1.16,0.6,11.78,39,Sehat / Layak Kredit
+UMKM-0710,Kuliner / F&B,51.21,28.06,9.73,7.03,54.15,42,Sehat / Layak Kredit
+UMKM-0711,Jasa & Kreatif,15.44,5.65,3.09,4.4,13.65,33,Berisiko Likuiditas
+UMKM-0712,Manufaktur Ringan,49.52,23.77,12.25,11.69,108.19,108,Berisiko Likuiditas
+UMKM-0713,Jasa & Kreatif,33.85,9.96,5.86,3.63,47.55,88,Sehat / Layak Kredit
+UMKM-0714,Ritel & Perdagangan,47.3,25.72,12.55,13.81,87.16,91,Berisiko Likuiditas
+UMKM-0715,Kuliner / F&B,51.62,18.74,12.66,10.78,28.44,51,Sehat / Layak Kredit
+UMKM-0716,Kuliner / F&B,35.71,12.6,6.42,3.87,67.42,44,Sehat / Layak Kredit
+UMKM-0717,Ritel & Perdagangan,126.14,87.25,33.5,11.96,430.55,20,Berisiko Likuiditas
+UMKM-0718,Manufaktur Ringan,71.19,37.47,15.67,14.96,141.69,117,Berisiko Likuiditas
+UMKM-0719,Kuliner / F&B,11.63,4.34,1.64,1.72,6.5,56,Berisiko Likuiditas
+UMKM-0720,Jasa & Kreatif,58.87,29.06,17.15,6.3,162.24,11,Sehat / Layak Kredit
+UMKM-0721,Manufaktur Ringan,64.84,30.4,15.79,13.21,145.6,111,Sehat / Layak Kredit
+UMKM-0722,Kuliner / F&B,48.9,22.62,13.49,6.3,46.14,77,Sehat / Layak Kredit
+UMKM-0723,Jasa & Kreatif,51.34,19.02,11.93,5.41,72.13,50,Sehat / Layak Kredit
+UMKM-0724,Jasa & Kreatif,63.92,29.58,10.03,17.26,144.79,63,Berisiko Likuiditas
+UMKM-0725,Ritel & Perdagangan,120.51,79.49,19.04,16.44,364.51,81,Berisiko Likuiditas
+UMKM-0726,Kuliner / F&B,27.94,16.17,4.95,6.3,66.52,79,Berisiko Likuiditas
+UMKM-0727,Kuliner / F&B,52.2,22.86,8.47,0.7,69.77,3,Sehat / Layak Kredit
+UMKM-0728,Kuliner / F&B,22.57,10.79,3.78,1.4,31.01,33,Sehat / Layak Kredit
+UMKM-0729,Kuliner / F&B,31.7,10.74,6.45,4.98,42.32,91,Sehat / Layak Kredit
+UMKM-0730,Ritel & Perdagangan,64.82,38.43,17.22,4.58,179.41,115,Berisiko Likuiditas
+UMKM-0731,Kuliner / F&B,23.78,7.94,6.87,5.11,55.07,83,Sehat / Layak Kredit
+UMKM-0732,Manufaktur Ringan,52.64,34.83,10.28,1.42,55.48,71,Sehat / Layak Kredit
+UMKM-0733,Manufaktur Ringan,27.91,16.11,6.2,2.71,74.67,31,Sehat / Layak Kredit
+UMKM-0734,Kuliner / F&B,11.85,6.37,3.42,1.7,10.86,6,Berisiko Likuiditas
+UMKM-0735,Kuliner / F&B,12.16,6.61,3.09,1.01,29.7,62,Sehat / Layak Kredit
+UMKM-0736,Manufaktur Ringan,37.45,17.32,6.38,0.83,42.59,20,Sehat / Layak Kredit
+UMKM-0737,Ritel & Perdagangan,103.69,67.51,28.04,29.24,354.68,56,Berisiko Likuiditas
+UMKM-0738,Kuliner / F&B,52.35,23.99,15.61,8.37,166.07,42,Berisiko Likuiditas
+UMKM-0739,Kuliner / F&B,52.6,30.82,10.72,14.6,77.17,92,Berisiko Likuiditas
+UMKM-0740,Kuliner / F&B,8.4,3.7,1.49,2.22,11.69,90,Berisiko Likuiditas
+UMKM-0741,Kuliner / F&B,64.54,39.07,10.45,11.4,69.22,88,Berisiko Likuiditas
+UMKM-0742,Ritel & Perdagangan,49.96,29.57,10.01,14.07,173.04,31,Berisiko Likuiditas
+UMKM-0743,Jasa & Kreatif,44.91,22.54,8.73,10.32,144.82,40,Berisiko Likuiditas
+UMKM-0744,Kuliner / F&B,17.36,9.63,2.77,3.59,15.34,46,Sehat / Layak Kredit
+UMKM-0745,Kuliner / F&B,51.37,17.1,14.3,2.4,37.13,3,Sehat / Layak Kredit
+UMKM-0746,Kuliner / F&B,57.0,21.13,15.77,0.8,78.57,67,Sehat / Layak Kredit
+UMKM-0747,Manufaktur Ringan,57.68,26.15,15.49,18.11,140.84,110,Berisiko Likuiditas
+UMKM-0748,Kuliner / F&B,29.49,12.92,6.7,1.76,55.69,12,Sehat / Layak Kredit
+UMKM-0749,Kuliner / F&B,33.49,19.05,8.2,4.6,80.38,113,Berisiko Likuiditas
+UMKM-0750,Ritel & Perdagangan,25.49,14.86,5.26,0.57,28.85,9,Sehat / Layak Kredit
+UMKM-0751,Kuliner / F&B,63.27,34.19,15.94,17.36,63.16,71,Berisiko Likuiditas
+UMKM-0752,Kuliner / F&B,51.52,18.17,15.3,6.61,114.16,28,Sehat / Layak Kredit
+UMKM-0753,Jasa & Kreatif,50.86,22.38,10.78,8.88,116.14,60,Sehat / Layak Kredit
+UMKM-0754,Ritel & Perdagangan,111.99,57.7,21.68,12.01,223.3,105,Sehat / Layak Kredit
+UMKM-0755,Ritel & Perdagangan,113.98,74.26,26.02,9.68,201.82,117,Berisiko Likuiditas
+UMKM-0756,Kuliner / F&B,25.09,12.87,5.93,5.66,40.39,29,Berisiko Likuiditas
+UMKM-0757,Jasa & Kreatif,22.56,8.83,4.86,2.87,34.78,15,Sehat / Layak Kredit
+UMKM-0758,Kuliner / F&B,46.98,15.39,11.76,5.07,24.54,103,Sehat / Layak Kredit
+UMKM-0759,Ritel & Perdagangan,25.45,13.86,5.78,1.89,46.88,90,Sehat / Layak Kredit
+UMKM-0760,Manufaktur Ringan,20.45,11.48,3.27,2.16,55.56,119,Sehat / Layak Kredit
+UMKM-0761,Ritel & Perdagangan,84.79,55.73,15.13,12.51,118.29,76,Berisiko Likuiditas
+UMKM-0762,Ritel & Perdagangan,38.45,20.63,11.02,4.29,60.34,51,Berisiko Likuiditas
+UMKM-0763,Kuliner / F&B,8.22,3.87,1.92,1.56,5.57,79,Berisiko Likuiditas
+UMKM-0764,Kuliner / F&B,34.51,13.39,8.94,10.18,59.46,28,Berisiko Likuiditas
+UMKM-0765,Kuliner / F&B,43.58,24.79,7.43,12.83,99.35,110,Berisiko Likuiditas
+UMKM-0766,Jasa & Kreatif,62.77,22.13,13.14,17.14,86.66,54,Berisiko Likuiditas
+UMKM-0767,Jasa & Kreatif,49.09,17.27,11.15,1.12,81.53,3,Sehat / Layak Kredit
+UMKM-0768,Kuliner / F&B,30.91,16.14,6.55,7.49,49.35,18,Berisiko Likuiditas
+UMKM-0769,Ritel & Perdagangan,94.4,51.75,14.92,18.4,170.62,47,Berisiko Likuiditas
+UMKM-0770,Ritel & Perdagangan,27.74,17.11,5.64,5.55,83.1,51,Berisiko Likuiditas
+UMKM-0771,Manufaktur Ringan,59.38,36.38,10.71,8.82,53.56,30,Berisiko Likuiditas
+UMKM-0772,Ritel & Perdagangan,21.45,10.83,4.23,2.43,30.16,50,Sehat / Layak Kredit
+UMKM-0773,Ritel & Perdagangan,33.38,22.04,7.88,7.9,107.12,102,Berisiko Likuiditas
+UMKM-0774,Ritel & Perdagangan,52.13,36.81,11.6,8.56,63.66,20,Berisiko Likuiditas
+UMKM-0775,Kuliner / F&B,54.5,27.21,11.06,8.54,144.09,8,Sehat / Layak Kredit
+UMKM-0776,Kuliner / F&B,56.53,19.52,11.13,12.49,60.18,5,Sehat / Layak Kredit
+UMKM-0777,Kuliner / F&B,48.28,23.2,11.67,3.42,46.49,23,Sehat / Layak Kredit
+UMKM-0778,Jasa & Kreatif,64.37,29.69,18.58,15.39,94.74,16,Berisiko Likuiditas
+UMKM-0779,Jasa & Kreatif,22.54,6.26,5.08,5.97,15.48,69,Berisiko Likuiditas
+UMKM-0780,Kuliner / F&B,38.35,18.77,9.05,2.36,51.34,88,Sehat / Layak Kredit
+UMKM-0781,Manufaktur Ringan,63.7,30.48,10.16,14.88,62.9,53,Sehat / Layak Kredit
+UMKM-0782,Ritel & Perdagangan,17.97,9.97,3.69,1.74,15.33,102,Sehat / Layak Kredit
+UMKM-0783,Kuliner / F&B,53.89,20.25,8.28,7.83,91.23,56,Sehat / Layak Kredit
+UMKM-0784,Jasa & Kreatif,62.33,18.14,9.42,17.89,78.39,11,Berisiko Likuiditas
+UMKM-0785,Kuliner / F&B,50.02,16.56,10.8,5.72,108.16,8,Sehat / Layak Kredit
+UMKM-0786,Ritel & Perdagangan,103.88,63.02,15.96,32.35,234.04,87,Berisiko Likuiditas
+UMKM-0787,Kuliner / F&B,34.08,15.77,9.04,8.27,63.67,78,Berisiko Likuiditas
+UMKM-0788,Kuliner / F&B,19.11,9.01,5.03,0.56,33.18,77,Berisiko Likuiditas
+UMKM-0789,Jasa & Kreatif,36.15,13.65,7.28,8.42,64.21,35,Sehat / Layak Kredit
+UMKM-0790,Manufaktur Ringan,39.68,21.7,5.81,5.92,76.06,20,Sehat / Layak Kredit
+UMKM-0791,Kuliner / F&B,25.99,9.15,5.16,1.06,43.39,13,Sehat / Layak Kredit
+UMKM-0792,Manufaktur Ringan,62.35,35.47,11.57,10.62,176.42,84,Sehat / Layak Kredit
+UMKM-0793,Ritel & Perdagangan,72.84,48.56,13.48,7.91,229.54,55,Berisiko Likuiditas
+UMKM-0794,Kuliner / F&B,17.8,8.62,2.96,0.53,18.41,5,Sehat / Layak Kredit
+UMKM-0795,Manufaktur Ringan,61.94,35.21,9.66,0.93,155.48,79,Sehat / Layak Kredit
+UMKM-0796,Manufaktur Ringan,72.12,32.63,14.64,19.75,107.43,25,Berisiko Likuiditas
+UMKM-0797,Ritel & Perdagangan,106.96,63.04,30.03,22.58,370.98,79,Berisiko Likuiditas
+UMKM-0798,Kuliner / F&B,26.02,14.92,5.63,5.66,46.31,101,Berisiko Likuiditas
+UMKM-0799,Kuliner / F&B,18.49,10.11,3.99,1.48,37.21,39,Sehat / Layak Kredit
+UMKM-0800,Manufaktur Ringan,53.77,27.32,11.34,14.66,63.85,18,Berisiko Likuiditas
+UMKM-0801,Kuliner / F&B,64.19,36.69,17.29,6.97,38.12,92,Berisiko Likuiditas
+UMKM-0802,Jasa & Kreatif,67.54,18.64,15.27,19.8,92.66,58,Berisiko Likuiditas
+UMKM-0803,Kuliner / F&B,63.69,23.95,13.45,10.27,141.0,77,Sehat / Layak Kredit
+UMKM-0804,Manufaktur Ringan,40.67,21.41,10.25,10.06,137.48,76,Sehat / Layak Kredit
+UMKM-0805,Kuliner / F&B,21.43,8.85,4.37,1.82,17.9,6,Sehat / Layak Kredit
+UMKM-0806,Manufaktur Ringan,23.52,12.42,4.82,1.98,46.58,11,Sehat / Layak Kredit
+UMKM-0807,Manufaktur Ringan,33.55,22.41,5.87,3.73,89.4,6,Berisiko Likuiditas
+UMKM-0808,Ritel & Perdagangan,31.0,17.15,5.79,9.19,40.74,100,Berisiko Likuiditas
+UMKM-0809,Ritel & Perdagangan,35.16,20.32,7.17,0.98,65.24,44,Sehat / Layak Kredit
+UMKM-0810,Jasa & Kreatif,11.08,3.9,2.96,0.38,10.27,70,Sehat / Layak Kredit
+UMKM-0811,Ritel & Perdagangan,15.88,10.36,3.9,0.35,24.37,42,Berisiko Likuiditas
+UMKM-0812,Kuliner / F&B,37.33,21.54,8.01,4.54,73.46,79,Sehat / Layak Kredit
+UMKM-0813,Manufaktur Ringan,54.27,30.35,10.95,16.81,152.35,88,Berisiko Likuiditas
+UMKM-0814,Manufaktur Ringan,94.76,51.95,14.95,1.84,186.14,46,Sehat / Layak Kredit
+UMKM-0815,Kuliner / F&B,55.11,26.86,8.2,17.15,108.94,81,Berisiko Likuiditas
+UMKM-0816,Ritel & Perdagangan,115.73,74.44,27.59,7.46,228.64,86,Berisiko Likuiditas
+UMKM-0817,Jasa & Kreatif,40.66,12.94,6.77,4.6,80.85,71,Sehat / Layak Kredit
+UMKM-0818,Kuliner / F&B,34.03,14.25,5.05,5.09,32.65,93,Sehat / Layak Kredit
+UMKM-0819,Manufaktur Ringan,23.76,11.22,6.07,2.31,22.24,87,Sehat / Layak Kredit
+UMKM-0820,Kuliner / F&B,10.68,3.48,1.82,1.48,22.47,45,Sehat / Layak Kredit
+UMKM-0821,Kuliner / F&B,52.66,17.02,13.79,15.11,85.19,51,Berisiko Likuiditas
+UMKM-0822,Manufaktur Ringan,38.82,22.02,11.08,9.84,86.46,94,Berisiko Likuiditas
+UMKM-0823,Manufaktur Ringan,92.15,52.25,19.58,8.88,272.86,23,Sehat / Layak Kredit
+UMKM-0824,Ritel & Perdagangan,48.91,27.46,10.02,15.63,40.33,23,Berisiko Likuiditas
+UMKM-0825,Ritel & Perdagangan,68.71,45.39,13.55,2.05,49.74,46,Berisiko Likuiditas
+UMKM-0826,Kuliner / F&B,25.28,15.42,7.36,2.88,57.88,89,Berisiko Likuiditas
+UMKM-0827,Jasa & Kreatif,50.64,26.9,12.6,9.46,116.01,61,Berisiko Likuiditas
+UMKM-0828,Ritel & Perdagangan,16.7,9.3,3.54,3.75,45.23,41,Berisiko Likuiditas
+UMKM-0829,Manufaktur Ringan,91.69,46.25,25.78,3.67,57.65,27,Sehat / Layak Kredit
+UMKM-0830,Manufaktur Ringan,57.37,33.78,10.12,10.24,141.6,20,Berisiko Likuiditas
+UMKM-0831,Kuliner / F&B,46.08,16.59,12.73,12.13,26.51,3,Sehat / Layak Kredit
+UMKM-0832,Kuliner / F&B,32.61,18.08,7.09,8.35,76.15,85,Berisiko Likuiditas
+UMKM-0833,Kuliner / F&B,48.21,18.14,12.54,4.01,35.25,98,Sehat / Layak Kredit
+UMKM-0834,Jasa & Kreatif,43.22,16.58,12.74,8.09,116.12,41,Sehat / Layak Kredit
+UMKM-0835,Manufaktur Ringan,38.31,21.21,11.04,8.22,69.91,40,Berisiko Likuiditas
+UMKM-0836,Kuliner / F&B,41.13,22.02,6.58,8.06,80.51,16,Sehat / Layak Kredit
+UMKM-0837,Kuliner / F&B,59.05,36.02,12.46,6.47,116.81,24,Sehat / Layak Kredit
+UMKM-0838,Kuliner / F&B,14.81,5.76,2.33,3.92,12.05,9,Berisiko Likuiditas
+UMKM-0839,Kuliner / F&B,35.99,14.98,6.15,3.81,85.47,20,Sehat / Layak Kredit
+UMKM-0840,Jasa & Kreatif,43.96,19.44,11.69,5.96,22.55,117,Sehat / Layak Kredit
+UMKM-0841,Ritel & Perdagangan,25.63,16.63,3.85,4.99,69.91,36,Berisiko Likuiditas
+UMKM-0842,Manufaktur Ringan,22.28,14.35,4.76,1.73,20.59,76,Berisiko Likuiditas
+UMKM-0843,Kuliner / F&B,11.93,5.55,2.09,1.06,27.36,12,Sehat / Layak Kredit
+UMKM-0844,Kuliner / F&B,21.61,8.3,4.45,4.93,21.76,85,Sehat / Layak Kredit
+UMKM-0845,Kuliner / F&B,57.37,33.36,11.87,8.48,79.47,50,Sehat / Layak Kredit
+UMKM-0846,Kuliner / F&B,23.21,10.95,6.14,6.41,71.68,29,Berisiko Likuiditas
+UMKM-0847,Jasa & Kreatif,21.89,7.0,5.29,6.96,54.97,68,Berisiko Likuiditas
+UMKM-0848,Kuliner / F&B,47.52,26.13,8.96,12.43,69.02,60,Berisiko Likuiditas
+UMKM-0849,Manufaktur Ringan,88.23,56.99,13.09,3.74,166.1,15,Sehat / Layak Kredit
+UMKM-0850,Manufaktur Ringan,31.73,19.77,7.33,3.02,59.51,7,Berisiko Likuiditas
+UMKM-0851,Ritel & Perdagangan,101.67,54.73,23.13,23.53,191.57,33,Berisiko Likuiditas
+UMKM-0852,Kuliner / F&B,36.04,14.89,6.09,5.99,41.43,52,Sehat / Layak Kredit
+UMKM-0853,Ritel & Perdagangan,81.48,46.08,17.34,4.95,101.32,112,Sehat / Layak Kredit
+UMKM-0854,Jasa & Kreatif,62.52,30.03,9.89,13.1,160.1,39,Sehat / Layak Kredit
+UMKM-0855,Jasa & Kreatif,27.26,13.41,4.91,7.23,21.65,39,Berisiko Likuiditas
+UMKM-0856,Ritel & Perdagangan,50.12,31.07,8.09,11.25,146.47,99,Berisiko Likuiditas
+UMKM-0857,Kuliner / F&B,41.35,19.29,9.26,8.96,51.57,71,Sehat / Layak Kredit
+UMKM-0858,Jasa & Kreatif,66.42,33.11,15.95,2.21,47.47,29,Sehat / Layak Kredit
+UMKM-0859,Kuliner / F&B,33.36,19.68,5.38,4.33,87.62,55,Sehat / Layak Kredit
+UMKM-0860,Manufaktur Ringan,73.28,34.87,18.89,6.98,149.02,53,Sehat / Layak Kredit
+UMKM-0861,Ritel & Perdagangan,70.68,47.61,16.71,15.04,277.35,77,Berisiko Likuiditas
+UMKM-0862,Jasa & Kreatif,64.36,34.9,19.06,1.95,166.8,84,Sehat / Layak Kredit
+UMKM-0863,Manufaktur Ringan,58.57,33.62,10.59,14.53,163.31,86,Berisiko Likuiditas
+UMKM-0864,Kuliner / F&B,28.65,16.27,7.23,4.37,21.18,4,Berisiko Likuiditas
+UMKM-0865,Ritel & Perdagangan,109.11,77.28,20.08,14.55,369.45,113,Berisiko Likuiditas
+UMKM-0866,Manufaktur Ringan,47.0,26.32,9.25,10.41,115.89,104,Berisiko Likuiditas
+UMKM-0867,Kuliner / F&B,11.25,4.76,2.78,0.47,5.08,5,Sehat / Layak Kredit
+UMKM-0868,Manufaktur Ringan,86.81,48.03,18.53,2.94,176.89,40,Sehat / Layak Kredit
+UMKM-0869,Ritel & Perdagangan,83.73,44.39,24.28,9.97,148.93,73,Berisiko Likuiditas
+UMKM-0870,Kuliner / F&B,13.81,8.19,3.75,3.39,11.37,60,Berisiko Likuiditas
+UMKM-0871,Ritel & Perdagangan,90.83,55.95,21.18,20.16,270.86,82,Berisiko Likuiditas
+UMKM-0872,Manufaktur Ringan,34.21,18.55,9.98,4.55,31.83,104,Berisiko Likuiditas
+UMKM-0873,Kuliner / F&B,40.65,23.0,7.82,4.81,83.0,90,Sehat / Layak Kredit
+UMKM-0874,Manufaktur Ringan,53.06,27.05,14.55,12.3,139.72,44,Berisiko Likuiditas
+UMKM-0875,Kuliner / F&B,28.09,10.05,4.52,6.17,64.09,3,Berisiko Likuiditas
+UMKM-0876,Kuliner / F&B,37.23,15.75,7.17,7.32,46.41,55,Sehat / Layak Kredit
+UMKM-0877,Jasa & Kreatif,55.71,27.87,8.3,13.47,152.27,114,Berisiko Likuiditas
+UMKM-0878,Kuliner / F&B,9.09,4.09,1.32,2.78,9.9,5,Berisiko Likuiditas
+UMKM-0879,Jasa & Kreatif,21.43,6.87,4.7,6.29,21.68,76,Berisiko Likuiditas
+UMKM-0880,Jasa & Kreatif,42.54,22.27,6.95,8.94,48.67,18,Sehat / Layak Kredit
+UMKM-0881,Ritel & Perdagangan,57.09,39.0,12.5,16.7,224.46,15,Berisiko Likuiditas
+UMKM-0882,Manufaktur Ringan,41.92,21.71,8.25,7.76,50.23,5,Sehat / Layak Kredit
+UMKM-0883,Kuliner / F&B,58.09,22.02,16.94,4.28,102.9,34,Sehat / Layak Kredit
+UMKM-0884,Manufaktur Ringan,53.97,36.03,13.4,5.59,63.06,114,Berisiko Likuiditas
+UMKM-0885,Jasa & Kreatif,31.82,13.44,7.08,5.38,23.59,53,Sehat / Layak Kredit
+UMKM-0886,Kuliner / F&B,44.68,16.94,6.95,2.76,87.38,55,Sehat / Layak Kredit
+UMKM-0887,Kuliner / F&B,15.1,6.49,2.67,1.17,7.84,49,Berisiko Likuiditas
+UMKM-0888,Kuliner / F&B,10.22,4.67,2.89,1.91,28.54,80,Berisiko Likuiditas
+UMKM-0889,Kuliner / F&B,18.46,5.95,3.96,4.11,17.61,60,Sehat / Layak Kredit
+UMKM-0890,Kuliner / F&B,53.52,18.84,14.18,15.64,83.22,14,Berisiko Likuiditas
+UMKM-0891,Ritel & Perdagangan,41.13,21.27,9.53,1.67,61.79,45,Sehat / Layak Kredit
+UMKM-0892,Kuliner / F&B,57.86,31.32,10.44,1.79,59.98,59,Sehat / Layak Kredit
+UMKM-0893,Kuliner / F&B,17.27,7.34,3.29,4.41,38.71,6,Sehat / Layak Kredit
+UMKM-0894,Ritel & Perdagangan,32.53,22.15,5.78,6.9,61.83,64,Berisiko Likuiditas
+UMKM-0895,Kuliner / F&B,10.63,5.25,3.04,0.69,5.57,59,Sehat / Layak Kredit
+UMKM-0896,Kuliner / F&B,23.11,11.99,6.81,6.79,52.67,110,Berisiko Likuiditas
+UMKM-0897,Ritel & Perdagangan,133.62,76.93,20.03,31.75,271.97,116,Berisiko Likuiditas
+UMKM-0898,Kuliner / F&B,54.51,23.63,8.4,6.33,132.19,48,Sehat / Layak Kredit
+UMKM-0899,Ritel & Perdagangan,100.08,69.99,16.22,2.69,58.12,43,Berisiko Likuiditas
+UMKM-0900,Jasa & Kreatif,57.29,27.84,10.25,6.01,88.25,108,Sehat / Layak Kredit
+UMKM-0901,Jasa & Kreatif,57.57,17.4,11.39,11.95,32.8,72,Sehat / Layak Kredit
+UMKM-0902,Ritel & Perdagangan,50.98,25.88,12.32,14.08,83.64,62,Berisiko Likuiditas
+UMKM-0903,Ritel & Perdagangan,121.39,71.67,28.73,24.92,226.88,87,Berisiko Likuiditas
+UMKM-0904,Ritel & Perdagangan,18.46,11.84,3.4,2.76,28.82,32,Berisiko Likuiditas
+UMKM-0905,Ritel & Perdagangan,34.5,24.53,9.53,9.58,77.66,81,Berisiko Likuiditas
+UMKM-0906,Kuliner / F&B,47.32,28.56,11.41,6.86,99.42,52,Sehat / Layak Kredit
+UMKM-0907,Kuliner / F&B,32.09,17.18,6.77,7.6,40.25,25,Berisiko Likuiditas
+UMKM-0908,Ritel & Perdagangan,36.35,20.99,7.65,1.14,67.8,7,Sehat / Layak Kredit
+UMKM-0909,Kuliner / F&B,57.42,29.9,12.16,9.26,61.19,32,Sehat / Layak Kredit
+UMKM-0910,Manufaktur Ringan,72.66,41.18,15.31,3.67,86.86,8,Sehat / Layak Kredit
+UMKM-0911,Jasa & Kreatif,39.32,18.31,9.19,6.39,39.23,64,Sehat / Layak Kredit
+UMKM-0912,Kuliner / F&B,60.15,25.3,17.59,10.54,129.91,24,Sehat / Layak Kredit
+UMKM-0913,Manufaktur Ringan,54.24,26.27,15.66,8.26,56.55,57,Berisiko Likuiditas
+UMKM-0914,Kuliner / F&B,17.38,7.68,5.01,4.0,30.29,104,Berisiko Likuiditas
+UMKM-0915,Ritel & Perdagangan,18.39,12.65,3.63,3.78,53.62,84,Berisiko Likuiditas
+UMKM-0916,Manufaktur Ringan,33.11,19.83,5.94,7.7,95.48,93,Berisiko Likuiditas
+UMKM-0917,Kuliner / F&B,31.52,11.04,6.98,0.56,33.07,26,Sehat / Layak Kredit
+UMKM-0918,Ritel & Perdagangan,102.91,66.96,17.9,8.65,132.38,62,Sehat / Layak Kredit
+UMKM-0919,Kuliner / F&B,60.73,26.1,9.51,13.83,72.6,26,Sehat / Layak Kredit
+UMKM-0920,Kuliner / F&B,46.77,26.55,7.64,2.78,106.89,27,Sehat / Layak Kredit
+UMKM-0921,Kuliner / F&B,14.93,7.61,4.24,3.04,14.72,67,Sehat / Layak Kredit
+UMKM-0922,Ritel & Perdagangan,128.66,75.84,33.9,20.59,417.43,42,Berisiko Likuiditas
+UMKM-0923,Kuliner / F&B,20.29,11.45,3.55,3.61,63.42,71,Sehat / Layak Kredit
+UMKM-0924,Kuliner / F&B,62.28,20.86,10.21,11.0,95.49,96,Sehat / Layak Kredit
+UMKM-0925,Ritel & Perdagangan,132.94,82.16,29.3,11.95,325.06,29,Berisiko Likuiditas
+UMKM-0926,Manufaktur Ringan,69.95,44.71,9.94,12.45,129.69,63,Berisiko Likuiditas
+UMKM-0927,Kuliner / F&B,47.01,22.14,12.34,7.54,43.42,99,Sehat / Layak Kredit
+UMKM-0928,Ritel & Perdagangan,118.19,64.63,28.04,4.25,238.9,96,Sehat / Layak Kredit
+UMKM-0929,Kuliner / F&B,43.73,17.32,11.75,11.52,139.59,33,Berisiko Likuiditas
+UMKM-0930,Kuliner / F&B,49.9,28.94,11.14,10.85,150.93,118,Berisiko Likuiditas
+UMKM-0931,Ritel & Perdagangan,117.39,80.81,18.3,4.48,141.07,49,Sehat / Layak Kredit
+UMKM-0932,Ritel & Perdagangan,27.23,13.71,6.5,8.38,92.01,17,Berisiko Likuiditas
+UMKM-0933,Kuliner / F&B,44.43,17.36,11.29,12.48,39.8,9,Berisiko Likuiditas
+UMKM-0934,Ritel & Perdagangan,20.34,11.46,4.32,0.94,32.01,119,Sehat / Layak Kredit
+UMKM-0935,Kuliner / F&B,36.85,20.8,10.68,6.23,126.55,16,Berisiko Likuiditas
+UMKM-0936,Ritel & Perdagangan,85.13,57.49,16.56,22.11,152.12,35,Berisiko Likuiditas
+UMKM-0937,Manufaktur Ringan,50.26,26.47,10.99,9.43,60.54,101,Berisiko Likuiditas
+UMKM-0938,Ritel & Perdagangan,78.33,48.77,23.23,19.56,83.15,18,Berisiko Likuiditas
+UMKM-0939,Kuliner / F&B,34.26,14.12,4.99,3.77,49.83,42,Sehat / Layak Kredit
+UMKM-0940,Kuliner / F&B,25.01,13.05,4.82,2.41,23.02,8,Sehat / Layak Kredit
+UMKM-0941,Ritel & Perdagangan,106.14,57.88,26.91,1.76,157.08,72,Sehat / Layak Kredit
+UMKM-0942,Kuliner / F&B,49.2,29.7,14.11,9.39,103.29,16,Berisiko Likuiditas
+UMKM-0943,Jasa & Kreatif,21.93,10.88,4.58,1.5,24.04,98,Sehat / Layak Kredit
+UMKM-0944,Kuliner / F&B,36.1,12.44,6.19,10.92,101.41,27,Berisiko Likuiditas
+UMKM-0945,Kuliner / F&B,9.98,3.57,2.86,1.63,15.44,74,Sehat / Layak Kredit
+UMKM-0946,Kuliner / F&B,46.31,15.54,7.33,0.52,81.83,33,Sehat / Layak Kredit
+UMKM-0947,Manufaktur Ringan,65.21,40.26,10.33,12.54,159.98,39,Berisiko Likuiditas
+UMKM-0948,Jasa & Kreatif,45.08,12.32,6.44,1.88,36.95,52,Sehat / Layak Kredit
+UMKM-0949,Kuliner / F&B,56.42,27.07,12.15,17.72,156.42,13,Berisiko Likuiditas
+UMKM-0950,Jasa & Kreatif,20.93,8.45,4.56,4.27,57.78,65,Berisiko Likuiditas
+UMKM-0951,Jasa & Kreatif,21.27,9.94,4.7,4.7,22.98,12,Berisiko Likuiditas
+UMKM-0952,Jasa & Kreatif,18.84,9.44,3.1,1.95,19.16,15,Sehat / Layak Kredit
+UMKM-0953,Manufaktur Ringan,24.63,13.63,4.25,4.57,55.76,20,Sehat / Layak Kredit
+UMKM-0954,Kuliner / F&B,43.67,14.69,11.96,7.37,72.41,69,Sehat / Layak Kredit
+UMKM-0955,Manufaktur Ringan,62.88,33.09,16.08,10.53,122.23,96,Berisiko Likuiditas
+UMKM-0956,Manufaktur Ringan,21.65,13.74,5.76,2.21,21.56,84,Sehat / Layak Kredit
+UMKM-0957,Kuliner / F&B,13.75,5.22,4.12,0.15,23.27,26,Sehat / Layak Kredit
+UMKM-0958,Kuliner / F&B,56.01,21.44,8.49,12.77,75.46,36,Sehat / Layak Kredit
+UMKM-0959,Ritel & Perdagangan,46.52,31.11,13.41,7.44,78.72,94,Berisiko Likuiditas
+UMKM-0960,Kuliner / F&B,36.3,12.96,7.41,4.31,70.12,51,Sehat / Layak Kredit
+UMKM-0961,Kuliner / F&B,37.65,18.44,5.36,9.49,54.88,42,Berisiko Likuiditas
+UMKM-0962,Kuliner / F&B,28.9,10.17,6.95,1.38,64.0,84,Sehat / Layak Kredit
+UMKM-0963,Kuliner / F&B,36.68,17.17,5.16,6.07,48.65,22,Sehat / Layak Kredit
+UMKM-0964,Kuliner / F&B,28.19,12.57,5.71,6.1,29.87,36,Sehat / Layak Kredit
+UMKM-0965,Ritel & Perdagangan,103.86,69.23,24.62,6.41,292.01,118,Berisiko Likuiditas
+UMKM-0966,Kuliner / F&B,39.74,23.35,7.39,4.44,32.9,70,Berisiko Likuiditas
+UMKM-0967,Ritel & Perdagangan,89.35,57.72,24.46,6.86,84.53,32,Berisiko Likuiditas
+UMKM-0968,Ritel & Perdagangan,37.87,22.78,10.77,0.98,107.19,42,Sehat / Layak Kredit
+UMKM-0969,Manufaktur Ringan,90.57,54.73,22.31,13.62,274.07,110,Berisiko Likuiditas
+UMKM-0970,Jasa & Kreatif,26.62,9.57,7.32,1.87,56.24,21,Sehat / Layak Kredit
+UMKM-0971,Ritel & Perdagangan,22.49,13.14,4.75,1.21,17.14,10,Sehat / Layak Kredit
+UMKM-0972,Manufaktur Ringan,53.92,26.03,10.91,16.45,81.54,86,Berisiko Likuiditas
+UMKM-0973,Jasa & Kreatif,29.1,13.14,7.34,3.64,15.71,50,Berisiko Likuiditas
+UMKM-0974,Ritel & Perdagangan,73.23,49.15,14.73,10.79,126.26,42,Berisiko Likuiditas
+UMKM-0975,Ritel & Perdagangan,87.13,59.83,24.59,13.94,266.79,95,Berisiko Likuiditas
+UMKM-0976,Kuliner / F&B,61.2,32.87,14.22,12.9,41.09,117,Berisiko Likuiditas
+UMKM-0977,Ritel & Perdagangan,80.49,46.61,12.32,5.63,216.74,69,Sehat / Layak Kredit
+UMKM-0978,Jasa & Kreatif,66.65,21.41,19.77,8.65,68.52,55,Sehat / Layak Kredit
+UMKM-0979,Kuliner / F&B,50.45,18.69,8.6,7.71,50.06,37,Sehat / Layak Kredit
+UMKM-0980,Jasa & Kreatif,52.31,26.02,10.82,1.71,53.72,77,Sehat / Layak Kredit
+UMKM-0981,Jasa & Kreatif,27.44,15.09,4.61,0.36,20.69,105,Sehat / Layak Kredit
+UMKM-0982,Manufaktur Ringan,92.63,53.2,19.76,28.06,257.95,38,Berisiko Likuiditas
+UMKM-0983,Manufaktur Ringan,87.95,50.53,21.17,7.88,232.56,17,Sehat / Layak Kredit
+UMKM-0984,Kuliner / F&B,36.71,20.89,9.04,4.22,113.14,114,Berisiko Likuiditas
+UMKM-0985,Jasa & Kreatif,44.18,20.56,10.3,13.42,33.46,56,Berisiko Likuiditas
+UMKM-0986,Ritel & Perdagangan,78.61,39.79,14.11,11.99,159.63,69,Sehat / Layak Kredit
+UMKM-0987,Manufaktur Ringan,39.96,25.64,8.32,8.44,114.86,35,Berisiko Likuiditas
+UMKM-0988,Jasa & Kreatif,74.39,24.8,16.34,8.34,92.91,108,Sehat / Layak Kredit
+UMKM-0989,Ritel & Perdagangan,80.85,54.59,18.86,24.87,247.27,10,Berisiko Likuiditas
+UMKM-0990,Kuliner / F&B,37.19,22.4,5.49,4.43,99.68,19,Sehat / Layak Kredit
+UMKM-0991,Kuliner / F&B,25.73,15.07,6.79,6.12,81.49,8,Berisiko Likuiditas
+UMKM-0992,Manufaktur Ringan,54.9,25.44,9.99,7.97,45.79,84,Sehat / Layak Kredit
+UMKM-0993,Ritel & Perdagangan,109.13,66.4,18.44,25.95,147.49,78,Berisiko Likuiditas
+UMKM-0994,Kuliner / F&B,43.22,22.46,8.67,13.22,139.04,56,Berisiko Likuiditas
+UMKM-0995,Kuliner / F&B,9.2,4.94,1.34,1.79,17.46,77,Sehat / Layak Kredit
+UMKM-0996,Ritel & Perdagangan,66.72,37.59,15.79,1.69,48.16,64,Sehat / Layak Kredit
+UMKM-0997,Ritel & Perdagangan,87.07,44.73,22.24,7.09,191.6,115,Sehat / Layak Kredit
+UMKM-0998,Kuliner / F&B,47.11,28.48,8.62,12.32,37.59,110,Berisiko Likuiditas
+UMKM-0999,Kuliner / F&B,22.9,13.83,5.87,1.79,40.88,72,Berisiko Likuiditas
+UMKM-1000,Manufaktur Ringan,73.55,48.74,16.38,3.4,146.07,87,Berisiko Likuiditas
+UMKM-1001,Jasa & Kreatif,50.94,18.23,10.44,15.83,41.2,114,Berisiko Likuiditas
+UMKM-1002,Manufaktur Ringan,48.77,26.71,12.4,9.62,71.48,112,Berisiko Likuiditas
+UMKM-1003,Kuliner / F&B,30.15,13.66,8.52,4.15,26.89,108,Sehat / Layak Kredit
+UMKM-1004,Jasa & Kreatif,23.08,6.32,4.98,0.3,9.81,65,Berisiko Likuiditas
+UMKM-1005,Kuliner / F&B,39.9,16.11,7.81,11.82,42.86,99,Berisiko Likuiditas
+UMKM-1006,Manufaktur Ringan,79.93,45.32,14.17,21.75,220.06,17,Berisiko Likuiditas
+UMKM-1007,Ritel & Perdagangan,103.47,66.01,22.29,31.82,307.61,39,Berisiko Likuiditas
+UMKM-1008,Manufaktur Ringan,21.86,14.04,4.34,5.92,53.66,77,Berisiko Likuiditas
+UMKM-1009,Manufaktur Ringan,20.68,9.66,3.72,4.5,56.79,105,Sehat / Layak Kredit
+UMKM-1010,Jasa & Kreatif,50.52,27.34,11.59,5.77,94.1,75,Sehat / Layak Kredit
+UMKM-1011,Kuliner / F&B,39.87,18.77,6.5,5.86,48.84,79,Sehat / Layak Kredit
+UMKM-1012,Ritel & Perdagangan,50.35,28.04,7.26,4.96,88.83,112,Sehat / Layak Kredit
+UMKM-1013,Jasa & Kreatif,72.09,23.22,13.82,4.83,95.18,7,Sehat / Layak Kredit
+UMKM-1014,Kuliner / F&B,54.67,19.41,13.39,6.33,108.3,41,Sehat / Layak Kredit
+UMKM-1015,Kuliner / F&B,12.48,7.29,1.9,2.86,39.38,86,Berisiko Likuiditas
+UMKM-1016,Ritel & Perdagangan,126.07,76.99,31.01,36.93,454.21,76,Berisiko Likuiditas
+UMKM-1017,Jasa & Kreatif,36.67,14.35,5.42,2.54,64.53,80,Sehat / Layak Kredit
+UMKM-1018,Kuliner / F&B,29.89,17.23,7.77,2.82,26.17,30,Berisiko Likuiditas
+UMKM-1019,Jasa & Kreatif,68.62,26.34,15.65,20.78,76.3,59,Berisiko Likuiditas
+UMKM-1020,Ritel & Perdagangan,29.01,15.33,6.55,8.71,45.71,25,Berisiko Likuiditas
+UMKM-1021,Kuliner / F&B,42.51,14.33,10.53,7.42,81.41,27,Berisiko Likuiditas
+UMKM-1022,Ritel & Perdagangan,75.2,49.6,11.89,10.23,143.92,108,Berisiko Likuiditas
+UMKM-1023,Jasa & Kreatif,73.22,24.58,11.08,8.58,121.91,73,Sehat / Layak Kredit
+UMKM-1024,Ritel & Perdagangan,31.61,20.43,7.08,6.58,53.87,33,Berisiko Likuiditas
+UMKM-1025,Ritel & Perdagangan,25.25,15.12,6.59,6.47,57.33,69,Berisiko Likuiditas
+UMKM-1026,Kuliner / F&B,36.36,14.5,9.3,2.5,83.83,116,Sehat / Layak Kredit
+UMKM-1027,Kuliner / F&B,57.3,23.85,9.66,4.82,69.46,28,Sehat / Layak Kredit
+UMKM-1028,Kuliner / F&B,11.74,6.33,2.69,1.42,30.74,87,Sehat / Layak Kredit
+UMKM-1029,Jasa & Kreatif,68.08,32.48,13.15,16.39,64.55,32,Berisiko Likuiditas
+UMKM-1030,Kuliner / F&B,44.84,26.1,6.58,11.99,100.81,82,Berisiko Likuiditas
+UMKM-1031,Ritel & Perdagangan,45.38,28.23,10.18,9.67,61.36,53,Berisiko Likuiditas
+UMKM-1032,Kuliner / F&B,37.47,17.94,7.65,3.83,75.82,5,Sehat / Layak Kredit
+UMKM-1033,Kuliner / F&B,53.04,20.44,13.17,13.74,105.56,34,Berisiko Likuiditas
+UMKM-1034,Jasa & Kreatif,33.33,14.43,6.71,3.48,16.55,73,Sehat / Layak Kredit
+UMKM-1035,Ritel & Perdagangan,51.33,30.85,13.9,15.31,130.98,102,Berisiko Likuiditas
+UMKM-1036,Kuliner / F&B,27.34,12.84,5.75,2.12,20.26,41,Berisiko Likuiditas
+UMKM-1037,Ritel & Perdagangan,25.72,15.34,4.55,2.58,63.81,39,Sehat / Layak Kredit
+UMKM-1038,Manufaktur Ringan,75.93,34.78,17.62,19.27,46.6,35,Berisiko Likuiditas
+UMKM-1039,Manufaktur Ringan,55.56,25.05,7.88,7.73,42.67,39,Sehat / Layak Kredit
+UMKM-1040,Ritel & Perdagangan,128.25,64.23,22.84,38.59,137.74,85,Berisiko Likuiditas
+UMKM-1041,Jasa & Kreatif,51.55,26.09,13.3,14.61,100.35,113,Berisiko Likuiditas
+UMKM-1042,Manufaktur Ringan,50.59,26.11,11.6,5.28,36.57,25,Sehat / Layak Kredit
+UMKM-1043,Manufaktur Ringan,33.17,16.28,9.5,5.12,24.2,99,Berisiko Likuiditas
+UMKM-1044,Kuliner / F&B,17.35,7.04,4.63,5.05,57.31,38,Berisiko Likuiditas
+UMKM-1045,Ritel & Perdagangan,46.72,26.31,10.36,12.15,36.35,78,Berisiko Likuiditas
+UMKM-1046,Ritel & Perdagangan,49.47,32.75,10.51,15.67,44.71,84,Berisiko Likuiditas
+UMKM-1047,Ritel & Perdagangan,81.28,51.35,14.95,10.89,220.55,36,Berisiko Likuiditas
+UMKM-1048,Jasa & Kreatif,65.29,27.11,17.77,6.8,90.73,3,Berisiko Likuiditas
+UMKM-1049,Jasa & Kreatif,26.89,8.78,8.06,1.84,19.23,100,Sehat / Layak Kredit
+UMKM-1050,Kuliner / F&B,14.3,5.52,3.06,2.06,31.06,113,Sehat / Layak Kredit
+UMKM-1051,Manufaktur Ringan,81.82,47.45,13.81,3.35,48.98,77,Sehat / Layak Kredit
+UMKM-1052,Jasa & Kreatif,41.01,11.86,7.29,12.27,97.17,11,Sehat / Layak Kredit
+UMKM-1053,Jasa & Kreatif,62.01,32.84,16.32,14.99,82.04,96,Berisiko Likuiditas
+UMKM-1054,Kuliner / F&B,20.17,10.55,4.13,6.03,17.77,55,Berisiko Likuiditas
+UMKM-1055,Kuliner / F&B,61.3,26.3,12.41,2.63,105.18,45,Sehat / Layak Kredit
+UMKM-1056,Manufaktur Ringan,88.61,43.28,14.12,3.23,196.28,117,Sehat / Layak Kredit
+UMKM-1057,Manufaktur Ringan,43.24,24.51,8.83,11.89,83.79,105,Sehat / Layak Kredit
+UMKM-1058,Manufaktur Ringan,78.6,35.72,15.12,16.09,93.57,106,Sehat / Layak Kredit
+UMKM-1059,Ritel & Perdagangan,59.44,32.68,16.62,15.6,82.97,102,Berisiko Likuiditas
+UMKM-1060,Kuliner / F&B,30.39,11.36,7.07,9.33,57.16,79,Berisiko Likuiditas
+UMKM-1061,Jasa & Kreatif,31.86,11.11,5.91,5.04,24.79,56,Sehat / Layak Kredit
+UMKM-1062,Jasa & Kreatif,27.26,13.09,4.71,2.99,40.54,12,Berisiko Likuiditas
+UMKM-1063,Kuliner / F&B,61.39,21.6,16.86,9.8,121.24,43,Sehat / Layak Kredit
+UMKM-1064,Manufaktur Ringan,89.75,48.31,19.63,25.83,275.63,44,Berisiko Likuiditas
+UMKM-1065,Jasa & Kreatif,44.41,17.52,11.05,12.27,98.99,5,Sehat / Layak Kredit
+UMKM-1066,Kuliner / F&B,10.98,4.27,2.95,3.01,20.47,23,Berisiko Likuiditas
+UMKM-1067,Kuliner / F&B,11.32,6.77,2.76,1.45,30.63,6,Berisiko Likuiditas
+UMKM-1068,Manufaktur Ringan,66.15,36.04,19.15,1.66,68.78,86,Sehat / Layak Kredit
+UMKM-1069,Manufaktur Ringan,61.21,36.78,12.31,5.96,148.29,28,Sehat / Layak Kredit
+UMKM-1070,Kuliner / F&B,13.33,5.97,2.14,4.05,24.05,60,Sehat / Layak Kredit
+UMKM-1071,Ritel & Perdagangan,60.93,40.61,11.51,11.81,138.04,114,Berisiko Likuiditas
+UMKM-1072,Kuliner / F&B,40.28,22.11,6.52,3.26,100.75,114,Sehat / Layak Kredit
+UMKM-1073,Jasa & Kreatif,25.79,13.48,3.99,4.0,68.14,80,Sehat / Layak Kredit
+UMKM-1074,Ritel & Perdagangan,96.28,63.02,28.21,16.82,190.08,61,Berisiko Likuiditas
+UMKM-1075,Manufaktur Ringan,85.3,46.66,21.38,24.73,284.46,81,Berisiko Likuiditas
+UMKM-1076,Ritel & Perdagangan,38.87,24.58,5.82,5.37,78.16,77,Berisiko Likuiditas
+UMKM-1077,Kuliner / F&B,29.6,12.61,4.77,6.46,49.47,35,Berisiko Likuiditas
+UMKM-1078,Manufaktur Ringan,82.62,53.19,15.57,11.83,158.36,18,Berisiko Likuiditas
+UMKM-1079,Ritel & Perdagangan,117.55,79.52,23.02,26.46,137.12,38,Berisiko Likuiditas
+UMKM-1080,Ritel & Perdagangan,95.04,66.58,18.56,19.26,74.39,29,Berisiko Likuiditas
+UMKM-1081,Ritel & Perdagangan,59.24,38.61,11.96,6.95,173.94,78,Berisiko Likuiditas
+UMKM-1082,Jasa & Kreatif,26.17,6.66,4.36,5.18,43.03,87,Sehat / Layak Kredit
+UMKM-1083,Kuliner / F&B,59.44,20.33,16.83,4.8,115.22,20,Sehat / Layak Kredit
+UMKM-1084,Manufaktur Ringan,79.45,46.79,17.39,1.78,227.86,35,Sehat / Layak Kredit
+UMKM-1085,Kuliner / F&B,8.54,4.8,1.55,1.77,15.57,77,Berisiko Likuiditas
+UMKM-1086,Manufaktur Ringan,39.87,22.06,9.01,8.6,113.99,27,Sehat / Layak Kredit
+UMKM-1087,Ritel & Perdagangan,17.16,12.1,2.62,3.83,53.36,16,Berisiko Likuiditas
+UMKM-1088,Kuliner / F&B,35.76,20.87,8.02,10.67,79.24,96,Berisiko Likuiditas
+UMKM-1089,Kuliner / F&B,53.75,21.18,15.26,15.71,173.95,92,Berisiko Likuiditas
+UMKM-1090,Kuliner / F&B,32.89,16.78,6.97,3.77,47.49,4,Sehat / Layak Kredit
+UMKM-1091,Kuliner / F&B,18.43,7.92,3.86,3.74,12.66,108,Sehat / Layak Kredit
+UMKM-1092,Jasa & Kreatif,13.79,7.26,3.86,2.58,8.58,66,Berisiko Likuiditas
+UMKM-1093,Jasa & Kreatif,38.13,15.07,9.29,0.6,62.31,61,Sehat / Layak Kredit
+UMKM-1094,Kuliner / F&B,10.16,6.28,2.21,2.48,20.97,97,Berisiko Likuiditas
+UMKM-1095,Kuliner / F&B,41.77,23.84,6.14,3.48,106.41,106,Berisiko Likuiditas
+UMKM-1096,Kuliner / F&B,64.9,40.16,11.07,6.94,116.89,107,Sehat / Layak Kredit
+UMKM-1097,Kuliner / F&B,58.24,25.9,14.87,17.16,103.31,81,Berisiko Likuiditas
+UMKM-1098,Kuliner / F&B,52.9,21.86,10.17,0.71,86.2,25,Sehat / Layak Kredit
+UMKM-1099,Manufaktur Ringan,29.19,16.72,8.19,4.0,57.76,18,Berisiko Likuiditas
+UMKM-1100,Kuliner / F&B,35.29,13.12,9.19,10.33,72.04,32,Berisiko Likuiditas
+UMKM-1101,Kuliner / F&B,35.73,19.35,9.96,7.29,92.97,15,Berisiko Likuiditas
+UMKM-1102,Jasa & Kreatif,52.65,20.61,12.19,1.28,82.12,17,Sehat / Layak Kredit
+UMKM-1103,Jasa & Kreatif,24.24,9.28,5.79,6.03,19.02,97,Sehat / Layak Kredit
+UMKM-1104,Kuliner / F&B,54.77,27.13,12.12,5.95,122.93,75,Sehat / Layak Kredit
+UMKM-1105,Ritel & Perdagangan,102.59,60.57,24.69,23.27,288.93,55,Berisiko Likuiditas
+UMKM-1106,Manufaktur Ringan,54.37,27.75,9.71,8.68,146.35,21,Sehat / Layak Kredit
+UMKM-1107,Jasa & Kreatif,33.17,9.3,9.75,7.04,50.16,102,Berisiko Likuiditas
+UMKM-1108,Ritel & Perdagangan,43.03,25.39,11.39,10.72,59.92,97,Berisiko Likuiditas
+UMKM-1109,Ritel & Perdagangan,36.09,19.2,6.52,10.59,33.69,20,Berisiko Likuiditas
+UMKM-1110,Ritel & Perdagangan,36.17,24.55,8.2,1.83,97.58,10,Berisiko Likuiditas
+UMKM-1111,Kuliner / F&B,49.86,25.47,13.96,1.78,134.09,85,Berisiko Likuiditas
+UMKM-1112,Kuliner / F&B,22.41,9.91,4.51,5.74,38.77,25,Berisiko Likuiditas
+UMKM-1113,Kuliner / F&B,37.02,13.48,8.81,6.86,77.91,118,Sehat / Layak Kredit
+UMKM-1114,Kuliner / F&B,39.27,24.03,8.25,6.98,133.76,94,Berisiko Likuiditas
+UMKM-1115,Manufaktur Ringan,84.45,40.14,24.62,11.93,48.08,95,Berisiko Likuiditas
+UMKM-1116,Jasa & Kreatif,28.5,14.71,5.67,1.55,57.41,16,Sehat / Layak Kredit
+UMKM-1117,Jasa & Kreatif,38.21,18.95,10.89,1.8,67.79,29,Sehat / Layak Kredit
+UMKM-1118,Jasa & Kreatif,13.64,5.37,3.08,0.85,14.28,3,Sehat / Layak Kredit
+UMKM-1119,Manufaktur Ringan,89.71,53.34,18.23,7.96,274.23,92,Sehat / Layak Kredit
+UMKM-1120,Jasa & Kreatif,38.89,12.71,6.63,8.47,16.72,58,Sehat / Layak Kredit
+UMKM-1121,Jasa & Kreatif,15.18,4.02,3.21,2.25,30.31,60,Sehat / Layak Kredit
+UMKM-1122,Manufaktur Ringan,68.12,31.02,14.23,19.16,94.95,62,Berisiko Likuiditas
+UMKM-1123,Jasa & Kreatif,74.52,33.36,11.03,3.16,150.02,103,Sehat / Layak Kredit
+UMKM-1124,Kuliner / F&B,36.73,17.76,6.81,11.17,108.76,71,Berisiko Likuiditas
+UMKM-1125,Manufaktur Ringan,61.06,28.38,14.83,11.73,175.69,21,Sehat / Layak Kredit
+UMKM-1126,Ritel & Perdagangan,58.69,37.6,9.43,8.42,77.44,19,Berisiko Likuiditas
+UMKM-1127,Jasa & Kreatif,14.68,4.8,3.73,2.33,19.19,39,Sehat / Layak Kredit
+UMKM-1128,Manufaktur Ringan,59.49,30.92,11.78,1.82,154.44,82,Sehat / Layak Kredit
+UMKM-1129,Jasa & Kreatif,38.78,20.73,6.96,6.78,68.9,63,Sehat / Layak Kredit
+UMKM-1130,Kuliner / F&B,54.36,29.51,13.36,4.53,41.89,33,Sehat / Layak Kredit
+UMKM-1131,Kuliner / F&B,57.11,34.42,12.73,6.81,69.0,9,Berisiko Likuiditas
+UMKM-1132,Manufaktur Ringan,34.63,23.23,5.64,5.81,104.25,19,Berisiko Likuiditas
+UMKM-1133,Ritel & Perdagangan,47.13,28.28,10.15,10.8,163.83,39,Berisiko Likuiditas
+UMKM-1134,Jasa & Kreatif,10.88,3.25,3.24,0.37,17.62,83,Berisiko Likuiditas
+UMKM-1135,Manufaktur Ringan,34.78,22.65,8.79,5.24,79.51,39,Berisiko Likuiditas
+UMKM-1136,Kuliner / F&B,49.71,18.21,13.76,8.43,36.62,4,Sehat / Layak Kredit
+UMKM-1137,Ritel & Perdagangan,50.77,30.1,9.53,4.65,47.58,32,Sehat / Layak Kredit
+UMKM-1138,Ritel & Perdagangan,85.66,44.51,17.9,5.5,235.14,89,Sehat / Layak Kredit
+UMKM-1139,Ritel & Perdagangan,89.27,50.19,25.28,1.56,124.09,9,Sehat / Layak Kredit
+UMKM-1140,Jasa & Kreatif,11.61,5.72,2.62,1.12,7.37,21,Sehat / Layak Kredit
+UMKM-1141,Kuliner / F&B,9.05,4.77,1.7,1.85,8.62,56,Sehat / Layak Kredit
+UMKM-1142,Ritel & Perdagangan,58.63,32.11,14.49,18.23,71.93,19,Berisiko Likuiditas
+UMKM-1143,Kuliner / F&B,32.73,13.97,7.29,3.42,64.04,45,Sehat / Layak Kredit
+UMKM-1144,Kuliner / F&B,18.36,6.35,4.67,1.3,32.05,30,Sehat / Layak Kredit
+UMKM-1145,Ritel & Perdagangan,71.3,41.42,11.13,7.56,151.77,58,Sehat / Layak Kredit
+UMKM-1146,Jasa & Kreatif,24.05,7.34,5.03,6.34,56.96,69,Berisiko Likuiditas
+UMKM-1147,Kuliner / F&B,20.97,8.47,3.36,4.37,13.25,16,Sehat / Layak Kredit
+UMKM-1148,Jasa & Kreatif,72.12,34.73,19.82,17.73,78.63,103,Berisiko Likuiditas
+UMKM-1149,Kuliner / F&B,38.58,17.41,7.05,7.61,100.28,113,Sehat / Layak Kredit
+UMKM-1150,Kuliner / F&B,64.07,38.97,12.26,20.43,218.71,115,Berisiko Likuiditas
+UMKM-1151,Manufaktur Ringan,47.62,25.52,9.59,12.83,119.24,104,Berisiko Likuiditas
+UMKM-1152,Jasa & Kreatif,28.94,10.15,5.48,0.47,36.86,99,Sehat / Layak Kredit
+UMKM-1153,Ritel & Perdagangan,95.09,47.81,26.57,14.12,141.12,36,Berisiko Likuiditas
+UMKM-1154,Jasa & Kreatif,15.27,7.1,2.75,4.31,41.89,69,Berisiko Likuiditas
+UMKM-1155,Manufaktur Ringan,90.0,58.28,22.58,5.65,120.07,98,Berisiko Likuiditas
+UMKM-1156,Kuliner / F&B,12.14,6.98,2.11,2.64,25.51,36,Berisiko Likuiditas
+UMKM-1157,Manufaktur Ringan,40.72,25.75,7.17,9.01,56.0,92,Berisiko Likuiditas
+UMKM-1158,Ritel & Perdagangan,37.31,20.5,8.17,11.5,113.76,84,Berisiko Likuiditas
+UMKM-1159,Jasa & Kreatif,28.54,9.18,7.59,0.78,29.33,11,Sehat / Layak Kredit
+UMKM-1160,Jasa & Kreatif,72.34,38.29,19.26,16.95,103.91,75,Berisiko Likuiditas
+UMKM-1161,Jasa & Kreatif,26.86,7.4,4.27,2.14,28.32,34,Sehat / Layak Kredit
+UMKM-1162,Ritel & Perdagangan,19.4,10.54,5.28,5.19,30.42,99,Berisiko Likuiditas
+UMKM-1163,Kuliner / F&B,41.68,25.71,6.95,1.02,96.35,104,Sehat / Layak Kredit
+UMKM-1164,Manufaktur Ringan,65.28,30.96,15.12,10.78,175.2,83,Sehat / Layak Kredit
+UMKM-1165,Ritel & Perdagangan,68.95,37.34,15.26,11.99,190.59,90,Sehat / Layak Kredit
+UMKM-1166,Kuliner / F&B,43.96,18.68,8.21,5.79,52.02,74,Sehat / Layak Kredit
+UMKM-1167,Kuliner / F&B,54.78,18.15,10.89,9.76,39.94,12,Sehat / Layak Kredit
+UMKM-1168,Kuliner / F&B,31.49,12.19,9.11,5.08,64.06,99,Sehat / Layak Kredit
+UMKM-1169,Jasa & Kreatif,35.63,8.92,5.67,6.26,53.33,10,Sehat / Layak Kredit
+UMKM-1170,Kuliner / F&B,55.0,27.64,11.61,16.65,41.3,82,Berisiko Likuiditas
+UMKM-1171,Manufaktur Ringan,28.82,19.53,5.0,0.39,87.03,71,Sehat / Layak Kredit
+UMKM-1172,Kuliner / F&B,18.03,10.02,3.43,5.29,56.93,105,Berisiko Likuiditas
+UMKM-1173,Kuliner / F&B,43.61,18.36,7.58,4.67,34.24,91,Sehat / Layak Kredit
+UMKM-1174,Manufaktur Ringan,55.47,25.46,13.43,1.42,132.47,93,Sehat / Layak Kredit
+UMKM-1175,Ritel & Perdagangan,118.32,73.89,19.54,26.51,250.55,52,Berisiko Likuiditas
+UMKM-1176,Ritel & Perdagangan,32.47,19.14,5.13,6.13,21.85,58,Sehat / Layak Kredit
+UMKM-1177,Kuliner / F&B,64.07,33.33,9.42,7.13,120.09,25,Sehat / Layak Kredit
+UMKM-1178,Ritel & Perdagangan,122.28,87.35,18.02,14.71,146.18,88,Berisiko Likuiditas
+UMKM-1179,Jasa & Kreatif,43.45,13.47,8.3,8.41,24.43,119,Sehat / Layak Kredit
+UMKM-1180,Manufaktur Ringan,62.7,39.92,16.88,4.32,56.2,97,Berisiko Likuiditas
+UMKM-1181,Ritel & Perdagangan,92.07,46.81,22.04,23.12,188.63,75,Berisiko Likuiditas
+UMKM-1182,Jasa & Kreatif,12.04,5.63,3.3,1.67,29.87,34,Berisiko Likuiditas
+UMKM-1183,Ritel & Perdagangan,120.94,74.51,26.95,22.87,344.77,31,Berisiko Likuiditas
+UMKM-1184,Kuliner / F&B,23.21,13.9,3.89,4.4,49.06,69,Berisiko Likuiditas
+UMKM-1185,Kuliner / F&B,51.78,28.18,9.83,5.43,131.61,76,Sehat / Layak Kredit
+UMKM-1186,Jasa & Kreatif,19.2,9.88,4.48,0.95,29.7,111,Berisiko Likuiditas
+UMKM-1187,Jasa & Kreatif,32.36,10.78,9.69,7.86,69.97,16,Sehat / Layak Kredit
+UMKM-1188,Jasa & Kreatif,61.73,21.73,8.71,9.79,25.99,11,Sehat / Layak Kredit
+UMKM-1189,Kuliner / F&B,28.9,11.3,6.11,0.94,61.78,29,Sehat / Layak Kredit
+UMKM-1190,Jasa & Kreatif,19.24,8.5,2.86,2.62,15.58,34,Sehat / Layak Kredit
+UMKM-1191,Jasa & Kreatif,68.7,20.05,10.67,9.73,133.8,109,Sehat / Layak Kredit
+UMKM-1192,Jasa & Kreatif,21.68,11.66,4.37,2.51,58.15,119,Sehat / Layak Kredit
+UMKM-1193,Manufaktur Ringan,35.65,21.5,5.44,7.03,36.53,92,Berisiko Likuiditas
+UMKM-1194,Jasa & Kreatif,74.33,27.0,15.7,1.81,28.48,44,Sehat / Layak Kredit
+UMKM-1195,Jasa & Kreatif,20.29,9.26,3.26,2.88,20.28,63,Sehat / Layak Kredit
+UMKM-1196,Jasa & Kreatif,72.49,31.23,16.64,1.05,40.84,15,Sehat / Layak Kredit
+UMKM-1197,Ritel & Perdagangan,100.6,64.89,24.14,9.82,167.68,59,Sehat / Layak Kredit
+UMKM-1198,Jasa & Kreatif,32.02,12.52,8.88,3.28,80.92,37,Sehat / Layak Kredit
+UMKM-1199,Kuliner / F&B,27.44,15.39,7.78,4.68,53.5,74,Berisiko Likuiditas
+UMKM-1200,Kuliner / F&B,44.39,18.02,8.3,5.94,99.1,15,Sehat / Layak Kredit
