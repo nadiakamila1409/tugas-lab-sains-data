@@ -1,0 +1,17 @@
+lama_usaha,sektor,jumlah_umkm,persen_berisiko,rata_margin_persen
+1. < 2 tahun,Jasa & Kreatif,44,18.2,40.6
+1. < 2 tahun,Kuliner / F&B,90,47.8,30.1
+1. < 2 tahun,Manufaktur Ringan,40,50.0,21.4
+1. < 2 tahun,Ritel & Perdagangan,49,75.5,16.0
+2. 2-4 tahun,Jasa & Kreatif,73,31.5,38.9
+2. 2-4 tahun,Kuliner / F&B,151,42.4,31.8
+2. 2-4 tahun,Manufaktur Ringan,64,56.3,22.5
+2. 2-4 tahun,Ritel & Perdagangan,95,74.7,17.7
+3. 5-7 tahun,Jasa & Kreatif,71,28.2,37.8
+3. 5-7 tahun,Kuliner / F&B,136,48.5,29.5
+3. 5-7 tahun,Manufaktur Ringan,54,57.4,21.5
+3. 5-7 tahun,Ritel & Perdagangan,106,70.8,17.1
+4. >= 8 tahun,Jasa & Kreatif,53,32.1,36.1
+4. >= 8 tahun,Kuliner / F&B,82,47.6,30.3
+4. >= 8 tahun,Manufaktur Ringan,42,71.4,22.8
+4. >= 8 tahun,Ritel & Perdagangan,50,60.0,19.7
