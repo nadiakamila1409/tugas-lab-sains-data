@@ -22,6 +22,9 @@ Proyek kuliah: sistem penilaian kelayakan dan risiko likuiditas UMKM untuk anali
 
 ## Perintah
 ```
-python etl/build_db.py
-python etl/jalankan_query.py
+python etl/perbarui.py --tanpa-ambil   # Tugas Besar: siklus pembaruan lengkap
+streamlit run dasbor/app.py            # dasbor
+python -m pytest tests -q              # tes (memakai data uji palsu)
+python etl/build_db.py                 # arsip Tugas-2
 ```
+- Data Tugas Besar ada di `data/masuk/` (lihat README di dalamnya). Jangan pernah menyalin data uji palsu dari `tests/` ke `data/masuk/`.

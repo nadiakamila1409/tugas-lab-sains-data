@@ -1,0 +1,8 @@
+nama,nilai,keterangan
+npl_waspada,5.0,NPL (%) di atas angka ini dianggap bermasalah; 5% adalah batas NPL yang lazim dipakai pengawas perbankan
+npl_naik_waspada,0.3,kenaikan NPL (poin persen) dibanding bulan lalu yang dianggap sinyal memburuk
+ganda_maks,0,jumlah baris ganda (periode+wilayah+sektor sama) yang masih boleh; lebih dari ini pemuatan dihentikan
+kosong_maks_persen,2.0,persentase sel kosong maksimum pada kolom wajib; lebih dari ini pemuatan dihentikan
+lonjakan_baki_persen,50.0,perubahan baki debet bulanan (%) di atas angka ini dicatat sebagai informasi untuk dicek
+kalah_baseline_maks,2,berapa kali berturut-turut model boleh kalah dari baseline sebelum dilatih ulang
+min_bulan_latih,12,jumlah bulan minimum sebelum model boleh dilatih
