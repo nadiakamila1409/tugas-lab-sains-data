@@ -1,0 +1,12 @@
+{
+  "_catatan": "Daftar tabel dinamis BPS yang ditarik otomatis lewat WebAPI BPS. Isi 'var' dengan ID variabel tabel dinamis (lihat data/masuk/README.md bagian WebAPI BPS). Entri dengan var '[ISI]' dilewati.",
+  "tabel": [
+    {
+      "indikator": "inflasi_yoy",
+      "keterangan": "Inflasi tahunan (y-on-y) nasional, persen",
+      "domain": "0000",
+      "var": "[ISI]",
+      "wilayah_label": "Indonesia"
+    }
+  ]
+}
