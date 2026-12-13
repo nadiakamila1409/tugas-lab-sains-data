@@ -43,13 +43,6 @@ Dashboard mendukung pembaruan dataset secara mandiri langsung dari antarmuka web
 
 ---
 
-## 🚀 Cara Menjalankan Proyek
-1. *Clone* repositori ini atau unduh file `index.html`.
-2. Buka file `index.html` langsung menggunakan peramban web modern (Chrome, Edge, Firefox, atau Safari)—tidak memerlukan instalasi server *backend*.
-3. *(Opsional)* Untuk mengaktifkan analisis AI secara penuh pada tab **Preskriptif**, klik tombol **API Key** dan masukkan kunci dari [Google AI Studio](https://aistudio.google.com/).
-
----
-
 ## 📂 Sumber Dataset
 * **Suku Bunga Acuan:** BI-7Day-RR / BI Rate (Bank Indonesia, Desember 2016 – November 2026).
 * **Imbal Hasil Obligasi:** Data Historis *Yield* Obligasi Pemerintah Indonesia 10 Tahun (Investing.com, Desember 2016 – Desember 2026).
