@@ -9,3 +9,4 @@ Satu baris per pembaruan (ditulis otomatis oleh `etl/perbarui.py`). Penanggung j
 | 2026-12-13 22.29 | 0 | 0 | 0,00% | - | - | OK (KUNCI_API belum diatur; data BPS tidak ditarik; saran: aturan cadangan (AI gagal: AI menjawab HTTP 404)) |
 | 2026-12-13 23.02 | 0 | 0 | 0,00% | - | - | OK (KUNCI_API belum diatur; data BPS tidak ditarik; saran: aturan cadangan (AI gagal: AI menjawab HTTP 503)) |
 | 2026-12-13 23.19 | 0 | 0 | 0,00% | - | - | OK (KUNCI_API belum diatur; data BPS tidak ditarik; saran: gemini-flash-latest) |
+| 2026-12-14 06.52 | 0 | 0 | 0,00% | - | - | OK (KUNCI_API belum diatur; data BPS tidak ditarik; saran: gemini-flash-latest) |
