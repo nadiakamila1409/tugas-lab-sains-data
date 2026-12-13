@@ -1,8 +1,8 @@
-"""Analitik preskriptif: AI membaca angka dari sistem lalu memutuskan sikap pembiayaan per sektor.
+"""Analitik preskriptif: AI membaca angka dari sistem lalu memutuskan sikap penyaluran kredit per sektor.
 
 Alur:
-  1. Ringkas angka hasil sistem (NPL sekarang, prediksi bulan depan, porsi dan pertumbuhan kredit,
-     faktor diagnostik terkuat, mutu model) menjadi JSON.
+  1. Ringkas angka hasil sistem (posisi dan porsi kredit, pertumbuhan bulan ini dan setahun, prediksi
+     pertumbuhan bulan depan, faktor diagnostik terkuat, mutu model) menjadi JSON.
   2. Kirim JSON + aturan ke model AI. AI hanya boleh memakai angka dari JSON itu.
   3. Jawaban diperiksa: setiap sektor harus ada, keputusan harus salah satu pilihan.
      Jika AI tidak tersedia atau jawabannya tidak lolos cek, dipakai aturan sederhana
@@ -22,23 +22,24 @@ import pandas as pd
 KEPUTUSAN = ["prioritas", "normal", "pantau", "tahan"]
 MODEL_BAWAAN = "gemini-2.5-flash"
 
-ATURAN_PROMPT = """Kamu membantu analis kredit di lembaga pembiayaan mikro memutuskan sikap pembiayaan UMKM
-per sektor untuk bulan depan. Pakai HANYA angka di DATA. Jangan menambah angka atau fakta dari luar.
+ATURAN_PROMPT = """Kamu membantu analis kredit di lembaga pembiayaan UMKM memutuskan sikap penyaluran kredit
+per sektor (lapangan usaha) untuk bulan depan. Pakai HANYA angka di DATA. Jangan menambah angka atau fakta dari luar.
 
 Pilihan keputusan per sektor:
-- prioritas : risiko rendah dan kredit tumbuh; boleh ditambah penyalurannya
+- prioritas : kredit sektor ini diprediksi tumbuh kuat; layak ditambah penyalurannya
 - normal    : lanjutkan seperti biasa
-- pantau    : NPL naik atau mendekati batas; salurkan dengan seleksi lebih ketat
-- tahan     : NPL diprediksi di atas batas waspada; tunda penambahan
+- pantau    : pertumbuhan melemah atau negatif setahun; salurkan dengan seleksi lebih ketat
+- tahan     : kredit diprediksi menyusut tajam; tunda penambahan
 
-Batas waspada NPL = {npl_waspada}%. Kenaikan NPL >= {npl_naik} poin dianggap memburuk.
-Jika mutu model lebih buruk dari baseline, sebutkan bahwa prediksi kurang bisa diandalkan.
+Acuan: prediksi pertumbuhan bulan depan >= {prioritas}% condong ke prioritas, <= {tahan}% condong ke tahan.
+Pertimbangkan juga pertumbuhan setahun dan porsi kredit. Jika mutu model lebih buruk dari baseline,
+sebutkan bahwa prediksi kurang bisa diandalkan.
 
 Jawab JSON saja dengan bentuk:
 {{"ringkasan": "<2-3 kalimat untuk analis, sebut angka>",
   "sektor": [{{"sektor": "<nama persis dari DATA>", "keputusan": "<salah satu pilihan>",
               "alasan": "<1-2 kalimat, sebut angka dari DATA>",
-              "angka_dipakai": ["<angka yang dikutip, mis. NPL prediksi 4,8%>"]}}],
+              "angka_dipakai": ["<angka yang dikutip, mis. prediksi tumbuh 0,8%>"]}}],
   "tidak_didukung_data": ["<hal yang ingin disarankan tetapi tidak ada angkanya>"]}}
 
 DATA:
@@ -57,23 +58,28 @@ def ringkas(prediksi: pd.DataFrame, deskriptif: pd.DataFrame, korelasi: pd.DataF
             r = k.loc[k["korelasi"].abs().idxmax()]
             terkuat = {"faktor": r["label"], "korelasi": float(r["korelasi"])}
         sektor.append({
-            "sektor": p["sektor"], "wilayah": p["wilayah"],
-            "npl_sekarang": round(float(p["npl_persen"]), 2), "periode_sekarang": p["periode"],
-            "npl_prediksi_bulan_depan": round(float(p["npl_prediksi"]), 2),
+            "sektor": p["sektor"], "wilayah": p["wilayah"], "periode_data": p["periode"],
+            "baki_debet_miliar": round(float(p["baki_debet_miliar"]), 1),
             "porsi_kredit_persen": _angka(d, "porsi_kredit_persen"),
-            "tumbuh_kredit_setahun_persen": _angka(d, "tumbuh_setahun_persen"),
+            "tumbuh_bulan_ini_persen": _bulat(p["tumbuh_kredit"]),
+            "tumbuh_setahun_persen": _bulat(p["tumbuh_setahun"]),
+            "prediksi_tumbuh_bulan_depan_persen": _bulat(p["tumbuh_prediksi"]),
             "faktor_diagnostik_terkuat": terkuat,
         })
     mutu = None
     if not evaluasi.empty:
         e = evaluasi.iloc[-1]
         mutu = {"periode": e["periode_dievaluasi"], "mae_model": float(e["mae_model"]),
-                "mae_baseline": float(e["mae_baseline"])}
+                "mae_baseline": float(e["mae_baseline"]), "satuan": "poin persen pertumbuhan"}
     return {"sektor": sektor, "mutu_model_terakhir": mutu}
 
 
+def _bulat(v):
+    return None if pd.isna(v) else round(float(v), 2)
+
+
 def _angka(df: pd.DataFrame, kol: str):
-    if df.empty or pd.isna(df.iloc[0][kol]):
+    if df.empty or kol not in df or pd.isna(df.iloc[0][kol]):
         return None
     return round(float(df.iloc[0][kol]), 2)
 
@@ -111,21 +117,20 @@ def periksa(jawab: dict, data: dict) -> list[str]:
 def aturan_cadangan(data: dict, param: dict[str, float]) -> dict:
     hasil = []
     for s in data["sektor"]:
-        now, pred = s["npl_sekarang"], s["npl_prediksi_bulan_depan"]
-        tumbuh = s["tumbuh_kredit_setahun_persen"]
-        if pred > param["npl_waspada"]:
+        pred = s["prediksi_tumbuh_bulan_depan_persen"] or 0.0
+        setahun = s["tumbuh_setahun_persen"]
+        if pred <= param["tumbuh_tahan"]:
             kep = "tahan"
-        elif (pred - now >= param["npl_naik_waspada"] or now > param["npl_waspada"]
-              or pred >= 0.9 * param["npl_waspada"]):
-            kep = "pantau"
-        elif pred < param["npl_waspada"] / 2 and (tumbuh is None or tumbuh > 0):
+        elif pred >= param["tumbuh_prioritas"] and (setahun is None or setahun > 0):
             kep = "prioritas"
+        elif pred < 0 or (setahun is not None and setahun < 0):
+            kep = "pantau"
         else:
             kep = "normal"
+        teks_setahun = "-" if setahun is None else f"{setahun:.2f}%"
         hasil.append({"sektor": s["sektor"], "keputusan": kep,
-                      "alasan": f"NPL {now:.2f}% sekarang, prediksi {pred:.2f}% bulan depan "
-                                f"(batas waspada {param['npl_waspada']:.1f}%).",
-                      "angka_dipakai": [f"NPL {now:.2f}%", f"prediksi {pred:.2f}%"]})
+                      "alasan": f"Prediksi tumbuh {pred:.2f}% bulan depan; tumbuh setahun {teks_setahun}.",
+                      "angka_dipakai": [f"prediksi {pred:.2f}%", f"setahun {teks_setahun}"]})
     return {"ringkasan": "Saran dibuat dengan aturan cadangan karena AI tidak tersedia.",
             "sektor": hasil, "tidak_didukung_data": []}
 
@@ -136,7 +141,7 @@ def buat_saran(data: dict, param: dict[str, float]) -> tuple[dict, str]:
     model = os.environ.get("AI_MODEL", MODEL_BAWAAN).strip() or MODEL_BAWAAN
     if not kunci:
         return aturan_cadangan(data, param), "aturan cadangan (KUNCI_AI belum diatur)"
-    prompt = ATURAN_PROMPT.format(npl_waspada=param["npl_waspada"], npl_naik=param["npl_naik_waspada"],
+    prompt = ATURAN_PROMPT.format(prioritas=param["tumbuh_prioritas"], tahan=param["tumbuh_tahan"],
                                   data=json.dumps(data, ensure_ascii=False, indent=1))
     try:
         jawab = json.loads(panggil_gemini(prompt, kunci, model))

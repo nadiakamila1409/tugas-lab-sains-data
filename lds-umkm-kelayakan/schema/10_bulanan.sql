@@ -1,4 +1,4 @@
--- Skema database Tugas Besar: data kredit UMKM BULANAN per sektor (data asli OJK/BI/BPS).
+-- Skema database Tugas Besar: data kredit UMKM BULANAN per sektor (data asli Bank Indonesia SEKI I.16).
 -- Dibuat ulang dari nol oleh etl/perbarui.py setiap kali pembaruan berjalan.
 -- Database lama Tugas-2 (db/umkm.db, data 1.200 UMKM tanpa tanggal) tidak dipakai lagi di sini.
 
@@ -17,7 +17,7 @@ CREATE TABLE kredit_umkm (
     wilayah           TEXT NOT NULL,      -- 'Indonesia' atau nama provinsi
     sektor            TEXT NOT NULL,      -- lapangan usaha seperti di tabel sumber
     baki_debet_miliar REAL NOT NULL CHECK (baki_debet_miliar > 0),
-    npl_persen        REAL CHECK (npl_persen IS NULL OR (npl_persen >= 0 AND npl_persen <= 100)),
+    npl_persen        REAL CHECK (npl_persen IS NULL OR (npl_persen >= 0 AND npl_persen <= 100)),  -- opsional; SEKI I.16 tidak memuat NPL
     sumber            TEXT NOT NULL,
     PRIMARY KEY (periode, wilayah, sektor)
 );
@@ -31,7 +31,7 @@ CREATE TABLE suku_bunga_kredit (
     PRIMARY KEY (periode, sektor)
 );
 
--- Makro: BI-Rate, inflasi, bunga KUR (format sama dengan Tugas-2)
+-- Makro: BI-Rate, inflasi, bunga KUR, suku bunga kredit modal kerja/investasi bank umum
 CREATE TABLE ref_makro (
     periode   TEXT NOT NULL,
     indikator TEXT NOT NULL,
@@ -78,7 +78,9 @@ WITH makro AS (
     SELECT periode,
            MAX(CASE WHEN indikator = 'bi_rate'     THEN nilai END) AS bi_rate,
            MAX(CASE WHEN indikator = 'inflasi_yoy' THEN nilai END) AS inflasi_yoy,
-           MAX(CASE WHEN indikator = 'bunga_kur'   THEN nilai END) AS bunga_kur
+           MAX(CASE WHEN indikator = 'bunga_kur'   THEN nilai END) AS bunga_kur,
+           MAX(CASE WHEN indikator = 'bunga_modal_kerja' THEN nilai END) AS bunga_modal_kerja,
+           MAX(CASE WHEN indikator = 'bunga_investasi'   THEN nilai END) AS bunga_investasi
     FROM ref_makro GROUP BY periode
 ),
 pangan AS (
@@ -91,7 +93,7 @@ libur AS (
 )
 SELECT k.periode, k.wilayah, k.sektor, k.baki_debet_miliar, k.npl_persen,
        b.bunga_persen AS bunga_kredit,
-       m.bi_rate, m.inflasi_yoy, m.bunga_kur,
+       m.bi_rate, m.inflasi_yoy, m.bunga_kur, m.bunga_modal_kerja, m.bunga_investasi,
        p.harga_pangan_rata,
        COALESCE(l.jumlah_libur, 0) AS jumlah_libur,
        k.sumber

@@ -1,65 +1,52 @@
 # data/masuk/: data asli yang dipakai sistem
 
 Semua berkas di sini dibaca `etl/perbarui.py` setiap pembaruan. **Jangan mengarang angka.** Setiap baris wajib
-mengisi kolom `sumber` (nama publikasi + bulan terbit + nomor tabel), supaya angka bisa dicek ulang.
+mengisi kolom `sumber`, supaya angka bisa dicek ulang.
 
-| Berkas | Isi | Cara masuk | Siapa |
+| Berkas | Isi | Sumber | Cara masuk |
 |---|---|---|---|
-| `kredit_umkm.csv` | Baki debet kredit UMKM dan NPL per sektor per bulan (**data inti**) | Manual, sebulan sekali | Penanggung jawab data |
-| `suku_bunga_kredit.csv` | Suku bunga rata-rata kredit per sektor per bulan ("biaya") | Manual, sebulan sekali | Penanggung jawab data |
-| `makro.csv` | BI-Rate, inflasi tahunan, bunga KUR | Inflasi: **otomatis** (WebAPI BPS). BI-Rate dan bunga KUR: manual saat berubah | Otomatis + PJ data |
-| `harga_pangan.csv` | Harga pangan (PIHPS) | Manual, boleh mingguan | Anggota yang ditunjuk |
-| `kalender.csv` | Hari libur nasional | **Otomatis** (Nager.Date) | - |
+| `kredit_umkm.csv` | Baki debet kredit UMKM bank umum per lapangan usaha per bulan (**data inti**) | Bank Indonesia, SEKI Tabel I.16 | **Otomatis** tiap pembaruan |
+| `makro.csv` | Suku bunga kredit modal kerja & investasi bank umum, BI-Rate, inflasi | BI SEKI Tabel I.26 dan I.25.A; BPS | **Otomatis** (inflasi butuh `KUNCI_API`) |
+| `kalender.csv` | Hari libur nasional | Nager.Date | **Otomatis** |
+| `harga_pangan.csv` | Harga pangan (opsional) | PIHPS Nasional (bi.go.id/hargapangan) | Manual |
+| `suku_bunga_kredit.csv` | Suku bunga per sektor (opsional, saat ini kosong) | - | Manual |
 
-## 1. `kredit_umkm.csv` (data inti)
+## Tabel SEKI Bank Indonesia
 
-Kolom: `periode,wilayah,sektor,baki_debet_miliar,npl_persen,sumber`
+Halaman: https://www.bi.go.id/id/statistik/ekonomi-keuangan/seki/Default.aspx (bagian I. Uang dan Bank)
 
+| Tabel | File | Dipakai untuk |
+|---|---|---|
+| I.16 Posisi Kredit UMKM Bank Umum | `TABEL1_16.xls` | `kredit_umkm.csv`, bagian "Lapangan Usaha" (17 sektor), satuan Miliar Rp |
+| I.26 Suku Bunga Pinjaman Rupiah | `TABEL1_26.xls` | `bunga_modal_kerja`, `bunga_investasi` kelompok "Bank Umum", persen per tahun |
+| I.25.A Suku Bunga, Diskonto, Imbalan | `TABEL1_25_1.xls` | `bi_rate` (baris "Policy Rate", akhir periode) |
+
+`etl/ambil_otomatis.py` mengunduh ketiganya dari `https://www.bi.go.id/SEKI/tabel/` setiap pembaruan. Angka yang
+direvisi BI menimpa angka lama. Kalau unduhan otomatis ditolak situs BI (tercatat di log sebagai catatan), unduh
+lewat browser lalu jalankan:
+
+```bash
+python etl/ambil_otomatis.py --dari-file TABEL1_16.xls TABEL1_26.xls TABEL1_25_1.xls
+python etl/perbarui.py --tanpa-ambil
 ```
-periode,wilayah,sektor,baki_debet_miliar,npl_persen,sumber
-2026-08,Indonesia,Perdagangan Besar dan Eceran,[ISI],[ISI],OJK SPI Agustus 2026 Tabel [ISI]
-```
 
-- `periode` = bulan data (YYYY-MM), bukan bulan terbit.
-- `wilayah` = `Indonesia`, atau nama provinsi kalau memakai SEKDA (misalnya `Jawa Tengah`). Jangan dicampur dalam satu analisis tanpa alasan.
-- `sektor` = nama lapangan usaha **persis sama setiap bulan** (salin dari tabel sumber). Beda satu huruf dianggap sektor lain.
-- `baki_debet_miliar` = posisi kredit dalam **miliar rupiah**. Banyak tabel memakai miliar; kalau sumbernya triliun, kalikan 1.000.
-- `npl_persen` = rasio NPL gross (%). Boleh kosong kalau tidak tersedia untuk bulan itu.
-- Isi **minimal 24 bulan ke belakang** sekaligus di awal. Model baru dilatih setelah ada 12 bulan, dan butuh beberapa bulan tambahan untuk uji.
+Catatan data:
+- **Januari 2025:** BI mengubah cakupan (tanpa kantor cabang bank asing, klasifikasi KBLI 2015 dari LBUT). Bulan ini
+  dicatat di `konfigurasi/periode_putus.csv` dan tidak dipakai sebagai pertumbuhan.
+- **Agustus 2016:** acuan BI berganti dari BI Rate ke BI 7-Day Reverse Repo Rate; keduanya tercatat sebagai "Policy Rate".
+- Kategori "Tidak Teridentifikasi" (hanya sampai 2021, nilainya kecil) tidak dimuat.
+- SEKI I.16 **tidak memuat NPL**, jadi kolom `npl_persen` dibiarkan kosong.
 
-Sumber yang disarankan (pilih satu, lalu konsisten):
-1. **Statistik Perbankan Indonesia (SPI), OJK**: terbit bulanan, ada versi Excel. Situs: ojk.go.id → Data dan Statistik → Perbankan →
-   Statistik Perbankan Indonesia. Cari tabel kredit UMKM menurut lapangan usaha dan tabel NPL menurut sektor ekonomi.
-   Kalau NPL khusus UMKM per sektor tidak tersedia, pakai NPL kredit bank umum per sektor ekonomi dan **tulis itu di `sumber` dan `KENAPA-KAMI.md`**.
-2. **Statistik Kredit UMKM / SEKI, Bank Indonesia**: bi.go.id → Statistik → SEKI (tabel kredit UMKM per lapangan usaha).
-3. **SEKDA Bank Indonesia** untuk satu provinsi (misalnya Jawa Tengah): publikasi bulanan per daerah yang memuat kredit UMKM.
+## Inflasi lewat WebAPI BPS
 
-## 2. `suku_bunga_kredit.csv`
+1. Daftar gratis di webapi.bps.go.id/developer, buat aplikasi, salin kuncinya.
+2. Simpan kunci di GitHub: Settings → Secrets and variables → Actions → New repository secret, nama `KUNCI_API`.
+   Untuk mencoba di laptop: `export KUNCI_API=...` (Windows PowerShell: `$env:KUNCI_API="..."`). **Jangan menulis kunci di berkas.**
+3. Cari ID variabel tabel dinamis inflasi y-on-y bulanan: `pip install stadata`, lalu di Python
+   `import stadata; c = stadata.Client("KUNCI"); c.list_dynamictable(all=False, domain=["0000"])` dan cari judul inflasi.
+4. Tulis ID itu di `konfigurasi/sumber_bps.json` pada `"var"`, lalu jalankan `python etl/ambil_otomatis.py` dan cek `makro.csv`.
 
-Kolom: `periode,sektor,bunga_persen,sumber`. Sumber: SPI/SEKI, tabel suku bunga rata-rata kredit bank umum menurut sektor ekonomi.
-Pakai nama sektor yang sama dengan `kredit_umkm.csv`. Kalau bunga per sektor tidak tersedia, biarkan berkas ini hanya berisi judul kolom;
-model akan memakai BI-Rate dan bunga KUR sebagai pengganti "biaya".
-
-## 3. `makro.csv`
-
-Kolom: `periode,indikator,nilai,sumber`, dengan `indikator` salah satu dari `bi_rate`, `inflasi_yoy`, `bunga_kur`.
-
-- **Inflasi: otomatis lewat WebAPI BPS.**
-  1. Daftar gratis di webapi.bps.go.id/developer, buat aplikasi, salin kuncinya.
-  2. Simpan kunci di GitHub: Settings → Secrets and variables → Actions → New repository secret, nama `KUNCI_API`.
-     Untuk mencoba di laptop: `export KUNCI_API=...` (Windows PowerShell: `$env:KUNCI_API="..."`). **Jangan menulis kunci di berkas.**
-  3. Cari ID variabel tabel dinamis inflasi y-on-y bulanan. Caranya: `pip install stadata`, lalu di Python
-     `import stadata; c = stadata.Client("KUNCI"); c.list_dynamictable(all=False, domain=["0000"])` dan cari judul inflasi.
-  4. Tulis ID itu di `konfigurasi/sumber_bps.json` pada `"var"`, lalu jalankan `python etl/ambil_otomatis.py` dan cek `makro.csv`.
-- **BI-Rate**: bi.go.id → Statistik → BI-Rate. Tambah satu baris per bulan (pakai nilai yang berlaku di akhir bulan).
-- **Bunga KUR**: ekon.go.id. Satu baris per bulan selama bunga itu berlaku.
-
-## 4. `harga_pangan.csv`
-
-Kolom: `tanggal,komoditas,harga_rp_kg,sumber`. Sumber: PIHPS Nasional (bi.go.id/hargapangan), unduh Excel untuk
-provinsi/kota yang sama dengan `wilayah`. Rata-rata per bulan dihitung otomatis.
-
-## Setelah menambah data
+## Setelah menambah data manual
 
 ```bash
 python etl/perbarui.py --tanpa-ambil     # cek di laptop dulu

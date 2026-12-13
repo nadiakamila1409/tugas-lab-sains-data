@@ -16,7 +16,7 @@ from umum import BERKAS
 
 RE_PERIODE = re.compile(r"^\d{4}-(0[1-9]|1[0-2])$")
 RE_TANGGAL = re.compile(r"^\d{4}-(0[1-9]|1[0-2])-(0[1-9]|[12]\d|3[01])$")
-INDIKATOR_VALID = {"bi_rate", "inflasi_yoy", "bunga_kur"}
+INDIKATOR_VALID = {"bi_rate", "inflasi_yoy", "bunga_kur", "bunga_modal_kerja", "bunga_investasi"}
 
 
 class HasilCek:
