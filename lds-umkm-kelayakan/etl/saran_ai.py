@@ -8,7 +8,8 @@ Alur:
      Jika AI tidak tersedia atau jawabannya tidak lolos cek, dipakai aturan sederhana
      (ditandai sumber = "aturan cadangan") supaya dasbor tetap terisi.
 
-Kunci AI disimpan sebagai secret KUNCI_AI (Google AI Studio / Gemini). Model bisa diganti lewat AI_MODEL.
+Kunci AI disimpan sebagai secret KUNCI_AI (Google AI Studio / Gemini). Model bisa diganti lewat AI_MODEL;
+bila model itu tidak ditemukan (HTTP 404), model di MODEL_CADANGAN dicoba berurutan.
 """
 from __future__ import annotations
 
@@ -20,7 +21,9 @@ import urllib.request
 import pandas as pd
 
 KEPUTUSAN = ["prioritas", "normal", "pantau", "tahan"]
-MODEL_BAWAAN = "gemini-2.5-flash"
+# Dicoba berurutan; nama model Gemini berganti dari waktu ke waktu, jadi alias "latest" didahulukan.
+MODEL_BAWAAN = "gemini-flash-latest"
+MODEL_CADANGAN = ["gemini-flash-latest", "gemini-3.8-flash", "gemini-3.6-flash", "gemini-3.5-flash-lite"]
 
 ATURAN_PROMPT = """Kamu membantu analis kredit di lembaga pembiayaan UMKM memutuskan sikap penyaluran kredit
 per sektor (lapangan usaha) untuk bulan depan. Pakai HANYA angka di DATA. Jangan menambah angka atau fakta dari luar.
@@ -84,6 +87,11 @@ def _angka(df: pd.DataFrame, kol: str):
     return round(float(df.iloc[0][kol]), 2)
 
 
+class ModelTidakAda(RuntimeError):
+    def __init__(self, model: str):
+        super().__init__(f"model {model} tidak ditemukan (HTTP 404)")
+
+
 def panggil_gemini(prompt: str, kunci: str, model: str) -> str:
     url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent"
     body = {"contents": [{"parts": [{"text": prompt}]}],
@@ -94,7 +102,7 @@ def panggil_gemini(prompt: str, kunci: str, model: str) -> str:
         with urllib.request.urlopen(req, timeout=120) as resp:
             out = json.loads(resp.read().decode("utf-8"))
     except urllib.error.HTTPError as e:
-        raise RuntimeError(f"AI menjawab HTTP {e.code}") from e
+        raise ModelTidakAda(model) if e.code == 404 else RuntimeError(f"AI menjawab HTTP {e.code}") from e
     except urllib.error.URLError as e:
         raise RuntimeError(f"AI tidak bisa dihubungi: {e.reason}") from e
     return out["candidates"][0]["content"]["parts"][0]["text"]
@@ -138,15 +146,24 @@ def aturan_cadangan(data: dict, param: dict[str, float]) -> dict:
 def buat_saran(data: dict, param: dict[str, float]) -> tuple[dict, str]:
     """Mengembalikan (saran, sumber). sumber = nama model AI atau 'aturan cadangan (...)'."""
     kunci = os.environ.get("KUNCI_AI", "").strip()
-    model = os.environ.get("AI_MODEL", MODEL_BAWAAN).strip() or MODEL_BAWAAN
+    pilihan = os.environ.get("AI_MODEL", "").strip()
+    daftar = ([pilihan] if pilihan else []) + [m for m in MODEL_CADANGAN if m != pilihan]
     if not kunci:
         return aturan_cadangan(data, param), "aturan cadangan (KUNCI_AI belum diatur)"
     prompt = ATURAN_PROMPT.format(prioritas=param["tumbuh_prioritas"], tahan=param["tumbuh_tahan"],
                                   data=json.dumps(data, ensure_ascii=False, indent=1))
-    try:
-        jawab = json.loads(panggil_gemini(prompt, kunci, model))
-    except (RuntimeError, json.JSONDecodeError, KeyError, IndexError) as e:
-        return aturan_cadangan(data, param), f"aturan cadangan (AI gagal: {e})"
+    jawab, model, gagal = None, None, []
+    for m in daftar:
+        try:
+            jawab = json.loads(panggil_gemini(prompt, kunci, m))
+            model = m
+            break
+        except ModelTidakAda as e:
+            gagal.append(str(e))
+        except (RuntimeError, json.JSONDecodeError, KeyError, IndexError) as e:
+            return aturan_cadangan(data, param), f"aturan cadangan (AI gagal: {e})"
+    if jawab is None:
+        return aturan_cadangan(data, param), f"aturan cadangan (AI gagal: {'; '.join(gagal)})"
     masalah = periksa(jawab, data)
     if masalah:
         return aturan_cadangan(data, param), f"aturan cadangan (jawaban AI ditolak: {'; '.join(masalah)})"
