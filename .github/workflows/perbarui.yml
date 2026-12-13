@@ -39,6 +39,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
+          mkdir -p log model hasil data/masuk
           git add log/ model/ hasil/ data/masuk/
           git commit -m "Pembaruan data otomatis" || echo "tidak ada perubahan"
           git push
