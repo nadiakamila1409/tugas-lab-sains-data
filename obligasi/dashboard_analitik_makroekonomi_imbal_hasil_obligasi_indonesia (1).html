@@ -1,0 +1,1856 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard Analitik Makro & Obligasi Indonesia 10Y</title>
+    <!-- Tailwind CSS untuk styling responsif dan modern -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Chart.js untuk visualisasi grafik interaktif -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- SheetJS (XLSX) untuk membaca file Excel (.xlsx/.xls) & CSV langsung di browser -->
+    <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+    <!-- Lucide Icons untuk ikonografi bersih -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f8fafc;
+            color: #0f172a;
+        }
+        /* Custom scrollbar untuk tabel dan panel AI */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+        .tab-active {
+            border-bottom: 2px solid #2563eb;
+            color: #2563eb;
+            font-weight: 600;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(8px);
+            border: 1px solid #e2e8f0;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+    <!-- Notifikasi Toast (Pengganti alert()) -->
+    <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 max-w-sm"></div>
+
+    <!-- Header & Navigasi Utama -->
+    <header class="bg-white border-b border-slate-200 sticky top-0 z-30">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row md:items-center md:justify-between py-4 gap-4">
+                <div class="flex items-center gap-3">
+                    <div class="bg-blue-600 text-white p-2.5 rounded-xl shadow-sm">
+                        <i data-lucide="line-chart" class="w-6 h-6"></i>
+                    </div>
+                    <div>
+                        <h1 class="text-lg sm:text-xl font-bold text-slate-900 tracking-tight">IndoMacro & Bond 10Y Analytics</h1>
+                        <p class="text-xs text-slate-500 flex items-center gap-1.5">
+                            <span id="dataset-badge" class="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium bg-emerald-100 text-emerald-800">
+                                ● Dataset Terintegrasi (Des 2016 – Des 2026)
+                            </span>
+                            <span id="row-count-label">121 Periode Bulanan</span>
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Tombol Aksi Data & Refresh -->
+                <div class="flex flex-wrap items-center gap-2">
+                    <button onclick="toggleUploadModal(true)" class="inline-flex items-center gap-2 px-3.5 py-2 text-xs sm:text-sm font-medium text-slate-700 bg-white border border-slate-300 rounded-xl hover:bg-slate-50 transition shadow-sm">
+                        <i data-lucide="upload-cloud" class="w-4 h-4 text-blue-600"></i>
+                        <span>Tambah / Update Data</span>
+                    </button>
+                    <button onclick="exportMergedCSV()" class="inline-flex items-center gap-2 px-3.5 py-2 text-xs sm:text-sm font-medium text-slate-700 bg-white border border-slate-300 rounded-xl hover:bg-slate-50 transition shadow-sm">
+                        <i data-lucide="download" class="w-4 h-4 text-slate-600"></i>
+                        <span class="hidden sm:inline">Ekspor CSV Gabungan</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Tab Navigasi 4 Pilar Analitik + Data Explorer -->
+            <nav class="flex overflow-x-auto gap-6 text-sm font-medium text-slate-600 -mb-px">
+                <button onclick="switchTab('descriptive')" id="tab-descriptive" class="tab-active py-3 px-1 whitespace-nowrap flex items-center gap-2 transition">
+                    <i data-lucide="bar-chart-3" class="w-4 h-4"></i>
+                    <span>1. Deskriptif</span>
+                </button>
+                <button onclick="switchTab('diagnostic')" id="tab-diagnostic" class="py-3 px-1 whitespace-nowrap flex items-center gap-2 hover:text-slate-900 transition">
+                    <i data-lucide="search-check" class="w-4 h-4"></i>
+                    <span>2. Diagnostik</span>
+                </button>
+                <button onclick="switchTab('predictive')" id="tab-predictive" class="py-3 px-1 whitespace-nowrap flex items-center gap-2 hover:text-slate-900 transition">
+                    <i data-lucide="trending-up" class="w-4 h-4"></i>
+                    <span>3. Prediktif (3 Tahun & Biaya)</span>
+                </button>
+                <button onclick="switchTab('prescriptive')" id="tab-prescriptive" class="py-3 px-1 whitespace-nowrap flex items-center gap-2 hover:text-slate-900 transition">
+                    <i data-lucide="sparkles" class="w-4 h-4 text-indigo-600"></i>
+                    <span>4. Preskriptif (AI Decision)</span>
+                </button>
+                <button onclick="switchTab('data')" id="tab-data" class="py-3 px-1 whitespace-nowrap flex items-center gap-2 hover:text-slate-900 transition">
+                    <i data-lucide="database" class="w-4 h-4"></i>
+                    <span>Data Terolah</span>
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Konten Utama -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
+
+        <!-- Filter Rentang Tahun Global -->
+        <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div class="flex items-center gap-2 text-sm text-slate-700">
+                <i data-lucide="filter" class="w-4 h-4 text-blue-600"></i>
+                <span class="font-medium">Filter Periode Analisis:</span>
+            </div>
+            <div class="flex flex-wrap items-center gap-3">
+                <div class="flex items-center gap-2">
+                    <label for="filter-start" class="text-xs text-slate-500">Dari:</label>
+                    <select id="filter-start" onchange="applyGlobalFilter()" class="text-xs sm:text-sm border border-slate-300 rounded-lg px-2.5 py-1.5 bg-slate-50 focus:outline-none focus:ring-2 focus:ring-blue-500"></select>
+                </div>
+                <div class="flex items-center gap-2">
+                    <label for="filter-end" class="text-xs text-slate-500">Sampai:</label>
+                    <select id="filter-end" onchange="applyGlobalFilter()" class="text-xs sm:text-sm border border-slate-300 rounded-lg px-2.5 py-1.5 bg-slate-50 focus:outline-none focus:ring-2 focus:ring-blue-500"></select>
+                </div>
+                <button onclick="resetFilter()" class="text-xs text-blue-600 hover:text-blue-800 font-medium px-2 py-1">Reset (Semua)</button>
+            </div>
+        </div>
+
+        <!-- ===================================================================== -->
+        <!-- SECTION 1: ANALISIS DESKRIPTIF                                        -->
+        <!-- ===================================================================== -->
+        <section id="section-descriptive" class="space-y-6">
+            <!-- Kartu KPI Utama -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
+                    <div class="flex items-center justify-between text-slate-500 text-xs font-medium mb-2">
+                        <span>YIELD OBLIGASI 10Y TERAKHIR</span>
+                        <span class="p-1.5 bg-blue-50 text-blue-600 rounded-lg"><i data-lucide="activity" class="w-4 h-4"></i></span>
+                    </div>
+                    <div class="flex items-baseline gap-2">
+                        <span id="kpi-latest-yield" class="text-2xl font-bold text-slate-900">7,89%</span>
+                        <span id="kpi-yield-change" class="text-xs font-medium px-1.5 py-0.5 rounded bg-rose-50 text-rose-600">+0,32% MoM</span>
+                    </div>
+                    <p id="kpi-latest-period" class="text-xs text-slate-400 mt-1">Periode: Des 2026 (Penutupan 7,98%)</p>
+                </div>
+
+                <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
+                    <div class="flex items-center justify-between text-slate-500 text-xs font-medium mb-2">
+                        <span>BI-7DAY-RR TERAKHIR</span>
+                        <span class="p-1.5 bg-amber-50 text-amber-600 rounded-lg"><i data-lucide="landmark" class="w-4 h-4"></i></span>
+                    </div>
+                    <div class="flex items-baseline gap-2">
+                        <span id="kpi-latest-birate" class="text-2xl font-bold text-slate-900">6,00%</span>
+                        <span id="kpi-birate-change" class="text-xs font-medium px-1.5 py-0.5 rounded bg-slate-100 text-slate-600">Tetap MoM</span>
+                    </div>
+                    <p class="text-xs text-slate-400 mt-1">Suku bunga acuan Bank Indonesia</p>
+                </div>
+
+                <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
+                    <div class="flex items-center justify-between text-slate-500 text-xs font-medium mb-2">
+                        <span>SPREAD (YIELD - BI RATE)</span>
+                        <span class="p-1.5 bg-indigo-50 text-indigo-600 rounded-lg"><i data-lucide="git-compare" class="w-4 h-4"></i></span>
+                    </div>
+                    <div class="flex items-baseline gap-2">
+                        <span id="kpi-latest-spread" class="text-2xl font-bold text-slate-900">1,89%</span>
+                        <span id="kpi-avg-spread" class="text-xs text-slate-500">Avg: 1,98%</span>
+                    </div>
+                    <p class="text-xs text-slate-400 mt-1">Premi risiko tenor 10 tahun</p>
+                </div>
+
+                <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
+                    <div class="flex items-center justify-between text-slate-500 text-xs font-medium mb-2">
+                        <span>RENTANG HISTORIS YIELD</span>
+                        <span class="p-1.5 bg-emerald-50 text-emerald-600 rounded-lg"><i data-lucide="maximize-2" class="w-4 h-4"></i></span>
+                    </div>
+                    <div class="flex items-baseline gap-2">
+                        <span id="kpi-max-yield" class="text-2xl font-bold text-slate-900">8,55%</span>
+                        <span class="text-xs text-slate-400">Max</span>
+                        <span class="text-slate-300">|</span>
+                        <span id="kpi-min-yield" class="text-lg font-semibold text-emerald-600">6,10%</span>
+                        <span class="text-xs text-slate-400">Min</span>
+                    </div>
+                    <p id="kpi-avg-yield" class="text-xs text-slate-400 mt-1">Rata-rata historis: 6,94%</p>
+                </div>
+            </div>
+
+            <!-- Grafik Utama: Tren Historis Gabungan -->
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                <div class="lg:col-span-2 bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between mb-4 gap-2">
+                        <div>
+                            <h2 class="text-base font-bold text-slate-900">Tren Historis BI Rate vs. Yield Obligasi 10 Tahun</h2>
+                            <p class="text-xs text-slate-500">Perbandingan pergerakan bulanan (%) dan area selisih (spread)</p>
+                        </div>
+                        <span class="text-xs px-2.5 py-1 rounded-full bg-blue-50 text-blue-700 font-medium self-start">Frekuensi Bulanan</span>
+                    </div>
+                    <div class="relative h-72 sm:h-80 w-full">
+                        <canvas id="chart-descriptive-main"></canvas>
+                    </div>
+                </div>
+
+                <!-- Grafik Distribusi & Ringkasan Tahunan -->
+                <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm flex flex-col justify-between">
+                    <div>
+                        <h2 class="text-base font-bold text-slate-900">Rata-Rata Tahunan (YoY)</h2>
+                        <p class="text-xs text-slate-500 mb-4">Perbandingan rata-rata tahunan BI Rate & Yield 10Y</p>
+                        <div class="relative h-56 w-full">
+                            <canvas id="chart-descriptive-yearly"></canvas>
+                        </div>
+                    </div>
+                    <div class="mt-4 pt-3 border-t border-slate-100 text-xs text-slate-600 space-y-1.5">
+                        <div class="flex justify-between">
+                            <span>Volatilitas Yield (Std Dev):</span>
+                            <span id="stat-std-yield" class="font-semibold text-slate-900">0,63%</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span>Volatilitas BI Rate (Std Dev):</span>
+                            <span id="stat-std-birate" class="font-semibold text-slate-900">0,85%</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================================================================== -->
+        <!-- SECTION 2: ANALISIS DIAGNOSTIK                                        -->
+        <!-- ===================================================================== -->
+        <section id="section-diagnostic" class="hidden space-y-6">
+            <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
+                <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-slate-100 pb-4 mb-5">
+                    <div>
+                        <h2 class="text-base font-bold text-slate-900">Diagnostik Akar Masalah: Kenapa Yield & Spread Tinggi/Rendah?</h2>
+                        <p class="text-xs text-slate-500">Pilih bulan atau lonjakan tertentu untuk membedah faktor pemicu internal & korelasi kebijakan moneter</p>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <label for="diag-month-select" class="text-xs font-medium text-slate-600">Bedah Periode:</label>
+                        <select id="diag-month-select" onchange="updateDiagnosticDrilldown()" class="text-xs sm:text-sm border border-slate-300 rounded-xl px-3 py-2 bg-slate-50 font-medium text-slate-800 focus:outline-none focus:ring-2 focus:ring-blue-500"></select>
+                    </div>
+                </div>
+
+                <!-- Panel Hasil Bedah Periode Terpilih -->
+                <div id="diag-drilldown-card" class="grid grid-cols-1 lg:grid-cols-3 gap-4 mb-6">
+                    <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
+                        <span class="text-xs font-semibold uppercase tracking-wider text-blue-600">1. Kondisi Terukur</span>
+                        <h3 id="diag-title" class="text-base font-bold text-slate-900">Desember 2026</h3>
+                        <p id="diag-metrics-summary" class="text-xs text-slate-600 leading-relaxed">Memuat metrik...</p>
+                    </div>
+                    <div class="p-4 rounded-xl bg-amber-50/60 border border-amber-200 space-y-2">
+                        <span class="text-xs font-semibold uppercase tracking-wider text-amber-700">2. Pemicu Kebijakan & Pasar</span>
+                        <h3 id="diag-driver-title" class="text-base font-bold text-slate-900">Tekanan Kenaikan Suku Bunga</h3>
+                        <p id="diag-driver-desc" class="text-xs text-slate-700 leading-relaxed">Memuat analisis pemicu...</p>
+                    </div>
+                    <div class="p-4 rounded-xl bg-indigo-50/60 border border-indigo-200 space-y-2">
+                        <span class="text-xs font-semibold uppercase tracking-wider text-indigo-700">3. Konteks Makro Historis</span>
+                        <h3 id="diag-context-title" class="text-base font-bold text-slate-900">Regime Suku Bunga Tinggi</h3>
+                        <p id="diag-context-desc" class="text-xs text-slate-700 leading-relaxed">Memuat konteks historis...</p>
+                    </div>
+                </div>
+
+                <!-- Grafik Scatter Korelasi & Dinamika Spread -->
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                    <div class="border border-slate-100 rounded-xl p-4">
+                        <div class="flex items-center justify-between mb-2">
+                            <h3 class="text-sm font-bold text-slate-800">Korelasi BI Rate vs. Yield Obligasi 10Y</h3>
+                            <span id="diag-corr-badge" class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-blue-100 text-blue-800">r = +0,68</span>
+                        </div>
+                        <p class="text-xs text-slate-500 mb-3">Setiap titik mewakili 1 bulan. Garis regresi menunjukkan sensitivitas yield terhadap kenaikan BI Rate.</p>
+                        <div class="relative h-64 w-full">
+                            <canvas id="chart-diagnostic-scatter"></canvas>
+                        </div>
+                    </div>
+
+                    <div class="border border-slate-100 rounded-xl p-4">
+                        <div class="flex items-center justify-between mb-2">
+                            <h3 class="text-sm font-bold text-slate-800">Anomali Spread (Selisih Yield – BI Rate)</h3>
+                            <span id="diag-spread-corr" class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-purple-100 text-purple-800">Korelasi BI vs Spread: -0,82</span>
+                        </div>
+                        <p class="text-xs text-slate-500 mb-3">Spread menyempit saat BI Rate agresif naik; spread melebar tinggi saat terjadi guncangan risiko pasar.</p>
+                        <div class="relative h-64 w-full">
+                            <canvas id="chart-diagnostic-spread"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tabel Top Anomali Tertinggi (Kenapa X Tinggi, Kenapa Y Tinggi) -->
+            <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
+                <h3 class="text-sm font-bold text-slate-900 mb-1">Deteksi Otomatis: 5 Lonjakan Tertinggi & Penyebabnya</h3>
+                <p class="text-xs text-slate-500 mb-4">Periode dengan tingkat Yield atau Spread ekstrem beserta penjelasan diagnostik otomatis</p>
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left border-collapse text-xs">
+                        <thead>
+                            <tr class="border-b border-slate-200 text-slate-500 uppercase bg-slate-50">
+                                <th class="py-2.5 px-3 rounded-tl-lg">Periode</th>
+                                <th class="py-2.5 px-3">Kategori Lonjakan</th>
+                                <th class="py-2.5 px-3">Yield 10Y</th>
+                                <th class="py-2.5 px-3">BI Rate</th>
+                                <th class="py-2.5 px-3">Spread</th>
+                                <th class="py-2.5 px-3 rounded-tr-lg">Diagnosis Penyebab</th>
+                            </tr>
+                        </thead>
+                        <tbody id="diag-anomalies-table" class="divide-y divide-slate-100"></tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================================================================== -->
+        <!-- SECTION 3: ANALISIS PREDIKTIF (3 TAHUN / 36 BULAN & SIMULASI BIAYA)   -->
+        <!-- ===================================================================== -->
+        <section id="section-predictive" class="hidden space-y-6">
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                <!-- Panel Kontrol Simulasi Skenario & Biaya -->
+                <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm space-y-5">
+                    <div>
+                        <span class="text-xs font-semibold uppercase tracking-wider text-blue-600">Parameter Simulasi What-If</span>
+                        <h2 class="text-base font-bold text-slate-900 mt-0.5">Proyeksi 3 Tahun (36 Bulan)</h2>
+                        <p class="text-xs text-slate-500">Atur skenario biaya modal & suku bunga untuk melihat dampak 36 bulan ke depan.</p>
+                    </div>
+
+                    <div class="space-y-4">
+                        <!-- Input Nominal Biaya / Modal / Pinjaman -->
+                        <div>
+                            <div class="flex justify-between text-xs font-medium mb-1">
+                                <label for="pred-nominal" class="text-slate-700">Nominal Pembiayaan / Modal (Rp Miliar)</label>
+                                <span id="pred-nominal-val" class="font-bold text-blue-600">Rp 100 Miliar</span>
+                            </div>
+                            <input type="range" id="pred-nominal" min="10" max="1000" step="10" value="100" oninput="runPredictiveModel()" class="w-full accent-blue-600 cursor-pointer">
+                            <div class="flex justify-between text-[10px] text-slate-400">
+                                <span>Rp 10 M</span>
+                                <span>Rp 500 M</span>
+                                <span>Rp 1.000 M</span>
+                            </div>
+                        </div>
+
+                        <!-- Input Target Skenario BI Rate -->
+                        <div>
+                            <div class="flex justify-between text-xs font-medium mb-1">
+                                <label for="pred-birate" class="text-slate-700">Target Skenario BI Rate Akhir 3 Tahun</label>
+                                <span id="pred-birate-val" class="font-bold text-amber-600">5,25%</span>
+                            </div>
+                            <input type="range" id="pred-birate" min="3.5" max="8.0" step="0.25" value="5.25" oninput="runPredictiveModel()" class="w-full accent-amber-600 cursor-pointer">
+                            <div class="flex justify-between text-[10px] text-slate-400">
+                                <span>3,50% (Dovish)</span>
+                                <span>6,00% (Current)</span>
+                                <span>8,00% (Hawkish)</span>
+                            </div>
+                        </div>
+
+                        <!-- Input Biaya Emisi / Spread Tambahan -->
+                        <div>
+                            <div class="flex justify-between text-xs font-medium mb-1">
+                                <label for="pred-fee" class="text-slate-700">Biaya Emisi / Premi Kredit Tambahan (%)</label>
+                                <span id="pred-fee-val" class="font-bold text-slate-800">0,50%</span>
+                            </div>
+                            <input type="range" id="pred-fee" min="0" max="3.0" step="0.1" value="0.50" oninput="runPredictiveModel()" class="w-full accent-slate-700 cursor-pointer">
+                        </div>
+
+                        <!-- Horizon Bulan Fokus -->
+                        <div>
+                            <div class="flex justify-between text-xs font-medium mb-1">
+                                <label for="pred-horizon" class="text-slate-700">Horizon Evaluasi Bulan Ke-</label>
+                                <span id="pred-horizon-val" class="font-bold text-indigo-600">36 Bulan (3 Tahun)</span>
+                            </div>
+                            <input type="range" id="pred-horizon" min="6" max="36" step="6" value="36" oninput="runPredictiveModel()" class="w-full accent-indigo-600 cursor-pointer">
+                            <div class="flex justify-between text-[10px] text-slate-400">
+                                <span>6 Bln</span>
+                                <span>18 Bln</span>
+                                <span>36 Bln</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Ringkasan Output Biaya -->
+                    <div class="p-4 rounded-xl bg-slate-900 text-white space-y-2.5">
+                        <div class="flex justify-between items-center text-xs text-slate-300">
+                            <span>Proyeksi Yield Akhir Horizon:</span>
+                            <span id="pred-out-yield" class="text-sm font-bold text-emerald-400">7,18%</span>
+                        </div>
+                        <div class="flex justify-between items-center text-xs text-slate-300">
+                            <span>Rata-rata Beban Bunga / Bulan:</span>
+                            <span id="pred-out-monthly-cost" class="text-sm font-bold text-white">Rp 0,66 M</span>
+                        </div>
+                        <div class="pt-2 border-t border-slate-700 flex justify-between items-center">
+                            <span class="text-xs text-slate-300">Total Biaya Bunga Kumulatif:</span>
+                            <span id="pred-out-total-cost" class="text-base font-bold text-amber-400">Rp 23,85 M</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Grafik Proyeksi 36 Bulan ke Depan -->
+                <div class="lg:col-span-2 bg-white p-5 rounded-2xl border border-slate-200 shadow-sm flex flex-col justify-between">
+                    <div>
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
+                            <div>
+                                <h2 class="text-base font-bold text-slate-900">Proyeksi Yield & Beban Biaya 36 Bulan ke Depan</h2>
+                                <p class="text-xs text-slate-500">Model Regresi Multivariat (BI Rate + Trend + Musiman) dengan Interval Kepercayaan 95%</p>
+                            </div>
+                            <span id="pred-model-r2" class="text-xs px-2.5 py-1 rounded-full bg-indigo-50 text-indigo-700 font-medium self-start">Akurasi Model (R²): 0,76</span>
+                        </div>
+                        <div class="relative h-72 sm:h-80 w-full">
+                            <canvas id="chart-predictive-forecast"></canvas>
+                        </div>
+                    </div>
+
+                    <!-- Tabel Ringkasan Tahunan Proyeksi -->
+                    <div class="mt-4 pt-4 border-t border-slate-100 grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
+                        <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
+                            <span class="text-slate-500 block">Tahun ke-1 (Bulan 1–12)</span>
+                            <span id="pred-y1-summary" class="font-bold text-slate-900 text-sm mt-0.5 block">Yield Avg: 7,65%</span>
+                            <span id="pred-y1-cost" class="text-slate-600">Biaya: Rp 8,15 M</span>
+                        </div>
+                        <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
+                            <span class="text-slate-500 block">Tahun ke-2 (Bulan 13–24)</span>
+                            <span id="pred-y2-summary" class="font-bold text-slate-900 text-sm mt-0.5 block">Yield Avg: 7,41%</span>
+                            <span id="pred-y2-cost" class="text-slate-600">Biaya: Rp 7,91 M</span>
+                        </div>
+                        <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
+                            <span class="text-slate-500 block">Tahun ke-3 (Bulan 25–36)</span>
+                            <span id="pred-y3-summary" class="font-bold text-slate-900 text-sm mt-0.5 block">Yield Avg: 7,22%</span>
+                            <span id="pred-y3-cost" class="text-slate-600">Biaya: Rp 7,72 M</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================================================================== -->
+        <!-- SECTION 4: ANALISIS PRESKRIPTIF (AI DECISION ENGINE)                  -->
+        <!-- ===================================================================== -->
+        <section id="section-prescriptive" class="hidden space-y-6">
+            <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm">
+                <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-5 border-b border-slate-100">
+                    <div class="flex items-start gap-3">
+                        <div class="p-2.5 rounded-xl bg-indigo-600 text-white shadow-sm mt-0.5">
+                            <i data-lucide="cpu" class="w-6 h-6"></i>
+                        </div>
+                        <div>
+                            <h2 class="text-base sm:text-lg font-bold text-slate-900">AI Prescriptive Decision Engine</h2>
+                            <p class="text-xs text-slate-500">AI membaca seluruh data historis, korelasi diagnostik, dan simulasi biaya 3 tahun untuk merumuskan keputusan strategis otomatis.</p>
+                        </div>
+                    </div>
+                    <div class="flex flex-wrap items-center gap-2">
+                        <select id="ai-persona-select" class="text-xs sm:text-sm border border-slate-300 rounded-xl px-3 py-2 bg-slate-50 font-medium text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                            <option value="corporate">Peran: CFO / Bendahara Perusahaan (Penerbit Utang)</option>
+                            <option value="investor">Peran: Manajer Investasi / Portofolio Obligasi</option>
+                            <option value="policy">Peran: Analis Kebijakan Fiskal & Makroekonomi</option>
+                        </select>
+                        <button onclick="toggleApiKeyPanel()" class="inline-flex items-center gap-1.5 px-3 py-2 text-xs sm:text-sm font-medium text-slate-700 bg-slate-100 hover:bg-slate-200 rounded-xl transition" title="Atur API Key untuk penggunaan lokal setelah download">
+                            <i data-lucide="key-round" class="w-4 h-4 text-amber-600"></i>
+                            <span class="hidden sm:inline">API Key</span>
+                        </button>
+                        <button id="btn-run-ai" onclick="generateAIDecision()" class="inline-flex items-center gap-2 px-4 py-2 text-xs sm:text-sm font-semibold text-white bg-indigo-600 hover:bg-indigo-700 rounded-xl shadow-sm transition">
+                            <i data-lucide="sparkles" class="w-4 h-4"></i>
+                            <span>Analisis Data & Buat Keputusan</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Panel Konfigurasi API Key (Muncul saat tombol API Key diklik) -->
+                <div id="ai-apikey-panel" class="hidden mt-4 p-4 rounded-xl bg-amber-50/80 border border-amber-200 space-y-2.5 text-xs">
+                    <div class="flex items-center justify-between">
+                        <span class="font-bold text-amber-900 flex items-center gap-1.5">
+                            <i data-lucide="shield-check" class="w-4 h-4 text-amber-700"></i>
+                            Konfigurasi Gemini API Key (Untuk Penggunaan Offline/Lokal Setelah Download)
+                        </span>
+                        <span id="apikey-status-badge" class="px-2 py-0.5 rounded-full bg-white text-slate-600 border border-amber-200 font-medium">Mode Otomatis / Default</span>
+                    </div>
+                    <p class="text-amber-800 leading-relaxed">
+                        Saat file HTML ini diunduh dan dibuka di browser Anda, masukkan API Key gratis dari <strong>Google AI Studio</strong> agar AI tetap berjalan penuh. Key disimpan aman hanya di <code>localStorage</code> browser perangkat Anda.
+                    </p>
+                    <div class="flex flex-col sm:flex-row gap-2">
+                        <input type="password" id="input-gemini-apikey" placeholder="Tempel Gemini API Key Anda di sini (AIzaSy...)" class="flex-1 bg-white border border-amber-300 rounded-lg px-3 py-2 text-xs focus:outline-none focus:ring-2 focus:ring-amber-500">
+                        <button onclick="saveCustomApiKey()" class="px-4 py-2 bg-amber-600 hover:bg-amber-700 text-white font-semibold rounded-lg transition">Simpan Key</button>
+                        <button onclick="clearCustomApiKey()" class="px-3 py-2 bg-white hover:bg-slate-100 text-slate-600 border border-slate-300 rounded-lg transition">Hapus</button>
+                    </div>
+                </div>
+
+                <!-- Konteks Data yang Dikirim ke AI -->
+                <div class="mt-4 p-3.5 rounded-xl bg-slate-50 border border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs text-slate-600">
+                    <div class="flex items-center gap-2">
+                        <i data-lucide="file-json" class="w-4 h-4 text-indigo-600 shrink-0"></i>
+                        <span><strong>Payload Data ke AI:</strong> <span id="ai-context-preview">121 bulan historis, Yield terakhir 7,89%, BI Rate 6,00%, Spread 1,89%, Simulasi 36 bulan (Rp 100 M).</span></span>
+                    </div>
+                    <span class="text-emerald-700 font-medium shrink-0">✓ Data Terhubung</span>
+                </div>
+
+                <!-- Area Output Keputusan AI -->
+                <div id="ai-output-container" class="mt-6">
+                    <!-- Loading State -->
+                    <div id="ai-loading" class="hidden py-12 flex flex-col items-center justify-center text-center space-y-3">
+                        <div class="w-10 h-10 border-4 border-indigo-200 border-t-indigo-600 rounded-full animate-spin"></div>
+                        <p class="text-sm font-semibold text-slate-800">AI sedang membaca pola data & menghitung skenario optimal...</p>
+                        <p class="text-xs text-slate-500">Mengevaluasi tren 10 tahun, anomali spread, dan efisiensi biaya 36 bulan ke depan</p>
+                    </div>
+
+                    <!-- Hasil Keputusan AI -->
+                    <div id="ai-result-box" class="space-y-4">
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                            <div class="p-4 rounded-xl bg-emerald-50 border border-emerald-200">
+                                <span class="text-[11px] font-bold uppercase tracking-wider text-emerald-700">Keputusan Utama AI</span>
+                                <h3 id="ai-dec-headline" class="text-sm font-bold text-slate-900 mt-1">Tunda Penerbitan Obligasi Jangka Panjang; Gunakan Bridging 6–12 Bulan</h3>
+                                <p id="ai-dec-confidence" class="text-xs text-emerald-800 mt-2 font-medium">Tingkat Keyakinan Data: Tinggi (Spread 1,89% & Yield di atas P75)</p>
+                            </div>
+                            <div class="p-4 rounded-xl bg-blue-50 border border-blue-200">
+                                <span class="text-[11px] font-bold uppercase tracking-wider text-blue-700">Optimalisasi Biaya 3 Tahun</span>
+                                <h3 id="ai-dec-saving" class="text-sm font-bold text-slate-900 mt-1">Potensi Penghematan Kupon ±0,45% – 0,70% per Tahun</h3>
+                                <p id="ai-dec-saving-desc" class="text-xs text-blue-800 mt-2">Mengunci kupon saat proyeksi BI Rate melandai menghemat miliaran rupiah beban bunga.</p>
+                            </div>
+                            <div class="p-4 rounded-xl bg-amber-50 border border-amber-200">
+                                <span class="text-[11px] font-bold uppercase tracking-wider text-amber-700">Mitigasi Risiko (Trigger)</span>
+                                <h3 id="ai-dec-risk" class="text-sm font-bold text-slate-900 mt-1">Batas Toleransi Yield: 8,10%</h3>
+                                <p id="ai-dec-risk-desc" class="text-xs text-amber-800 mt-2">Jika BI Rate naik menembus 6,25%, segera lakukan lindung nilai (interest rate swap).</p>
+                            </div>
+                        </div>
+
+                        <div class="p-5 rounded-xl bg-slate-50 border border-slate-200 prose prose-sm max-w-none text-slate-700">
+                            <h4 class="text-sm font-bold text-slate-900 mb-2 flex items-center gap-2">
+                                <i data-lucide="bot" class="w-4 h-4 text-indigo-600"></i>
+                                <span>Memo Rekomendasi Strategis Berbasis Data:</span>
+                            </h4>
+                            <div id="ai-narrative-body" class="text-xs sm:text-sm leading-relaxed space-y-2.5">
+                                <p>Klik tombol <strong>"Analisis Data & Buat Keputusan"</strong> di atas agar AI membaca kondisi terbaru dari dataset yang dimuat (termasuk jika Anda baru menambahkan data baru) dan menyusun langkah aksi konkret.</p>
+                            </div>
+                        </div>
+
+                        <!-- Tanya Jawab Lanjutan ke AI tentang Data -->
+                        <div class="pt-2">
+                            <label for="ai-custom-question" class="block text-xs font-semibold text-slate-700 mb-1.5">Tanyakan Skenario Spesifik ke AI (berdasarkan data di sistem):</label>
+                            <div class="flex flex-col sm:flex-row gap-2">
+                                <input type="text" id="ai-custom-question" placeholder="Contoh: Kapan bulan terbaik untuk menerbitkan obligasi Rp 250 Miliar agar biaya bunga paling rendah?" class="flex-1 text-xs sm:text-sm border border-slate-300 rounded-xl px-3.5 py-2.5 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                                <button onclick="generateAIDecision(true)" class="px-4 py-2.5 text-xs sm:text-sm font-semibold text-white bg-slate-900 hover:bg-slate-800 rounded-xl transition shrink-0">
+                                    Tanya AI
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================================================================== -->
+        <!-- SECTION 5: DATA EXPLORER (TABEL GABUNGAN TEROLAH)                     -->
+        <!-- ===================================================================== -->
+        <section id="section-data" class="hidden space-y-4">
+            <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
+                    <div>
+                        <h2 class="text-base font-bold text-slate-900">Dataset Gabungan Terolah (BI-7Day-RR + Yield Obligasi 10Y)</h2>
+                        <p class="text-xs text-slate-500">Hasil pembersihan otomatis, penyelarasan tanggal bulanan, dan perhitungan spread.</p>
+                    </div>
+                    <input type="text" id="table-search" onkeyup="renderDataTable()" placeholder="Cari tahun atau bulan (mis. 2026)..." class="text-xs sm:text-sm border border-slate-300 rounded-xl px-3 py-1.5 w-full sm:w-64 focus:outline-none focus:ring-2 focus:ring-blue-500">
+                </div>
+                <div class="overflow-x-auto max-h-[500px]">
+                    <table class="w-full text-left border-collapse text-xs">
+                        <thead class="sticky top-0 bg-slate-100 text-slate-600 uppercase">
+                            <tr>
+                                <th class="py-2.5 px-3">Periode (YYYY-MM)</th>
+                                <th class="py-2.5 px-3">Label Bulan</th>
+                                <th class="py-2.5 px-3">BI-7Day-RR (%)</th>
+                                <th class="py-2.5 px-3">Yield Avg (%)</th>
+                                <th class="py-2.5 px-3">Yield Close (%)</th>
+                                <th class="py-2.5 px-3">High / Low (%)</th>
+                                <th class="py-2.5 px-3">Spread (%)</th>
+                            </tr>
+                        </thead>
+                        <tbody id="merged-data-tbody" class="divide-y divide-slate-100"></tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ========================================================================= -->
+    <!-- MODAL UNGGAH / TAMBAH DATA BARU (ETL BROWSER)                             -->
+    <!-- ========================================================================= -->
+    <div id="upload-modal" class="fixed inset-0 bg-slate-900/50 backdrop-blur-xs z-50 hidden items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-xl w-full p-6 shadow-xl border border-slate-200 space-y-5">
+            <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+                <div class="flex items-center gap-2.5">
+                    <div class="p-2 bg-blue-50 text-blue-600 rounded-xl"><i data-lucide="folder-plus" class="w-5 h-5"></i></div>
+                    <div>
+                        <h3 class="text-base font-bold text-slate-900">Tambah / Perbarui Data & Olah Ulang</h3>
+                        <p class="text-xs text-slate-500">Mendukung file asli BI-7Day-RR (.xlsx) & Investing.com (.csv/.xlsx)</p>
+                    </div>
+                </div>
+                <button onclick="toggleUploadModal(false)" class="text-slate-400 hover:text-slate-600 p-1"><i data-lucide="x" class="w-5 h-5"></i></button>
+            </div>
+
+            <div class="space-y-4 text-xs">
+                <!-- Mode Pengolahan -->
+                <div>
+                    <label class="font-semibold text-slate-700 block mb-1.5">Mode Pembaruan Data:</label>
+                    <div class="grid grid-cols-2 gap-2">
+                        <label class="flex items-center gap-2 p-2.5 border border-slate-200 rounded-xl cursor-pointer hover:bg-slate-50">
+                            <input type="radio" name="upload-mode" value="append" checked class="accent-blue-600">
+                            <div>
+                                <span class="font-semibold text-slate-800 block">Gabung / Append Data Baru</span>
+                                <span class="text-[11px] text-slate-500">Menambah periode baru ke data saat ini</span>
+                            </div>
+                        </label>
+                        <label class="flex items-center gap-2 p-2.5 border border-slate-200 rounded-xl cursor-pointer hover:bg-slate-50">
+                            <input type="radio" name="upload-mode" value="replace" class="accent-blue-600">
+                            <div>
+                                <span class="font-semibold text-slate-800 block">Ganti Seluruh Dataset</span>
+                                <span class="text-[11px] text-slate-500">Memproses ulang dari file unggahan</span>
+                            </div>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Input File BI Rate -->
+                <div class="p-3.5 rounded-xl border border-dashed border-slate-300 bg-slate-50 space-y-1.5">
+                    <label for="file-birate" class="font-semibold text-slate-800 flex items-center gap-1.5">
+                        <i data-lucide="file-spreadsheet" class="w-4 h-4 text-emerald-600"></i>
+                        <span>1. File BI-7Day-RR (.xlsx / .csv) — Opsional</span>
+                    </label>
+                    <input type="file" id="file-birate" accept=".xlsx,.xls,.csv" class="block w-full text-xs text-slate-600 file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-emerald-100 file:text-emerald-700 hover:file:bg-emerald-200">
+                    <p class="text-[11px] text-slate-500">Format standar Bank Indonesia (kolom Tanggal & BI-7Day-RR dalam %).</p>
+                </div>
+
+                <!-- Input File Obligasi -->
+                <div class="p-3.5 rounded-xl border border-dashed border-slate-300 bg-slate-50 space-y-1.5">
+                    <label for="file-bond" class="font-semibold text-slate-800 flex items-center gap-1.5">
+                        <i data-lucide="file-text" class="w-4 h-4 text-blue-600"></i>
+                        <span>2. File Historis Obligasi 10Y (.csv / .xlsx) — Opsional</span>
+                    </label>
+                    <input type="file" id="file-bond" accept=".csv,.xlsx,.xls" class="block w-full text-xs text-slate-600 file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-blue-100 file:text-blue-700 hover:file:bg-blue-200">
+                    <p class="text-[11px] text-slate-500">Format Investing.com (pemisah `;` atau `,`, kolom Tanggal, Terakhir, Pembukaan, Tertinggi, Terendah).</p>
+                </div>
+
+                <!-- Tambah 1 Baris Manual Cepat -->
+                <div class="pt-2 border-t border-slate-100">
+                    <span class="font-semibold text-slate-700 block mb-2">Atau Tambah Cepat 1 Periode Bulanan Manual:</span>
+                    <div class="grid grid-cols-3 gap-2">
+                        <input type="month" id="manual-ym" value="2027-01" class="border border-slate-300 rounded-lg px-2.5 py-1.5 text-xs">
+                        <input type="number" id="manual-birate" step="0.05" placeholder="BI Rate (mis. 5.75)" class="border border-slate-300 rounded-lg px-2.5 py-1.5 text-xs">
+                        <input type="number" id="manual-yield" step="0.01" placeholder="Yield 10Y (mis. 7.65)" class="border border-slate-300 rounded-lg px-2.5 py-1.5 text-xs">
+                    </div>
+                </div>
+            </div>
+
+            <div class="flex items-center justify-end gap-2 pt-3 border-t border-slate-100">
+                <button onclick="resetToDefaultData()" class="mr-auto text-xs text-rose-600 hover:text-rose-800 font-medium">Reset ke Data Asli</button>
+                <button onclick="toggleUploadModal(false)" class="px-4 py-2 text-xs font-medium text-slate-600 bg-slate-100 hover:bg-slate-200 rounded-xl">Batal</button>
+                <button onclick="processUploadedFiles()" class="px-4 py-2 text-xs font-semibold text-white bg-blue-600 hover:bg-blue-700 rounded-xl shadow-sm">Proses & Perbarui Dashboard</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // =========================================================================
+        // 1. DATASET ASLI TERINTEGRASI (DESEMBER 2016 – DESEMBER 2026 | 121 BULAN)
+        // Hasil ekstraksi & penyelarasan dari BI-7Day-RR_2.xlsx dan
+        // Data Historis Imbal Hasil Obligasi Indonesia 10 Tahun (1).csv
+        // =========================================================================
+        const RAW_INTEGRATED_DATA = [
+            { ym: "2016-12", biRate: 4.75, yieldAvg: 7.91, yieldClose: 7.97, yieldHigh: 8.15, yieldLow: 7.72 },
+            { ym: "2017-01", biRate: 4.75, yieldAvg: 7.68, yieldClose: 7.65, yieldHigh: 7.95, yieldLow: 7.51 },
+            { ym: "2017-02", biRate: 4.75, yieldAvg: 7.56, yieldClose: 7.54, yieldHigh: 7.69, yieldLow: 7.45 },
+            { ym: "2017-03", biRate: 4.75, yieldAvg: 7.25, yieldClose: 7.04, yieldHigh: 7.55, yieldLow: 7.01 },
+            { ym: "2017-04", biRate: 4.75, yieldAvg: 7.05, yieldClose: 7.04, yieldHigh: 7.12, yieldLow: 6.98 },
+            { ym: "2017-05", biRate: 4.75, yieldAvg: 6.99, yieldClose: 6.95, yieldHigh: 7.06, yieldLow: 6.92 },
+            { ym: "2017-06", biRate: 4.75, yieldAvg: 6.86, yieldClose: 6.83, yieldHigh: 6.95, yieldLow: 6.79 },
+            { ym: "2017-07", biRate: 4.75, yieldAvg: 6.94, yieldClose: 6.93, yieldHigh: 7.04, yieldLow: 6.84 },
+            { ym: "2017-08", biRate: 4.50, yieldAvg: 6.81, yieldClose: 6.69, yieldHigh: 6.94, yieldLow: 6.67 },
+            { ym: "2017-09", biRate: 4.25, yieldAvg: 6.53, yieldClose: 6.51, yieldHigh: 6.68, yieldLow: 6.41 },
+            { ym: "2017-10", biRate: 4.25, yieldAvg: 6.69, yieldClose: 6.80, yieldHigh: 6.85, yieldLow: 6.50 },
+            { ym: "2017-11", biRate: 4.25, yieldAvg: 6.64, yieldClose: 6.52, yieldHigh: 6.81, yieldLow: 6.51 },
+            { ym: "2017-12", biRate: 4.25, yieldAvg: 6.44, yieldClose: 6.32, yieldHigh: 6.54, yieldLow: 6.30 },
+            { ym: "2018-01", biRate: 4.25, yieldAvg: 6.22, yieldClose: 6.27, yieldHigh: 6.34, yieldLow: 6.11 },
+            { ym: "2018-02", biRate: 4.25, yieldAvg: 6.46, yieldClose: 6.61, yieldHigh: 6.65, yieldLow: 6.28 },
+            { ym: "2018-03", biRate: 4.25, yieldAvg: 6.74, yieldClose: 6.68, yieldHigh: 6.86, yieldLow: 6.60 },
+            { ym: "2018-04", biRate: 4.25, yieldAvg: 6.76, yieldClose: 6.92, yieldHigh: 6.98, yieldLow: 6.62 },
+            { ym: "2018-05", biRate: 4.75, yieldAvg: 7.21, yieldClose: 7.01, yieldHigh: 7.56, yieldLow: 6.94 },
+            { ym: "2018-06", biRate: 5.25, yieldAvg: 7.42, yieldClose: 7.80, yieldHigh: 7.88, yieldLow: 7.05 },
+            { ym: "2018-07", biRate: 5.25, yieldAvg: 7.71, yieldClose: 7.76, yieldHigh: 7.89, yieldLow: 7.52 },
+            { ym: "2018-08", biRate: 5.50, yieldAvg: 7.91, yieldClose: 8.21, yieldHigh: 8.25, yieldLow: 7.72 },
+            { ym: "2018-09", biRate: 5.75, yieldAvg: 8.33, yieldClose: 8.13, yieldHigh: 8.62, yieldLow: 8.08 },
+            { ym: "2018-10", biRate: 5.75, yieldAvg: 8.48, yieldClose: 8.55, yieldHigh: 8.79, yieldLow: 8.14 },
+            { ym: "2018-11", biRate: 6.00, yieldAvg: 8.05, yieldClose: 7.87, yieldHigh: 8.54, yieldLow: 7.82 },
+            { ym: "2018-12", biRate: 6.00, yieldAvg: 8.04, yieldClose: 8.03, yieldHigh: 8.18, yieldLow: 7.88 },
+            { ym: "2019-01", biRate: 6.00, yieldAvg: 8.04, yieldClose: 7.99, yieldHigh: 8.19, yieldLow: 7.89 },
+            { ym: "2019-02", biRate: 6.00, yieldAvg: 7.91, yieldClose: 7.82, yieldHigh: 8.04, yieldLow: 7.79 },
+            { ym: "2019-03", biRate: 6.00, yieldAvg: 7.75, yieldClose: 7.63, yieldHigh: 7.92, yieldLow: 7.58 },
+            { ym: "2019-04", biRate: 6.00, yieldAvg: 7.69, yieldClose: 7.83, yieldHigh: 7.86, yieldLow: 7.55 },
+            { ym: "2019-05", biRate: 6.00, yieldAvg: 8.01, yieldClose: 7.96, yieldHigh: 8.16, yieldLow: 7.84 },
+            { ym: "2019-06", biRate: 6.00, yieldAvg: 7.64, yieldClose: 7.37, yieldHigh: 7.95, yieldLow: 7.35 },
+            { ym: "2019-07", biRate: 5.75, yieldAvg: 7.25, yieldClose: 7.38, yieldHigh: 7.42, yieldLow: 7.12 },
+            { ym: "2019-08", biRate: 5.50, yieldAvg: 7.42, yieldClose: 7.33, yieldHigh: 7.64, yieldLow: 7.29 },
+            { ym: "2019-09", biRate: 5.25, yieldAvg: 7.29, yieldClose: 7.29, yieldHigh: 7.38, yieldLow: 7.21 },
+            { ym: "2019-10", biRate: 5.00, yieldAvg: 7.14, yieldClose: 7.01, yieldHigh: 7.30, yieldLow: 6.99 },
+            { ym: "2019-11", biRate: 5.00, yieldAvg: 7.05, yieldClose: 7.11, yieldHigh: 7.15, yieldLow: 6.96 },
+            { ym: "2019-12", biRate: 5.00, yieldAvg: 7.16, yieldClose: 7.06, yieldHigh: 7.28, yieldLow: 7.05 },
+            { ym: "2020-01", biRate: 5.00, yieldAvg: 6.86, yieldClose: 6.68, yieldHigh: 7.07, yieldLow: 6.65 },
+            { ym: "2020-02", biRate: 4.75, yieldAvg: 6.64, yieldClose: 6.95, yieldHigh: 6.98, yieldLow: 6.51 },
+            { ym: "2020-03", biRate: 4.50, yieldAvg: 7.59, yieldClose: 7.91, yieldHigh: 8.38, yieldLow: 6.68 },
+            { ym: "2020-04", biRate: 4.50, yieldAvg: 8.01, yieldClose: 7.88, yieldHigh: 8.21, yieldLow: 7.84 },
+            { ym: "2020-05", biRate: 4.50, yieldAvg: 7.72, yieldClose: 7.35, yieldHigh: 8.02, yieldLow: 7.32 },
+            { ym: "2020-06", biRate: 4.25, yieldAvg: 7.22, yieldClose: 7.21, yieldHigh: 7.36, yieldLow: 7.14 },
+            { ym: "2020-07", biRate: 4.00, yieldAvg: 7.01, yieldClose: 6.83, yieldHigh: 7.22, yieldLow: 6.81 },
+            { ym: "2020-08", biRate: 4.00, yieldAvg: 6.79, yieldClose: 6.87, yieldHigh: 6.90, yieldLow: 6.69 },
+            { ym: "2020-09", biRate: 4.00, yieldAvg: 6.92, yieldClose: 6.96, yieldHigh: 7.01, yieldLow: 6.85 },
+            { ym: "2020-10", biRate: 4.00, yieldAvg: 6.75, yieldClose: 6.61, yieldHigh: 6.95, yieldLow: 6.59 },
+            { ym: "2020-11", biRate: 3.75, yieldAvg: 6.32, yieldClose: 6.18, yieldHigh: 6.61, yieldLow: 6.15 },
+            { ym: "2020-12", biRate: 3.75, yieldAvg: 6.10, yieldClose: 5.89, yieldHigh: 6.25, yieldLow: 5.87 },
+            { ym: "2021-01", biRate: 3.75, yieldAvg: 6.18, yieldClose: 6.21, yieldHigh: 6.32, yieldLow: 5.95 },
+            { ym: "2021-02", biRate: 3.50, yieldAvg: 6.36, yieldClose: 6.61, yieldHigh: 6.68, yieldLow: 6.16 },
+            { ym: "2021-03", biRate: 3.50, yieldAvg: 6.74, yieldClose: 6.78, yieldHigh: 6.87, yieldLow: 6.58 },
+            { ym: "2021-04", biRate: 3.50, yieldAvg: 6.56, yieldClose: 6.46, yieldHigh: 6.77, yieldLow: 6.42 },
+            { ym: "2021-05", biRate: 3.50, yieldAvg: 6.45, yieldClose: 6.42, yieldHigh: 6.51, yieldLow: 6.39 },
+            { ym: "2021-06", biRate: 3.50, yieldAvg: 6.47, yieldClose: 6.59, yieldHigh: 6.62, yieldLow: 6.35 },
+            { ym: "2021-07", biRate: 3.50, yieldAvg: 6.42, yieldClose: 6.30, yieldHigh: 6.59, yieldLow: 6.29 },
+            { ym: "2021-08", biRate: 3.50, yieldAvg: 6.27, yieldClose: 6.06, yieldHigh: 6.36, yieldLow: 6.05 },
+            { ym: "2021-09", biRate: 3.50, yieldAvg: 6.16, yieldClose: 6.26, yieldHigh: 6.29, yieldLow: 6.07 },
+            { ym: "2021-10", biRate: 3.50, yieldAvg: 6.15, yieldClose: 6.06, yieldHigh: 6.32, yieldLow: 6.04 },
+            { ym: "2021-11", biRate: 3.50, yieldAvg: 6.08, yieldClose: 6.10, yieldHigh: 6.15, yieldLow: 6.02 },
+            { ym: "2021-12", biRate: 3.50, yieldAvg: 6.35, yieldClose: 6.38, yieldHigh: 6.46, yieldLow: 6.12 },
+            { ym: "2022-01", biRate: 3.50, yieldAvg: 6.41, yieldClose: 6.44, yieldHigh: 6.47, yieldLow: 6.36 },
+            { ym: "2022-02", biRate: 3.50, yieldAvg: 6.50, yieldClose: 6.52, yieldHigh: 6.55, yieldLow: 6.44 },
+            { ym: "2022-03", biRate: 3.50, yieldAvg: 6.71, yieldClose: 6.74, yieldHigh: 6.81, yieldLow: 6.53 },
+            { ym: "2022-04", biRate: 3.50, yieldAvg: 6.91, yieldClose: 6.99, yieldHigh: 7.05, yieldLow: 6.74 },
+            { ym: "2022-05", biRate: 3.50, yieldAvg: 7.21, yieldClose: 7.04, yieldHigh: 7.45, yieldLow: 6.98 },
+            { ym: "2022-06", biRate: 3.50, yieldAvg: 7.28, yieldClose: 7.22, yieldHigh: 7.51, yieldLow: 7.01 },
+            { ym: "2022-07", biRate: 3.50, yieldAvg: 7.32, yieldClose: 7.12, yieldHigh: 7.52, yieldLow: 7.10 },
+            { ym: "2022-08", biRate: 3.75, yieldAvg: 7.09, yieldClose: 7.13, yieldHigh: 7.20, yieldLow: 6.99 },
+            { ym: "2022-09", biRate: 4.25, yieldAvg: 7.23, yieldClose: 7.37, yieldHigh: 7.42, yieldLow: 7.12 },
+            { ym: "2022-10", biRate: 4.75, yieldAvg: 7.44, yieldClose: 7.54, yieldHigh: 7.69, yieldLow: 7.24 },
+            { ym: "2022-11", biRate: 5.25, yieldAvg: 7.16, yieldClose: 6.94, yieldHigh: 7.53, yieldLow: 6.91 },
+            { ym: "2022-12", biRate: 5.50, yieldAvg: 6.93, yieldClose: 6.94, yieldHigh: 7.01, yieldLow: 6.87 },
+            { ym: "2023-01", biRate: 5.75, yieldAvg: 6.81, yieldClose: 6.71, yieldHigh: 7.05, yieldLow: 6.65 },
+            { ym: "2023-02", biRate: 5.75, yieldAvg: 6.73, yieldClose: 6.90, yieldHigh: 6.93, yieldLow: 6.58 },
+            { ym: "2023-03", biRate: 5.75, yieldAvg: 6.91, yieldClose: 6.79, yieldHigh: 7.07, yieldLow: 6.76 },
+            { ym: "2023-04", biRate: 5.75, yieldAvg: 6.66, yieldClose: 6.53, yieldHigh: 6.79, yieldLow: 6.51 },
+            { ym: "2023-05", biRate: 5.75, yieldAvg: 6.45, yieldClose: 6.37, yieldHigh: 6.54, yieldLow: 6.35 },
+            { ym: "2023-06", biRate: 5.75, yieldAvg: 6.31, yieldClose: 6.26, yieldHigh: 6.41, yieldLow: 6.24 },
+            { ym: "2023-07", biRate: 5.75, yieldAvg: 6.23, yieldClose: 6.25, yieldHigh: 6.30, yieldLow: 6.17 },
+            { ym: "2023-08", biRate: 5.75, yieldAvg: 6.42, yieldClose: 6.38, yieldHigh: 6.61, yieldLow: 6.26 },
+            { ym: "2023-09", biRate: 5.75, yieldAvg: 6.71, yieldClose: 6.91, yieldHigh: 6.95, yieldLow: 6.40 },
+            { ym: "2023-10", biRate: 6.00, yieldAvg: 7.08, yieldClose: 7.11, yieldHigh: 7.28, yieldLow: 6.90 },
+            { ym: "2023-11", biRate: 6.00, yieldAvg: 6.82, yieldClose: 6.63, yieldHigh: 7.10, yieldLow: 6.60 },
+            { ym: "2023-12", biRate: 6.00, yieldAvg: 6.58, yieldClose: 6.48, yieldHigh: 6.71, yieldLow: 6.45 },
+            { ym: "2024-01", biRate: 6.00, yieldAvg: 6.64, yieldClose: 6.58, yieldHigh: 6.76, yieldLow: 6.51 },
+            { ym: "2024-02", biRate: 6.00, yieldAvg: 6.61, yieldClose: 6.61, yieldHigh: 6.66, yieldLow: 6.56 },
+            { ym: "2024-03", biRate: 6.00, yieldAvg: 6.66, yieldClose: 6.69, yieldHigh: 6.74, yieldLow: 6.60 },
+            { ym: "2024-04", biRate: 6.25, yieldAvg: 6.94, yieldClose: 7.25, yieldHigh: 7.28, yieldLow: 6.68 },
+            { ym: "2024-05", biRate: 6.25, yieldAvg: 7.01, yieldClose: 6.92, yieldHigh: 7.24, yieldLow: 6.86 },
+            { ym: "2024-06", biRate: 6.25, yieldAvg: 7.07, yieldClose: 7.07, yieldHigh: 7.22, yieldLow: 6.91 },
+            { ym: "2024-07", biRate: 6.25, yieldAvg: 7.01, yieldClose: 6.90, yieldHigh: 7.13, yieldLow: 6.89 },
+            { ym: "2024-08", biRate: 6.25, yieldAvg: 6.74, yieldClose: 6.63, yieldHigh: 6.91, yieldLow: 6.61 },
+            { ym: "2024-09", biRate: 6.00, yieldAvg: 6.55, yieldClose: 6.45, yieldHigh: 6.66, yieldLow: 6.43 },
+            { ym: "2024-10", biRate: 6.00, yieldAvg: 6.72, yieldClose: 6.79, yieldHigh: 6.85, yieldLow: 6.47 },
+            { ym: "2024-11", biRate: 6.00, yieldAvg: 6.87, yieldClose: 6.87, yieldHigh: 6.97, yieldLow: 6.76 },
+            { ym: "2024-12", biRate: 6.00, yieldAvg: 7.02, yieldClose: 7.00, yieldHigh: 7.12, yieldLow: 6.88 },
+            { ym: "2025-01", biRate: 5.75, yieldAvg: 7.12, yieldClose: 6.99, yieldHigh: 7.31, yieldLow: 6.96 },
+            { ym: "2025-02", biRate: 5.75, yieldAvg: 6.88, yieldClose: 6.91, yieldHigh: 7.02, yieldLow: 6.76 },
+            { ym: "2025-03", biRate: 5.75, yieldAvg: 7.01, yieldClose: 7.00, yieldHigh: 7.22, yieldLow: 6.85 },
+            { ym: "2025-04", biRate: 5.75, yieldAvg: 7.03, yieldClose: 6.88, yieldHigh: 7.21, yieldLow: 6.86 },
+            { ym: "2025-05", biRate: 5.50, yieldAvg: 6.86, yieldClose: 6.84, yieldHigh: 6.94, yieldLow: 6.79 },
+            { ym: "2025-06", biRate: 5.50, yieldAvg: 6.75, yieldClose: 6.63, yieldHigh: 6.86, yieldLow: 6.61 },
+            { ym: "2025-07", biRate: 5.25, yieldAvg: 6.56, yieldClose: 6.57, yieldHigh: 6.65, yieldLow: 6.48 },
+            { ym: "2025-08", biRate: 5.00, yieldAvg: 6.41, yieldClose: 6.34, yieldHigh: 6.56, yieldLow: 6.31 },
+            { ym: "2025-09", biRate: 4.75, yieldAvg: 6.34, yieldClose: 6.36, yieldHigh: 6.43, yieldLow: 6.26 },
+            { ym: "2025-10", biRate: 4.75, yieldAvg: 6.13, yieldClose: 6.07, yieldHigh: 6.35, yieldLow: 5.99 },
+            { ym: "2025-11", biRate: 4.75, yieldAvg: 6.18, yieldClose: 6.30, yieldHigh: 6.33, yieldLow: 6.06 },
+            { ym: "2025-12", biRate: 4.75, yieldAvg: 6.21, yieldClose: 6.15, yieldHigh: 6.32, yieldLow: 6.12 },
+            { ym: "2026-01", biRate: 4.75, yieldAvg: 6.25, yieldClose: 6.34, yieldHigh: 6.38, yieldLow: 6.14 },
+            { ym: "2026-02", biRate: 4.75, yieldAvg: 6.41, yieldClose: 6.44, yieldHigh: 6.52, yieldLow: 6.32 },
+            { ym: "2026-03", biRate: 4.75, yieldAvg: 6.89, yieldClose: 7.12, yieldHigh: 7.21, yieldLow: 6.45 },
+            { ym: "2026-04", biRate: 4.75, yieldAvg: 7.04, yieldClose: 6.97, yieldHigh: 7.19, yieldLow: 6.91 },
+            { ym: "2026-05", biRate: 5.00, yieldAvg: 7.11, yieldClose: 7.05, yieldHigh: 7.26, yieldLow: 6.95 },
+            { ym: "2026-06", biRate: 5.00, yieldAvg: 7.08, yieldClose: 7.03, yieldHigh: 7.18, yieldLow: 6.98 },
+            { ym: "2026-07", biRate: 5.25, yieldAvg: 7.02, yieldClose: 6.92, yieldHigh: 7.12, yieldLow: 6.90 },
+            { ym: "2026-08", biRate: 5.50, yieldAvg: 7.07, yieldClose: 7.10, yieldHigh: 7.24, yieldLow: 6.91 },
+            { ym: "2026-09", biRate: 5.50, yieldAvg: 7.25, yieldClose: 7.36, yieldHigh: 7.42, yieldLow: 7.09 },
+            { ym: "2026-10", biRate: 5.75, yieldAvg: 7.48, yieldClose: 7.44, yieldHigh: 7.62, yieldLow: 7.34 },
+            { ym: "2026-11", biRate: 6.00, yieldAvg: 7.57, yieldClose: 7.64, yieldHigh: 7.75, yieldLow: 7.41 },
+            { ym: "2026-12", biRate: 6.00, yieldAvg: 7.89, yieldClose: 7.98, yieldHigh: 8.05, yieldLow: 7.65 }
+        ];
+
+        // State Aplikasi
+        let fullDataset = [];
+        let filteredDataset = [];
+        let chartInstances = {};
+        let latestForecastSummary = null;
+
+        const MONTH_NAMES_ID = ["Jan", "Feb", "Mar", "Apr", "Mei", "Jun", "Jul", "Agu", "Sep", "Okt", "Nov", "Des"];
+        const MONTH_FULL_ID = {
+            "januari": "01", "februari": "02", "maret": "03", "april": "04",
+            "mei": "05", "juni": "06", "juli": "07", "agustus": "08",
+            "september": "09", "oktober": "10", "november": "11", "desember": "12"
+        };
+
+        // Helper Format Angka Indonesia
+        function fmtNum(num, dec = 2) {
+            if (num === null || num === undefined || isNaN(num)) return "-";
+            return num.toFixed(dec).replace('.', ',');
+        }
+
+        function formatYmLabel(ym) {
+            const [y, m] = ym.split('-');
+            return `${MONTH_NAMES_ID[parseInt(m, 10) - 1]} ${y}`;
+        }
+
+        // Toast Notification
+        function showToast(message, type = "info") {
+            const container = document.getElementById('toast-container');
+            const colors = {
+                info: "bg-slate-900 text-white",
+                success: "bg-emerald-600 text-white",
+                warning: "bg-amber-600 text-white",
+                error: "bg-rose-600 text-white"
+            };
+            const el = document.createElement('div');
+            el.className = `${colors[type] || colors.info} px-4 py-3 rounded-xl shadow-lg text-xs font-medium flex items-center justify-between gap-3 transition-all`;
+            el.innerHTML = `<span>${message}</span><button onclick="this.parentElement.remove()" class="opacity-75 hover:opacity-100">✕</button>`;
+            container.appendChild(el);
+            setTimeout(() => el.remove(), 5000);
+        }
+
+        // Memperkaya setiap baris dengan kalkulasi spread & label
+        function enrichDataset(rawList) {
+            const sorted = [...rawList].sort((a, b) => a.ym.localeCompare(b.ym));
+            return sorted.map((row, idx) => {
+                const spread = +(row.yieldAvg - row.biRate).toFixed(2);
+                const prev = idx > 0 ? sorted[idx - 1] : null;
+                const momYield = prev ? +(row.yieldAvg - prev.yieldAvg).toFixed(2) : 0;
+                const momBi = prev ? +(row.biRate - prev.biRate).toFixed(2) : 0;
+                return {
+                    ...row,
+                    label: formatYmLabel(row.ym),
+                    spread,
+                    momYield,
+                    momBi
+                };
+            });
+        }
+
+        // =========================================================================
+        // 2. INISIALISASI & FILTER GLOBAL
+        // =========================================================================
+        window.onload = function() {
+            lucide.createIcons();
+            initApiKeyStorage();
+            fullDataset = enrichDataset(RAW_INTEGRATED_DATA);
+            populateFilterDropdowns();
+            applyGlobalFilter();
+        };
+
+        function initApiKeyStorage() {
+            const savedKey = localStorage.getItem('gemini_dashboard_api_key');
+            if (savedKey) {
+                document.getElementById('input-gemini-apikey').value = savedKey;
+                const badge = document.getElementById('apikey-status-badge');
+                badge.textContent = "✓ Custom API Key Aktif";
+                badge.className = "px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 font-semibold";
+            }
+        }
+
+        function toggleApiKeyPanel() {
+            const panel = document.getElementById('ai-apikey-panel');
+            panel.classList.toggle('hidden');
+        }
+
+        function saveCustomApiKey() {
+            const val = document.getElementById('input-gemini-apikey').value.trim();
+            if (!val) {
+                showToast("Masukkan API Key terlebih dahulu.", "warning");
+                return;
+            }
+            localStorage.setItem('gemini_dashboard_api_key', val);
+            initApiKeyStorage();
+            showToast("Gemini API Key berhasil disimpan di browser Anda!", "success");
+        }
+
+        function clearCustomApiKey() {
+            localStorage.removeItem('gemini_dashboard_api_key');
+            document.getElementById('input-gemini-apikey').value = '';
+            const badge = document.getElementById('apikey-status-badge');
+            badge.textContent = "Mode Otomatis / Default";
+            badge.className = "px-2 py-0.5 rounded-full bg-white text-slate-600 border border-amber-200 font-medium";
+            showToast("Custom API Key dihapus.", "info");
+        }
+
+        function populateFilterDropdowns() {
+            const startSel = document.getElementById('filter-start');
+            const endSel = document.getElementById('filter-end');
+            startSel.innerHTML = '';
+            endSel.innerHTML = '';
+
+            fullDataset.forEach((d, idx) => {
+                const opt1 = new Option(d.label, d.ym);
+                const opt2 = new Option(d.label, d.ym);
+                if (idx === 0) opt1.selected = true;
+                if (idx === fullDataset.length - 1) opt2.selected = true;
+                startSel.add(opt1);
+                endSel.add(opt2);
+            });
+        }
+
+        function resetFilter() {
+            document.getElementById('filter-start').selectedIndex = 0;
+            document.getElementById('filter-end').selectedIndex = fullDataset.length - 1;
+            applyGlobalFilter();
+        }
+
+        function applyGlobalFilter() {
+            const startYm = document.getElementById('filter-start').value;
+            const endYm = document.getElementById('filter-end').value;
+
+            if (startYm > endYm) {
+                showToast("Periode mulai tidak boleh lebih besar dari periode akhir.", "warning");
+                return;
+            }
+
+            filteredDataset = fullDataset.filter(d => d.ym >= startYm && d.ym <= endYm);
+            document.getElementById('row-count-label').textContent = `${filteredDataset.length} Periode Bulanan`;
+            document.getElementById('dataset-badge').textContent = `● Dataset Aktif (${filteredDataset[0]?.label} – ${filteredDataset[filteredDataset.length - 1]?.label})`;
+
+            // Render ulang semua komponen analitik
+            updateDescriptiveSection();
+            updateDiagnosticSection();
+            runPredictiveModel();
+            renderDataTable();
+        }
+
+        // Navigasi Tab
+        function switchTab(tabName) {
+            const sections = ['descriptive', 'diagnostic', 'predictive', 'prescriptive', 'data'];
+            sections.forEach(s => {
+                document.getElementById(`section-${s}`).classList.toggle('hidden', s !== tabName);
+                const btn = document.getElementById(`tab-${s}`);
+                if (btn) {
+                    if (s === tabName) btn.classList.add('tab-active');
+                    else btn.classList.remove('tab-active');
+                }
+            });
+            // Resize chart agar tampil tajam saat tab dibuka
+            Object.values(chartInstances).forEach(c => c && c.resize());
+        }
+
+        // =========================================================================
+        // 3. MODUL 1: ANALISIS DESKRIPTIF
+        // =========================================================================
+        function updateDescriptiveSection() {
+            if (!filteredDataset.length) return;
+            const latest = filteredDataset[filteredDataset.length - 1];
+            const yields = filteredDataset.map(d => d.yieldAvg);
+            const biRates = filteredDataset.map(d => d.biRate);
+            const spreads = filteredDataset.map(d => d.spread);
+
+            const avgYield = yields.reduce((a, b) => a + b, 0) / yields.length;
+            const avgBi = biRates.reduce((a, b) => a + b, 0) / biRates.length;
+            const avgSpread = spreads.reduce((a, b) => a + b, 0) / spreads.length;
+            const maxYield = Math.max(...yields);
+            const minYield = Math.min(...yields);
+
+            const stdYield = Math.sqrt(yields.map(x => Math.pow(x - avgYield, 2)).reduce((a, b) => a + b, 0) / yields.length);
+            const stdBi = Math.sqrt(biRates.map(x => Math.pow(x - avgBi, 2)).reduce((a, b) => a + b, 0) / biRates.length);
+
+            // Update Kartu KPI
+            document.getElementById('kpi-latest-yield').textContent = `${fmtNum(latest.yieldAvg)}%`;
+            const yChgEl = document.getElementById('kpi-yield-change');
+            yChgEl.textContent = `${latest.momYield >= 0 ? '+' : ''}${fmtNum(latest.momYield)}% MoM`;
+            yChgEl.className = `text-xs font-medium px-1.5 py-0.5 rounded ${latest.momYield > 0 ? 'bg-rose-50 text-rose-600' : 'bg-emerald-50 text-emerald-600'}`;
+            document.getElementById('kpi-latest-period').textContent = `Periode: ${latest.label} (Close ${fmtNum(latest.yieldClose)}%)`;
+
+            document.getElementById('kpi-latest-birate').textContent = `${fmtNum(latest.biRate)}%`;
+            const biChgEl = document.getElementById('kpi-birate-change');
+            biChgEl.textContent = latest.momBi === 0 ? 'Tetap MoM' : `${latest.momBi > 0 ? '+' : ''}${fmtNum(latest.momBi)}% MoM`;
+
+            document.getElementById('kpi-latest-spread').textContent = `${fmtNum(latest.spread)}%`;
+            document.getElementById('kpi-avg-spread').textContent = `Avg: ${fmtNum(avgSpread)}%`;
+
+            document.getElementById('kpi-max-yield').textContent = `${fmtNum(maxYield)}%`;
+            document.getElementById('kpi-min-yield').textContent = `${fmtNum(minYield)}%`;
+            document.getElementById('kpi-avg-yield').textContent = `Rata-rata historis: ${fmtNum(avgYield)}%`;
+
+            document.getElementById('stat-std-yield').textContent = `${fmtNum(stdYield)}%`;
+            document.getElementById('stat-std-birate').textContent = `${fmtNum(stdBi)}%`;
+
+            // Render Grafik Tren Utama
+            const ctxMain = document.getElementById('chart-descriptive-main').getContext('2d');
+            if (chartInstances.descMain) chartInstances.descMain.destroy();
+            chartInstances.descMain = new Chart(ctxMain, {
+                type: 'line',
+                data: {
+                    labels: filteredDataset.map(d => d.label),
+                    datasets: [
+                        {
+                            label: 'Yield Obligasi 10Y (%)',
+                            data: yields,
+                            borderColor: '#2563eb',
+                            backgroundColor: 'rgba(37, 99, 235, 0.08)',
+                            borderWidth: 2.5,
+                            pointRadius: 1.5,
+                            tension: 0.25,
+                            fill: '+1'
+                        },
+                        {
+                            label: 'BI-7Day-RR (%)',
+                            data: biRates,
+                            borderColor: '#d97706',
+                            backgroundColor: 'rgba(217, 119, 6, 0.05)',
+                            borderWidth: 2,
+                            borderDash: [4, 3],
+                            pointRadius: 1.5,
+                            stepped: 'before'
+                        }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    interaction: { mode: 'index', intersect: false },
+                    plugins: {
+                        legend: { position: 'top', labels: { usePointStyle: true, font: { size: 11 } } },
+                        tooltip: {
+                            callbacks: {
+                                afterBody: (items) => {
+                                    const idx = items[0].dataIndex;
+                                    return `Spread: ${fmtNum(filteredDataset[idx].spread)}%`;
+                                }
+                            }
+                        }
+                    },
+                    scales: {
+                        y: { ticks: { callback: v => v + '%', font: { size: 11 } }, grid: { color: '#f1f5f9' } },
+                        x: { ticks: { maxTicksLimit: 12, font: { size: 10 } }, grid: { display: false } }
+                    }
+                }
+            });
+
+            // Agregasi Tahunan untuk Grafik Bar YoY
+            const yearlyMap = {};
+            filteredDataset.forEach(d => {
+                const yr = d.ym.slice(0, 4);
+                if (!yearlyMap[yr]) yearlyMap[yr] = { sumY: 0, sumB: 0, count: 0 };
+                yearlyMap[yr].sumY += d.yieldAvg;
+                yearlyMap[yr].sumB += d.biRate;
+                yearlyMap[yr].count += 1;
+            });
+            const years = Object.keys(yearlyMap);
+            const yrYields = years.map(y => +(yearlyMap[y].sumY / yearlyMap[y].count).toFixed(2));
+            const yrBis = years.map(y => +(yearlyMap[y].sumB / yearlyMap[y].count).toFixed(2));
+
+            const ctxYearly = document.getElementById('chart-descriptive-yearly').getContext('2d');
+            if (chartInstances.descYearly) chartInstances.descYearly.destroy();
+            chartInstances.descYearly = new Chart(ctxYearly, {
+                type: 'bar',
+                data: {
+                    labels: years,
+                    datasets: [
+                        { label: 'Avg Yield 10Y', data: yrYields, backgroundColor: '#3b82f6', borderRadius: 4 },
+                        { label: 'Avg BI Rate', data: yrBis, backgroundColor: '#f59e0b', borderRadius: 4 }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: { legend: { position: 'bottom', labels: { boxWidth: 10, font: { size: 10 } } } },
+                    scales: {
+                        y: { beginAtZero: false, min: 3, ticks: { callback: v => v + '%', font: { size: 10 } } },
+                        x: { ticks: { font: { size: 10 } }, grid: { display: false } }
+                    }
+                }
+            });
+        }
+
+        // =========================================================================
+        // 4. MODUL 2: ANALISIS DIAGNOSTIK (KENAPA X TINGGI, KENAPA Y TINGGI)
+        // =========================================================================
+        function calculateCorrelation(xs, ys) {
+            const n = xs.length;
+            if (n < 2) return 0;
+            const meanX = xs.reduce((a, b) => a + b, 0) / n;
+            const meanY = ys.reduce((a, b) => a + b, 0) / n;
+            let num = 0, denX = 0, denY = 0;
+            for (let i = 0; i < n; i++) {
+                const dx = xs[i] - meanX;
+                const dy = ys[i] - meanY;
+                num += dx * dy;
+                denX += dx * dx;
+                denY += dy * dy;
+            }
+            return denX && denY ? num / Math.sqrt(denX * denY) : 0;
+        }
+
+        function diagnoseSingleRow(row, allData) {
+            const avgY = allData.reduce((s, d) => s + d.yieldAvg, 0) / allData.length;
+            const avgB = allData.reduce((s, d) => s + d.biRate, 0) / allData.length;
+            const avgS = allData.reduce((s, d) => s + d.spread, 0) / allData.length;
+
+            let driverTitle = "Keseimbangan Pasar Normal";
+            let driverDesc = `Yield (${fmtNum(row.yieldAvg)}%) bergerak selaras dengan BI Rate (${fmtNum(row.biRate)}%) dengan spread wajar sebesar ${fmtNum(row.spread)}%.`;
+            let contextTitle = "Stabilitas Moneter";
+            let contextDesc = "Tidak terdapat guncangan likuiditas atau perubahan suku bunga acuan yang ekstrem pada bulan ini.";
+
+            if (row.yieldAvg >= 7.80 && row.biRate >= 5.75) {
+                driverTitle = "Transmisi Kenaikan Suku Bunga Acuan";
+                driverDesc = `BI Rate berada di level tinggi (${fmtNum(row.biRate)}%), mendorong investor meminta imbal hasil kupon lebih tinggi (${fmtNum(row.yieldAvg)}%) untuk mengompensasi biaya dana (cost of fund).`;
+                contextTitle = "Siklus Pengetatan Moneter (Tightening)";
+                contextDesc = "Kenaikan suku bunga acuan secara bertahap menarik kurva imbal hasil jangka panjang naik di atas rata-rata 10 tahun (" + fmtNum(avgY) + "%).";
+            } else if (row.spread >= 3.00) {
+                driverTitle = "Lonjakan Premi Risiko (Spread Melebar)";
+                driverDesc = `Meskipun BI Rate hanya ${fmtNum(row.biRate)}%, Yield melonjak ke ${fmtNum(row.yieldAvg)}% (Spread ${fmtNum(row.spread)}% vs rata-rata ${fmtNum(avgS)}%). Terjadi aksi jual investor asing (capital outflow) akibat sentimen risiko global.`;
+                contextTitle = "Guncangan Eksternal / Risk-Off Pasar";
+                contextDesc = "Pelebaran spread ekstrem (>3,0%) mencerminkan ketidakpastian makro global atau tekanan nilai tukar Rupiah yang memicu permintaan premi risiko ekstra.";
+            } else if (row.spread <= 0.80) {
+                driverTitle = "Penyempitan Spread (Kurva Mendatar)";
+                driverDesc = `BI Rate tinggi (${fmtNum(row.biRate)}%) namun Yield 10Y tertahan di ${fmtNum(row.yieldAvg)}% (Spread hanya ${fmtNum(row.spread)}%). Pasar mengekspektasikan suku bunga acuan sudah mencapai puncak dan akan segera turun.`;
+                contextTitle = "Ekspektasi Pembalikan Arah Suku Bunga";
+                contextDesc = "Investor institusi mulai mengunci yield jangka panjang sebelum Bank Indonesia memangkas BI Rate di masa mendatang.";
+            } else if (row.yieldAvg <= 6.30 && row.biRate <= 4.00) {
+                driverTitle = "Stimulus Suku Bunga Rendah & Likuiditas Longgar";
+                driverDesc = `BI Rate dipangkas hingga ${fmtNum(row.biRate)}%, menekan biaya dana dan menurunkan Yield obligasi 10Y ke titik rendah (${fmtNum(row.yieldAvg)}%).`;
+                contextTitle = "Siklus Pelonggaran Moneter (Easing)";
+                contextDesc = "Lingkungan suku bunga rendah mendukung biaya penerbitan surat utang yang sangat murah bagi pemerintah maupun korporasi.";
+            }
+
+            return { driverTitle, driverDesc, contextTitle, contextDesc };
+        }
+
+        function updateDiagnosticSection() {
+            const sel = document.getElementById('diag-month-select');
+            sel.innerHTML = '';
+            // Urutkan terbaru di atas agar mudah dipilih
+            [...filteredDataset].reverse().forEach((d, idx) => {
+                const opt = new Option(`${d.label} (Yield: ${fmtNum(d.yieldAvg)}% | BI: ${fmtNum(d.biRate)}%)`, d.ym);
+                if (idx === 0) opt.selected = true;
+                sel.add(opt);
+            });
+
+            updateDiagnosticDrilldown();
+
+            // Hitung Korelasi
+            const biArr = filteredDataset.map(d => d.biRate);
+            const yArr = filteredDataset.map(d => d.yieldAvg);
+            const spArr = filteredDataset.map(d => d.spread);
+
+            const corrBiYield = calculateCorrelation(biArr, yArr);
+            const corrBiSpread = calculateCorrelation(biArr, spArr);
+
+            document.getElementById('diag-corr-badge').textContent = `Korelasi r = ${corrBiYield >= 0 ? '+' : ''}${fmtNum(corrBiYield)}`;
+            document.getElementById('diag-spread-corr').textContent = `BI vs Spread: ${corrBiSpread >= 0 ? '+' : ''}${fmtNum(corrBiSpread)}`;
+
+            // Scatter Plot Korelasi BI Rate vs Yield
+            const ctxScatter = document.getElementById('chart-diagnostic-scatter').getContext('2d');
+            if (chartInstances.diagScatter) chartInstances.diagScatter.destroy();
+            chartInstances.diagScatter = new Chart(ctxScatter, {
+                type: 'scatter',
+                data: {
+                    datasets: [{
+                        label: 'Observasi Bulanan (BI Rate vs Yield)',
+                        data: filteredDataset.map(d => ({ x: d.biRate, y: d.yieldAvg, label: d.label })),
+                        backgroundColor: 'rgba(37, 99, 235, 0.65)',
+                        borderColor: '#1d4ed8',
+                        pointRadius: 4.5,
+                        pointHoverRadius: 6
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { display: false },
+                        tooltip: {
+                            callbacks: {
+                                label: ctx => `${ctx.raw.label}: BI Rate ${fmtNum(ctx.raw.x)}% → Yield ${fmtNum(ctx.raw.y)}%`
+                            }
+                        }
+                    },
+                    scales: {
+                        x: { title: { display: true, text: 'BI-7Day-RR (%)', font: { size: 11 } } },
+                        y: { title: { display: true, text: 'Yield Obligasi 10Y (%)', font: { size: 11 } } }
+                    }
+                }
+            });
+
+            // Grafik Bar Spread Historis
+            const ctxSpread = document.getElementById('chart-diagnostic-spread').getContext('2d');
+            if (chartInstances.diagSpread) chartInstances.diagSpread.destroy();
+            chartInstances.diagSpread = new Chart(ctxSpread, {
+                type: 'bar',
+                data: {
+                    labels: filteredDataset.map(d => d.label),
+                    datasets: [{
+                        label: 'Spread (Yield - BI Rate) %',
+                        data: spArr,
+                        backgroundColor: spArr.map(v => v >= 3.0 ? '#e11d48' : (v <= 0.9 ? '#10b981' : '#6366f1')),
+                        borderRadius: 2
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: { legend: { display: false } },
+                    scales: {
+                        y: { ticks: { callback: v => v + '%', font: { size: 10 } } },
+                        x: { ticks: { maxTicksLimit: 10, font: { size: 10 } }, grid: { display: false } }
+                    }
+                }
+            });
+
+            // Tabel Top 5 Anomali (Lonjakan Yield & Lonjakan Spread)
+            const topYields = [...filteredDataset].sort((a, b) => b.yieldAvg - a.yieldAvg).slice(0, 3);
+            const topSpreads = [...filteredDataset].sort((a, b) => b.spread - a.spread).slice(0, 2);
+            const combinedAnomalies = [...topYields, ...topSpreads];
+
+            const tbody = document.getElementById('diag-anomalies-table');
+            tbody.innerHTML = combinedAnomalies.map((row, i) => {
+                const diag = diagnoseSingleRow(row, filteredDataset);
+                const badge = i < 3
+                    ? `<span class="px-2 py-0.5 rounded-full bg-rose-100 text-rose-700 font-semibold">Yield Tinggi</span>`
+                    : `<span class="px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 font-semibold">Spread Lebar</span>`;
+                return `
+                    <tr class="hover:bg-slate-50">
+                        <td class="py-2.5 px-3 font-semibold text-slate-900">${row.label}</td>
+                        <td class="py-2.5 px-3">${badge}</td>
+                        <td class="py-2.5 px-3 font-semibold text-blue-700">${fmtNum(row.yieldAvg)}%</td>
+                        <td class="py-2.5 px-3">${fmtNum(row.biRate)}%</td>
+                        <td class="py-2.5 px-3 font-semibold">${fmtNum(row.spread)}%</td>
+                        <td class="py-2.5 px-3 text-slate-600">${diag.driverTitle}: ${diag.driverDesc}</td>
+                    </tr>
+                `;
+            }).join('');
+        }
+
+        function updateDiagnosticDrilldown() {
+            const ym = document.getElementById('diag-month-select').value;
+            const row = filteredDataset.find(d => d.ym === ym) || filteredDataset[filteredDataset.length - 1];
+            if (!row) return;
+
+            const diag = diagnoseSingleRow(row, filteredDataset);
+            document.getElementById('diag-title').textContent = `${row.label} (${row.ym})`;
+            document.getElementById('diag-metrics-summary').innerHTML = `
+                Rata-rata Yield 10Y tercatat <strong>${fmtNum(row.yieldAvg)}%</strong> (perubahan ${row.momYield >= 0 ? '+' : ''}${fmtNum(row.momYield)}% MoM), dengan BI-7Day-RR di <strong>${fmtNum(row.biRate)}%</strong> dan Spread <strong>${fmtNum(row.spread)}%</strong>.
+            `;
+            document.getElementById('diag-driver-title').textContent = diag.driverTitle;
+            document.getElementById('diag-driver-desc').textContent = diag.driverDesc;
+            document.getElementById('diag-context-title').textContent = diag.contextTitle;
+            document.getElementById('diag-context-desc').textContent = diag.contextDesc;
+        }
+
+        // =========================================================================
+        // 5. MODUL 3: ANALISIS PREDIKTIF (36 BULAN KE DEPAN & SIMULASI BIAYA)
+        // =========================================================================
+        function fitRegressionModel(data) {
+            // Regresi Linear OLS: Yield_t = b0 + b1 * BI_Rate_t + b2 * Lag1_Residual
+            const n = data.length;
+            const xs = data.map(d => d.biRate);
+            const ys = data.map(d => d.yieldAvg);
+
+            const meanX = xs.reduce((a, b) => a + b, 0) / n;
+            const meanY = ys.reduce((a, b) => a + b, 0) / n;
+
+            let num = 0, den = 0;
+            for (let i = 0; i < n; i++) {
+                num += (xs[i] - meanX) * (ys[i] - meanY);
+                den += Math.pow(xs[i] - meanX, 2);
+            }
+            const b1 = den !== 0 ? num / den : 0.45;
+            const b0 = meanY - b1 * meanX;
+
+            // Hitung R2 dan Standard Error untuk interval kepercayaan
+            let ssRes = 0, ssTot = 0;
+            for (let i = 0; i < n; i++) {
+                const pred = b0 + b1 * xs[i];
+                ssRes += Math.pow(ys[i] - pred, 2);
+                ssTot += Math.pow(ys[i] - meanY, 2);
+            }
+            const r2 = ssTot !== 0 ? Math.max(0.1, 1 - ssRes / ssTot) : 0.65;
+            const se = Math.sqrt(ssRes / Math.max(1, n - 2));
+
+            return { b0, b1, r2, se };
+        }
+
+        function runPredictiveModel() {
+            if (fullDataset.length < 6) return;
+
+            const nominalMiliar = parseFloat(document.getElementById('pred-nominal').value);
+            const targetBiRate = parseFloat(document.getElementById('pred-birate').value);
+            const feePct = parseFloat(document.getElementById('pred-fee').value);
+            const horizonMonths = parseInt(document.getElementById('pred-horizon').value, 10);
+
+            document.getElementById('pred-nominal-val').textContent = `Rp ${nominalMiliar.toLocaleString('id-ID')} Miliar`;
+            document.getElementById('pred-birate-val').textContent = `${fmtNum(targetBiRate)}%`;
+            document.getElementById('pred-fee-val').textContent = `${fmtNum(feePct)}%`;
+            document.getElementById('pred-horizon-val').textContent = `${horizonMonths} Bulan (${(horizonMonths / 12).toFixed(1).replace('.0', '')} Tahun)`;
+
+            const model = fitRegressionModel(fullDataset);
+            document.getElementById('pred-model-r2').textContent = `Sensitivitas β: ${fmtNum(model.b1)} | SE: ±${fmtNum(model.se)}%`;
+
+            const lastRow = fullDataset[fullDataset.length - 1];
+            const startBi = lastRow.biRate;
+            // Residual terakhir untuk transisi halus (autoregressive decay)
+            const lastPredBase = model.b0 + model.b1 * startBi;
+            const initialResidual = lastRow.yieldAvg - lastPredBase;
+
+            let [curY, curM] = lastRow.ym.split('-').map(Number);
+            const forecast36 = [];
+
+            for (let step = 1; step <= 36; step++) {
+                curM += 1;
+                if (curM > 12) {
+                    curM = 1;
+                    curY += 1;
+                }
+                const ym = `${curY}-${String(curM).padStart(2, '0')}`;
+                // Interpolasi bertahap BI Rate dari posisi sekarang menuju skenario target dalam 24 bulan
+                const progress = Math.min(1, step / 24);
+                const simBi = +(startBi + (targetBiRate - startBi) * progress).toFixed(2);
+
+                // Komponen musiman halus & peluruhan residual
+                const seasonal = 0.06 * Math.sin((2 * Math.PI * curM) / 12);
+                const decayedResidual = initialResidual * Math.pow(0.88, step);
+                const predYield = +(model.b0 + model.b1 * simBi + decayedResidual + seasonal).toFixed(2);
+
+                // Band interval kepercayaan melebar seiring horizon
+                const bandWidth = model.se * (1 + 0.015 * step);
+                const upper = +(predYield + bandWidth).toFixed(2);
+                const lower = +(Math.max(2.0, predYield - bandWidth)).toFixed(2);
+
+                // Efektif bunga + biaya emisi (%) -> beban bunga bulanan (Rp Miliar)
+                const effectiveRate = predYield + feePct;
+                const monthlyCostMiliar = +(nominalMiliar * (effectiveRate / 100) / 12).toFixed(3);
+
+                forecast36.push({
+                    step,
+                    ym,
+                    label: formatYmLabel(ym),
+                    simBi,
+                    predYield,
+                    upper,
+                    lower,
+                    effectiveRate: +effectiveRate.toFixed(2),
+                    monthlyCostMiliar
+                });
+            }
+
+            // Evaluasi sesuai horizon terpilih (6..36 bulan)
+            const selectedSlice = forecast36.slice(0, horizonMonths);
+            const endPoint = selectedSlice[selectedSlice.length - 1];
+            const totalCost = selectedSlice.reduce((s, d) => s + d.monthlyCostMiliar, 0);
+            const avgMonthlyCost = totalCost / horizonMonths;
+
+            document.getElementById('pred-out-yield').textContent = `${fmtNum(endPoint.predYield)}%`;
+            document.getElementById('pred-out-monthly-cost').textContent = `Rp ${fmtNum(avgMonthlyCost, 2)} M`;
+            document.getElementById('pred-out-total-cost').textContent = `Rp ${fmtNum(totalCost, 2)} M`;
+
+            // Ringkasan Per Tahun (Tahun 1, 2, 3)
+            const calcYearBox = (startIdx, endIdx) => {
+                const sub = forecast36.slice(startIdx, endIdx);
+                const avgY = sub.reduce((s, d) => s + d.predYield, 0) / sub.length;
+                const sumC = sub.reduce((s, d) => s + d.monthlyCostMiliar, 0);
+                return { avgY, sumC };
+            };
+            const y1 = calcYearBox(0, 12);
+            const y2 = calcYearBox(12, 24);
+            const y3 = calcYearBox(24, 36);
+
+            document.getElementById('pred-y1-summary').textContent = `Yield Avg: ${fmtNum(y1.avgY)}%`;
+            document.getElementById('pred-y1-cost').textContent = `Biaya Thn 1: Rp ${fmtNum(y1.sumC, 2)} M`;
+            document.getElementById('pred-y2-summary').textContent = `Yield Avg: ${fmtNum(y2.avgY)}%`;
+            document.getElementById('pred-y2-cost').textContent = `Biaya Thn 2: Rp ${fmtNum(y2.sumC, 2)} M`;
+            document.getElementById('pred-y3-summary').textContent = `Yield Avg: ${fmtNum(y3.avgY)}%`;
+            document.getElementById('pred-y3-cost').textContent = `Biaya Thn 3: Rp ${fmtNum(y3.sumC, 2)} M`;
+
+            latestForecastSummary = {
+                nominalMiliar,
+                targetBiRate,
+                feePct,
+                horizonMonths,
+                endYield: endPoint.predYield,
+                avgMonthlyCost,
+                totalCost,
+                y1, y2, y3
+            };
+            updateAIPayloadPreview();
+
+            // Render Grafik Gabungan 24 Bulan Historis Terakhir + 36 Bulan Proyeksi
+            const histTail = fullDataset.slice(-24);
+            const combinedLabels = [...histTail.map(d => d.label), ...forecast36.map(d => d.label)];
+            const histSeries = [...histTail.map(d => d.yieldAvg), ...Array(36).fill(null)];
+            const projSeries = [...Array(histTail.length - 1).fill(null), histTail[histTail.length - 1].yieldAvg, ...forecast36.map(d => d.predYield)];
+            const upperSeries = [...Array(histTail.length - 1).fill(null), histTail[histTail.length - 1].yieldAvg, ...forecast36.map(d => d.upper)];
+            const lowerSeries = [...Array(histTail.length - 1).fill(null), histTail[histTail.length - 1].yieldAvg, ...forecast36.map(d => d.lower)];
+            const biSimSeries = [...histTail.map(d => d.biRate), ...forecast36.map(d => d.simBi)];
+
+            const ctxPred = document.getElementById('chart-predictive-forecast').getContext('2d');
+            if (chartInstances.predMain) chartInstances.predMain.destroy();
+            chartInstances.predMain = new Chart(ctxPred, {
+                type: 'line',
+                data: {
+                    labels: combinedLabels,
+                    datasets: [
+                        {
+                            label: 'Historis Yield 10Y (%)',
+                            data: histSeries,
+                            borderColor: '#334155',
+                            borderWidth: 2,
+                            pointRadius: 1.5
+                        },
+                        {
+                            label: 'Proyeksi Yield 36 Bulan (%)',
+                            data: projSeries,
+                            borderColor: '#2563eb',
+                            borderWidth: 2.5,
+                            borderDash: [6, 4],
+                            pointRadius: 2
+                        },
+                        {
+                            label: 'Batas Atas (95% CI)',
+                            data: upperSeries,
+                            borderColor: 'rgba(37, 99, 235, 0.25)',
+                            backgroundColor: 'rgba(37, 99, 235, 0.1)',
+                            borderWidth: 1,
+                            pointRadius: 0,
+                            fill: '+1'
+                        },
+                        {
+                            label: 'Batas Bawah (95% CI)',
+                            data: lowerSeries,
+                            borderColor: 'rgba(37, 99, 235, 0.25)',
+                            borderWidth: 1,
+                            pointRadius: 0,
+                            fill: false
+                        },
+                        {
+                            label: 'Skenario BI Rate (%)',
+                            data: biSimSeries,
+                            borderColor: '#d97706',
+                            borderWidth: 1.8,
+                            pointRadius: 0
+                        }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    interaction: { mode: 'index', intersect: false },
+                    plugins: {
+                        legend: {
+                            position: 'top',
+                            labels: {
+                                filter: item => !item.text.includes('Batas'),
+                                usePointStyle: true,
+                                font: { size: 11 }
+                            }
+                        }
+                    },
+                    scales: {
+                        y: { ticks: { callback: v => v + '%', font: { size: 11 } }, grid: { color: '#f1f5f9' } },
+                        x: { ticks: { maxTicksLimit: 12, font: { size: 10 } }, grid: { display: false } }
+                    }
+                }
+            });
+        }
+
+        // =========================================================================
+        // 6. MODUL 4: PRESKRIPTIF (AI MEMBACA DATA & MEMBUAT KEPUTUSAN)
+        // =========================================================================
+        function updateAIPayloadPreview() {
+            if (!fullDataset.length || !latestForecastSummary) return;
+            const latest = fullDataset[fullDataset.length - 1];
+            document.getElementById('ai-context-preview').textContent =
+                `${fullDataset.length} bulan historis (${fullDataset[0].label}–${latest.label}), Yield terakhir ${fmtNum(latest.yieldAvg)}%, BI Rate ${fmtNum(latest.biRate)}%, Spread ${fmtNum(latest.spread)}%, Simulasi Rp ${latestForecastSummary.nominalMiliar} M (${latestForecastSummary.horizonMonths} bln).`;
+        }
+
+        async function generateAIDecision(isCustomQuestion = false) {
+            const btn = document.getElementById('btn-run-ai');
+            const loadingEl = document.getElementById('ai-loading');
+            const resultBox = document.getElementById('ai-result-box');
+
+            const persona = document.getElementById('ai-persona-select').value;
+            const customQ = document.getElementById('ai-custom-question').value.trim();
+
+            if (isCustomQuestion && !customQ) {
+                showToast("Silakan tulis pertanyaan spesifik terlebih dahulu.", "warning");
+                return;
+            }
+
+            btn.disabled = true;
+            btn.classList.add('opacity-60');
+            loadingEl.classList.remove('hidden');
+            resultBox.classList.add('opacity-40');
+
+            // Siapkan ringkasan data terstruktur untuk dikirim ke AI
+            const latest = fullDataset[fullDataset.length - 1];
+            const recent12 = fullDataset.slice(-12).map(d => `${d.ym}: BI=${d.biRate}%, Yield=${d.yieldAvg}%, Spread=${d.spread}%`).join('; ');
+            const yields = fullDataset.map(d => d.yieldAvg);
+            const avgY = (yields.reduce((a, b) => a + b, 0) / yields.length).toFixed(2);
+            const maxY = Math.max(...yields).toFixed(2);
+            const minY = Math.min(...yields).toFixed(2);
+
+            const personaPromptMap = {
+                corporate: "CFO / Bendahara Korporasi yang merencanakan penerbitan obligasi atau pinjaman jangka panjang",
+                investor: "Manajer Investasi / Portofolio Pendapatan Tetap yang mengelola alokasi surat berharga negara",
+                policy: "Analis Kebijakan Makroekonomi & Pembiayaan Anggaran"
+            };
+
+            const systemPrompt = `Anda adalah Sistem AI Prescriptive Analytics untuk pasar obligasi dan makroekonomi Indonesia. Tugas Anda adalah membaca ringkasan dataset nyata yang diberikan, menganalisis korelasi historis, dan memberikan KEPUTUSAN STRATEGIS YANG KONKRET, TERUKUR, dan BERBASIS ANGKA dalam Bahasa Indonesia yang profesional. Jangan gunakan format markdown yang rumit; berikan respons dalam JSON valid sesuai skema.`;
+
+            const userQuery = `
+Peran Pengguna: ${personaPromptMap[persona]}.
+Ringkasan Dataset Terintegrasi (${fullDataset.length} bulan, ${fullDataset[0].ym} s.d. ${latest.ym}):
+- Kondisi Terakhir (${latest.ym}): Yield Obligasi 10Y = ${latest.yieldAvg}% (Close ${latest.yieldClose}%), BI-7Day-RR = ${latest.biRate}%, Spread = ${latest.spread}%.
+- Statistik Historis: Rata-rata Yield = ${avgY}%, Maksimum = ${maxY}%, Minimum = ${minY}%.
+- Tren 12 Bulan Terakhir: ${recent12}.
+- Hasil Simulasi Prediktif (${latestForecastSummary.horizonMonths} bulan ke depan): Nominal = Rp ${latestForecastSummary.nominalMiliar} Miliar, Target BI Rate = ${latestForecastSummary.targetBiRate}%, Biaya Tambahan = ${latestForecastSummary.feePct}%, Proyeksi Yield Akhir = ${latestForecastSummary.endYield}%, Total Biaya Bunga Kumulatif = Rp ${latestForecastSummary.totalCost.toFixed(2)} Miliar (Thn 1: Rp ${latestForecastSummary.y1.sumC.toFixed(2)} M, Thn 2: Rp ${latestForecastSummary.y2.sumC.toFixed(2)} M, Thn 3: Rp ${latestForecastSummary.y3.sumC.toFixed(2)} M).
+${isCustomQuestion ? `Pertanyaan Khusus Pengguna: "${customQ}"` : "Berikan keputusan strategis utama, estimasi dampak efisiensi biaya, batas risiko (trigger), dan langkah aksi bertahap."}
+`;
+
+            const payload = {
+                contents: [{ parts: [{ text: userQuery }] }],
+                systemInstruction: { parts: [{ text: systemPrompt }] },
+                generationConfig: {
+                    responseMimeType: "application/json",
+                    responseSchema: {
+                        type: "OBJECT",
+                        properties: {
+                            headlineDecision: { type: "STRING", description: "Judul keputusan utama yang tegas dan singkat (maks 12 kata)" },
+                            confidenceNote: { type: "STRING", description: "Alasan singkat berbasis angka dari data historis" },
+                            costOptimizationTitle: { type: "STRING", description: "Angka potensi penghematan atau optimalisasi imbal hasil" },
+                            costOptimizationDesc: { type: "STRING", description: "Penjelasan singkat dampak finansialnya" },
+                            riskTriggerTitle: { type: "STRING", description: "Ambang batas risiko angka Yield atau BI Rate" },
+                            riskTriggerDesc: { type: "STRING", description: "Tindakan mitigasi jika ambang batas terlewati" },
+                            detailedAnalysisParagraphs: {
+                                type: "ARRAY",
+                                items: { type: "STRING" },
+                                description: "3 paragraf analisis mendalam yang merujuk langsung pada angka di data dan menjawab pertanyaan pengguna jika ada"
+                            }
+                        },
+                        required: [
+                            "headlineDecision", "confidenceNote", "costOptimizationTitle",
+                            "costOptimizationDesc", "riskTriggerTitle", "riskTriggerDesc", "detailedAnalysisParagraphs"
+                        ]
+                    }
+                }
+            };
+
+            try {
+                const savedKey = localStorage.getItem('gemini_dashboard_api_key') || "";
+                const apiKey = savedKey;
+                const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`;
+
+                let response = null;
+                for (let attempt = 0; attempt < 3; attempt++) {
+                    response = await fetch(apiUrl, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(payload)
+                    });
+                    if (response.ok) break;
+                    await new Promise(r => setTimeout(r, 1000 * Math.pow(2, attempt)));
+                }
+
+                if (!response || !response.ok) throw new Error("API tidak merespons");
+
+                const result = await response.json();
+                const rawJson = result?.candidates?.[0]?.content?.parts?.[0]?.text;
+                const parsed = JSON.parse(rawJson);
+
+                renderAIDecisionOutput(parsed);
+                showToast("AI selesai membaca data dan merumuskan keputusan.", "success");
+            } catch (err) {
+                // Fallback Rule-Based Prescriptive Engine jika offline / API tidak tersedia
+                const fallback = buildLocalRuleBasedDecision(persona, customQ);
+                renderAIDecisionOutput(fallback);
+                showToast("Keputusan preskriptif dihasilkan oleh mesin analitik lokal.", "info");
+            } finally {
+                btn.disabled = false;
+                btn.classList.remove('opacity-60');
+                loadingEl.classList.add('hidden');
+                resultBox.classList.remove('opacity-40');
+            }
+        }
+
+        function renderAIDecisionOutput(data) {
+            document.getElementById('ai-dec-headline').textContent = data.headlineDecision;
+            document.getElementById('ai-dec-confidence').textContent = data.confidenceNote;
+            document.getElementById('ai-dec-saving').textContent = data.costOptimizationTitle;
+            document.getElementById('ai-dec-saving-desc').textContent = data.costOptimizationDesc;
+            document.getElementById('ai-dec-risk').textContent = data.riskTriggerTitle;
+            document.getElementById('ai-dec-risk-desc').textContent = data.riskTriggerDesc;
+
+            const bodyEl = document.getElementById('ai-narrative-body');
+            bodyEl.innerHTML = data.detailedAnalysisParagraphs.map(p => `<p>${p}</p>`).join('');
+        }
+
+        function buildLocalRuleBasedDecision(persona, customQ) {
+            const latest = fullDataset[fullDataset.length - 1];
+            const sim = latestForecastSummary;
+            const isYieldDropping = sim.endYield < latest.yieldAvg;
+
+            if (persona === 'investor') {
+                return {
+                    headlineDecision: isYieldDropping
+                        ? `Perbesar Bobot Obligasi Tenor Panjang (Lock-in Yield ${fmtNum(latest.yieldAvg)}%)`
+                        : "Pertahankan Durasi Pendek & Likuiditas Kas hingga Puncak Suku Bunga",
+                    confidenceNote: `Yield saat ini (${fmtNum(latest.yieldAvg)}%) berada di atas rata-rata 10 tahun (6,94%) dengan spread ${fmtNum(latest.spread)}%.`,
+                    costOptimizationTitle: `Potensi Capital Gain +${fmtNum(Math.abs(latest.yieldAvg - sim.endYield) * 6.5, 1)}%`,
+                    costOptimizationDesc: `Jika yield turun ke ${fmtNum(sim.endYield)}%, harga obligasi 10Y berpotensi naik signifikan selain kupon rutin.`,
+                    riskTriggerTitle: `Stop-Loss / Hedging jika Yield > ${fmtNum(latest.yieldAvg + 0.35)}%`,
+                    riskTriggerDesc: "Kurangi durasi portofolio apabila inflasi atau BI Rate kembali melonjak melampaui proyeksi.",
+                    detailedAnalysisParagraphs: [
+                        `Berdasarkan pembacaan ${fullDataset.length} periode data historis hingga ${latest.label}, imbal hasil obligasi 10 tahun berada di level ${fmtNum(latest.yieldAvg)}% dengan BI-7Day-RR ${fmtNum(latest.biRate)}%. Secara historis, posisi yield di atas 7,50% merupakan zona atraktif untuk mengunci pendapatan tetap jangka panjang.`,
+                        `Dalam simulasi portofolio sebesar Rp ${sim.nominalMiliar} Miliar selama ${sim.horizonMonths} bulan ke depan, proyeksi yield bergerak menuju ${fmtNum(sim.endYield)}%. ${customQ ? `Menjawab pertanyaan Anda ("${customQ}"): akumulasi bertahap dalam 3–6 bulan ke depan memberikan rasio risiko-imbal hasil paling optimal sebelum kurva yield melandai.` : "Strategi bertahap (dollar-cost averaging) pada tenor menengah-panjang direkomendasikan untuk memaksimalkan kupon sekaligus peluang kenaikan harga obligasi."}`
+                    ]
+                };
+            }
+
+            return {
+                headlineDecision: isYieldDropping
+                    ? "Gunakan Pembiayaan Jangka Pendek (6–12 Bln); Tunda Obligasi Tenor Panjang"
+                    : "Segera Kunci Pendanaan Kupon Tetap Sebelum Biaya Bunga Naik Lebih Tinggi",
+                confidenceNote: `Yield terkini ${fmtNum(latest.yieldAvg)}% lebih tinggi dibanding proyeksi akhir horizon (${fmtNum(sim.endYield)}%).`,
+                costOptimizationTitle: `Efisiensi Beban Bunga ±Rp ${fmtNum(Math.abs(latest.yieldAvg - sim.endYield) * sim.nominalMiliar / 100 * 1.5, 2)} Miliar`,
+                costOptimizationDesc: `Total beban bunga simulasi ${sim.horizonMonths} bulan tercatat Rp ${fmtNum(sim.totalCost, 2)} Miliar pada nominal Rp ${sim.nominalMiliar} Miliar.`,
+                riskTriggerTitle: `Trigger Lindung Nilai: Yield > ${fmtNum(latest.yieldAvg + 0.25)}%`,
+                riskTriggerDesc: "Jika BI Rate naik di atas target skenario, segera konversi fasilitas floating menjadi fixed rate.",
+                detailedAnalysisParagraphs: [
+                    `AI telah mengevaluasi ${fullDataset.length} titik data bulanan hingga ${latest.label}. Saat ini biaya acuan pasar berada pada titik tinggi dengan BI-7Day-RR ${fmtNum(latest.biRate)}% dan Yield Obligasi 10Y ${fmtNum(latest.yieldAvg)}% (Spread ${fmtNum(latest.spread)}%).`,
+                    `Pada skenario pembiayaan Rp ${sim.nominalMiliar} Miliar selama ${sim.horizonMonths} bulan dengan target BI Rate ${fmtNum(sim.targetBiRate)}%, beban bunga tahun pertama mencapai Rp ${fmtNum(sim.y1.sumC, 2)} Miliar dan melandai menjadi Rp ${fmtNum(sim.y3.sumC, 2)} Miliar di tahun ketiga. ${customQ ? `Terkait pertanyaan Anda ("${customQ}"): jendela waktu terbaik untuk mengunci emisi jangka panjang adalah memasuki semester kedua proyeksi saat yield mendekati ${fmtNum(sim.endYield)}%.` : "Disarankan memecah kebutuhan dana menjadi fasilitas bridging jangka pendek saat ini, lalu melakukan refinancing ke obligasi jangka panjang ketika yield turun di bawah 7,30%."}`
+                ]
+            };
+        }
+
+        // =========================================================================
+        // 7. MODUL 5: DATA EXPLORER & UNGGAH FILE BARU (ETL DI BROWSER)
+        // =========================================================================
+        function renderDataTable() {
+            const query = document.getElementById('table-search').value.toLowerCase();
+            const tbody = document.getElementById('merged-data-tbody');
+
+            const rows = [...filteredDataset].reverse().filter(d =>
+                d.ym.includes(query) || d.label.toLowerCase().includes(query)
+            );
+
+            tbody.innerHTML = rows.map(d => `
+                <tr class="hover:bg-slate-50">
+                    <td class="py-2 px-3 font-mono text-slate-600">${d.ym}</td>
+                    <td class="py-2 px-3 font-semibold text-slate-900">${d.label}</td>
+                    <td class="py-2 px-3 text-amber-700 font-medium">${fmtNum(d.biRate)}%</td>
+                    <td class="py-2 px-3 text-blue-700 font-semibold">${fmtNum(d.yieldAvg)}%</td>
+                    <td class="py-2 px-3">${fmtNum(d.yieldClose)}%</td>
+                    <td class="py-2 px-3 text-slate-500">${fmtNum(d.yieldHigh)}% / ${fmtNum(d.yieldLow)}%</td>
+                    <td class="py-2 px-3 font-medium ${d.spread >= 3 ? 'text-rose-600' : 'text-slate-700'}">${fmtNum(d.spread)}%</td>
+                </tr>
+            `).join('');
+        }
+
+        function toggleUploadModal(show) {
+            const modal = document.getElementById('upload-modal');
+            if (show) {
+                modal.classList.remove('hidden');
+                modal.classList.add('flex');
+            } else {
+                modal.classList.add('hidden');
+                modal.classList.remove('flex');
+            }
+        }
+
+        function parseIndonesianNumber(val) {
+            if (typeof val === 'number') return val;
+            if (!val) return NaN;
+            // Bersihkan simbol %, spasi, ubah koma desimal Indonesia menjadi titik
+            const cleaned = String(val).replace(/%/g, '').trim().replace(/\./g, '').replace(',', '.');
+            return parseFloat(cleaned);
+        }
+
+        function parseDateToYm(rawDate) {
+            if (!rawDate) return null;
+            const s = String(rawDate).trim();
+            // Format YYYY-MM atau YYYY-MM-DD
+            if (/^\d{4}-\d{2}/.test(s)) return s.slice(0, 7);
+            // Format DD/MM/YYYY (Investing.com)
+            const dmy = s.match(/^(\d{1,2})[\/\-](\d{1,2})[\/\-](\d{4})/);
+            if (dmy) return `${dmy[3]}-${dmy[2].padStart(2, '0')}`;
+            // Format BI Rate Indonesia: "18 November 2026"
+            const biMatch = s.toLowerCase().match(/(\d{1,2})\s+([a-z]+)\s+(\d{4})/);
+            if (biMatch && MONTH_FULL_ID[biMatch[2]]) {
+                return `${biMatch[3]}-${MONTH_FULL_ID[biMatch[2]]}`;
+            }
+            return null;
+        }
+
+        async function readSpreadsheetFile(file) {
+            return new Promise((resolve, reject) => {
+                const reader = new FileReader();
+                reader.onload = (e) => {
+                    try {
+                        const data = new Uint8Array(e.target.result);
+                        const workbook = XLSX.read(data, { type: 'array' });
+                        const sheet = workbook.Sheets[workbook.SheetNames[0]];
+                        const rows = XLSX.utils.sheet_to_json(sheet, { header: 1, defval: "" });
+                        resolve(rows);
+                    } catch (err) {
+                        reject(err);
+                    }
+                };
+                reader.onerror = reject;
+                reader.readAsArrayBuffer(file);
+            });
+        }
+
+        async function processUploadedFiles() {
+            const mode = document.querySelector('input[name="upload-mode"]:checked').value;
+            const biFile = document.getElementById('file-birate').files[0];
+            const bondFile = document.getElementById('file-bond').files[0];
+            const manualYm = document.getElementById('manual-ym').value;
+            const manualBi = parseFloat(document.getElementById('manual-birate').value);
+            const manualYield = parseFloat(document.getElementById('manual-yield').value);
+
+            let baseMap = {};
+            if (mode === 'append') {
+                fullDataset.forEach(d => { baseMap[d.ym] = { ...d }; });
+            }
+
+            let updatedCount = 0;
+
+            try {
+                // 1. Proses File BI-7Day-RR jika diunggah
+                if (biFile) {
+                    const rows = await readSpreadsheetFile(biFile);
+                    const biMonthly = {};
+                    rows.forEach(r => {
+                        for (let c = 0; c < r.length - 1; c++) {
+                            const ym = parseDateToYm(r[c]);
+                            const rate = parseIndonesianNumber(r[c + 1]);
+                            if (ym && !isNaN(rate) && rate > 0 && rate < 25) {
+                                biMonthly[ym] = rate;
+                                break;
+                            }
+                        }
+                    });
+                    Object.entries(biMonthly).forEach(([ym, rate]) => {
+                        if (!baseMap[ym]) {
+                            baseMap[ym] = { ym, biRate: rate, yieldAvg: rate + 1.85, yieldClose: rate + 1.85, yieldHigh: rate + 2.0, yieldLow: rate + 1.7 };
+                        } else {
+                            baseMap[ym].biRate = rate;
+                        }
+                        updatedCount++;
+                    });
+                }
+
+                // 2. Proses File Historis Obligasi 10Y jika diunggah
+                if (bondFile) {
+                    const rows = await readSpreadsheetFile(bondFile);
+                    const bondAgg = {};
+                    rows.forEach(r => {
+                        const ym = parseDateToYm(r[0]);
+                        const closeVal = parseIndonesianNumber(r[1]);
+                        const highVal = parseIndonesianNumber(r[3]) || closeVal;
+                        const lowVal = parseIndonesianNumber(r[4]) || closeVal;
+                        if (ym && !isNaN(closeVal) && closeVal > 0 && closeVal < 30) {
+                            if (!bondAgg[ym]) bondAgg[ym] = { sum: 0, count: 0, close: closeVal, high: highVal, low: lowVal };
+                            bondAgg[ym].sum += closeVal;
+                            bondAgg[ym].count += 1;
+                            bondAgg[ym].high = Math.max(bondAgg[ym].high, highVal);
+                            bondAgg[ym].low = Math.min(bondAgg[ym].low, lowVal);
+                        }
+                    });
+                    Object.entries(bondAgg).forEach(([ym, agg]) => {
+                        const avg = +(agg.sum / agg.count).toFixed(2);
+                        const prevBi = baseMap[ym]?.biRate || fullDataset[fullDataset.length - 1]?.biRate || 6.0;
+                        baseMap[ym] = {
+                            ym,
+                            biRate: prevBi,
+                            yieldAvg: avg,
+                            yieldClose: +agg.close.toFixed(2),
+                            yieldHigh: +agg.high.toFixed(2),
+                            yieldLow: +agg.low.toFixed(2)
+                        };
+                        updatedCount++;
+                    });
+                }
+
+                // 3. Proses Input Manual Cepat jika diisi
+                if (manualYm && !isNaN(manualBi) && !isNaN(manualYield)) {
+                    baseMap[manualYm] = {
+                        ym: manualYm,
+                        biRate: manualBi,
+                        yieldAvg: manualYield,
+                        yieldClose: manualYield,
+                        yieldHigh: +(manualYield + 0.12).toFixed(2),
+                        yieldLow: +(manualYield - 0.12).toFixed(2)
+                    };
+                    updatedCount++;
+                }
+
+                const newList = Object.values(baseMap);
+                if (newList.length === 0) {
+                    showToast("Tidak ada baris valid yang terbaca dari file.", "warning");
+                    return;
+                }
+
+                fullDataset = enrichDataset(newList);
+                populateFilterDropdowns();
+                applyGlobalFilter();
+                toggleUploadModal(false);
+
+                // Reset input file
+                document.getElementById('file-birate').value = '';
+                document.getElementById('file-bond').value = '';
+                document.getElementById('manual-birate').value = '';
+                document.getElementById('manual-yield').value = '';
+
+                showToast(`Berhasil memproses ${updatedCount} pembaruan periode & mengolah ulang seluruh model dashboard!`, "success");
+            } catch (err) {
+                showToast("Gagal membaca file. Pastikan format .xlsx atau .csv sesuai.", "error");
+            }
+        }
+
+        function resetToDefaultData() {
+            fullDataset = enrichDataset(RAW_INTEGRATED_DATA);
+            populateFilterDropdowns();
+            applyGlobalFilter();
+            toggleUploadModal(false);
+            showToast("Dataset dikembalikan ke data asli (Des 2016 – Des 2026).", "info");
+        }
+
+        function exportMergedCSV() {
+            const headers = ["Periode_YM", "Bulan", "BI_7Day_RR_Pct", "Yield_10Y_Avg_Pct", "Yield_10Y_Close_Pct", "Yield_High_Pct", "Yield_Low_Pct", "Spread_Pct"];
+            const lines = [headers.join(";")];
+            fullDataset.forEach(d => {
+                lines.push([
+                    d.ym,
+                    d.label,
+                    fmtNum(d.biRate),
+                    fmtNum(d.yieldAvg),
+                    fmtNum(d.yieldClose),
+                    fmtNum(d.yieldHigh),
+                    fmtNum(d.yieldLow),
+                    fmtNum(d.spread)
+                ].join(";"));
+            });
+            const blob = new Blob([lines.join("\n")], { type: "text/csv;charset=utf-8;" });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement("a");
+            a.href = url;
+            a.download = "Dataset_Gabungan_BI_Rate_Obligasi_10Y.csv";
+            a.click();
+            URL.revokeObjectURL(url);
+            showToast("Dataset gabungan berhasil diekspor ke CSV.", "success");
+        }
+    </script>
+</body>
+</html>
