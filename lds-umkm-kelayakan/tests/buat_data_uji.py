@@ -19,23 +19,23 @@ SEKTOR = ["Perdagangan Besar dan Eceran", "Industri Pengolahan",
           "Penyediaan Akomodasi dan Makan Minum", "Pertanian, Perburuan dan Kehutanan"]
 
 
-def buat(folder: Path, n_bulan: int = 36, seed: int = 7) -> None:
+def buat(folder: Path, n_bulan: int = 48, seed: int = 7) -> None:
     rng = np.random.default_rng(seed)
     folder.mkdir(parents=True, exist_ok=True)
-    per = pd.period_range("2023-01", periods=n_bulan, freq="M")
+    per = pd.period_range("2022-01", periods=n_bulan, freq="M")
     bi = 5.75 + np.cumsum(rng.choice([0, 0, 0, 0.25, -0.25], n_bulan))
     infl = 3 + np.cumsum(rng.normal(0, 0.2, n_bulan))
+    bmk = bi + 3.5 + rng.normal(0, 0.05, n_bulan)
     kredit, bunga = [], []
     for i, s in enumerate(SEKTOR):
-        baki, npl = 100_000 * (i + 1), 2.5 + i
+        baki = 100_000 * (i + 1)
         for t, p in enumerate(per):
-            b = bi[t] + 4 + i * 0.5
-            npl = max(0.3, npl + 0.2 * ((2.5 + i) - npl) + 0.15 * (bi[t] - bi[t - 1] if t else 0) * 4 + 0.05 * (infl[t] - 3)
-                      + rng.normal(0, 0.12))
-            baki *= 1 + rng.normal(0.006, 0.01)
-            kredit.append([str(p), "Indonesia", s, f"{baki:.1f}", f"{npl:.2f}", SUMBER])
-            bunga.append([str(p), s, f"{b:.2f}", SUMBER])
-    makro = [[str(p), "bi_rate", f"{bi[t]:.2f}", SUMBER] for t, p in enumerate(per)]
+            ubah_bunga = bmk[t - 1] - bmk[t - 2] if t >= 2 else 0
+            tumbuh = 0.6 + (1.5 if p.month == 12 else 0) - 0.8 * ubah_bunga + rng.normal(0, 0.4)
+            baki *= 1 + tumbuh / 100
+            kredit.append([str(p), "Indonesia", s, f"{baki:.1f}", "", SUMBER])
+    makro_bmk = [[str(p), "bunga_modal_kerja", f"{bmk[t]:.2f}", SUMBER] for t, p in enumerate(per)]
+    makro = makro_bmk + [[str(p), "bi_rate", f"{bi[t]:.2f}", SUMBER] for t, p in enumerate(per)]
     makro += [[str(p), "inflasi_yoy", f"{infl[t]:.2f}", SUMBER] for t, p in enumerate(per)]
     pangan = [[f"{p}-15", "cabai_merah", f"{40000 + rng.normal(0, 5000):.0f}", SUMBER] for p in per]
     libur = [[f"{p}-01", "Libur uji", SUMBER] for p in per[::4]]
@@ -55,5 +55,5 @@ def buat(folder: Path, n_bulan: int = 36, seed: int = 7) -> None:
 
 if __name__ == "__main__":
     tujuan = Path(sys.argv[1]) if len(sys.argv) > 1 else Path(__file__).parent / "data_uji"
-    buat(tujuan, int(sys.argv[2]) if len(sys.argv) > 2 else 36)
+    buat(tujuan, int(sys.argv[2]) if len(sys.argv) > 2 else 48)
     print(f"Data uji palsu ditulis ke {tujuan}")

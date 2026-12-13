@@ -1,20 +1,23 @@
 """Ambil data yang bisa ditarik otomatis lalu gabungkan ke berkas di data/masuk/.
 
 Sumber otomatis:
-  1. WebAPI BPS (butuh kunci, disimpan sebagai secret KUNCI_API) -> data/masuk/makro.csv
+  1. Bank Indonesia SEKI (tanpa kunci): Tabel I.16 kredit UMKM per sektor -> data/masuk/kredit_umkm.csv,
+     Tabel I.26 suku bunga kredit bank umum dan I.25.A BI-Rate            -> data/masuk/makro.csv
+  2. WebAPI BPS (butuh kunci, disimpan sebagai secret KUNCI_API)          -> data/masuk/makro.csv (inflasi)
      Tabel yang ditarik diatur di konfigurasi/sumber_bps.json.
-  2. Nager.Date hari libur Indonesia (tanpa kunci)               -> data/masuk/kalender.csv
+  3. Nager.Date hari libur Indonesia (tanpa kunci)                         -> data/masuk/kalender.csv
 
-Data yang TIDAK otomatis (OJK/BI terbit sebagai PDF/Excel bulanan) ditambahkan anggota ke
-data/masuk/kredit_umkm.csv dan suku_bunga_kredit.csv. Lihat data/masuk/README.md.
+Kalau situs BI menolak unduhan otomatis, unduh file Excel-nya lewat browser lalu jalankan:
+    python etl/ambil_otomatis.py --dari-file TABEL1_16.xls TABEL1_26.xls TABEL1_25_1.xls
 
-Catatan jujur: format jawaban WebAPI BPS di sini mengikuti dokumentasi publiknya dan diuji dengan
+Catatan jujur: unduhan otomatis dari bi.go.id dan format jawaban WebAPI BPS di sini mengikuti dokumentasi publiknya dan diuji dengan
 contoh tiruan, belum dengan API langsung (jaringan pengembangan dibatasi). Jalankan sekali secara
 manual (python etl/ambil_otomatis.py) dan cek hasilnya sebelum mengandalkan jadwal.
 
 Pemakaian:
     python etl/ambil_otomatis.py            # BPS + kalender
     python etl/ambil_otomatis.py --tanpa-bps
+    python etl/ambil_otomatis.py --dari-file TABEL1_16.xls TABEL1_26.xls TABEL1_25_1.xls
 """
 from __future__ import annotations
 
@@ -25,13 +28,16 @@ import os
 import sys
 import urllib.error
 import urllib.request
+import tempfile
 from datetime import date
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from umum import BERKAS, DATA_MASUK, KONFIG  # noqa: E402
+import bi_seki  # noqa: E402
+from umum import BERKAS, DATA_MASUK, KONFIG, sekarang_wib  # noqa: E402
 
 USER_AGENT = "lds-umkm-kelayakan/2.0 (proyek kuliah Lab Sains Data FEB UNDIP)"
+PERIODE_MULAI = "2010-01"  # data makro sebelum ini tidak dipakai model
 BULAN = {"januari": 1, "februari": 2, "maret": 3, "april": 4, "mei": 5, "juni": 6, "juli": 7,
          "agustus": 8, "september": 9, "oktober": 10, "november": 11, "desember": 12}
 
@@ -119,6 +125,63 @@ def ambil_bps(kunci: str, ambil=ambil_json) -> int:
     return total
 
 
+# ---------- Bank Indonesia SEKI ----------
+def unduh(url: str) -> Path:
+    req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0 " + USER_AGENT})
+    try:
+        with urllib.request.urlopen(req, timeout=120) as resp:
+            isi = resp.read()
+    except urllib.error.HTTPError as e:
+        raise RuntimeError(f"HTTP {e.code} dari {url}") from e
+    except urllib.error.URLError as e:
+        raise RuntimeError(f"Gagal terhubung ke {url}: {e.reason}") from e
+    if not isi.startswith(b"\xd0\xcf\x11\xe0") and not isi.startswith(b"PK"):
+        raise RuntimeError(f"{url} tidak mengembalikan file Excel (mungkin diblokir)")
+    f = tempfile.NamedTemporaryFile(suffix=".xls", delete=False)
+    f.write(isi)
+    f.close()
+    return Path(f.name)
+
+
+def muat_bi(berkas: dict[str, Path]) -> int:
+    """berkas: {'TABEL1_16': path, 'TABEL1_26': path, 'TABEL1_25_1': path} (boleh sebagian)."""
+    tgl = sekarang_wib().strftime("%Y-%m-%d")
+    total = 0
+    if "TABEL1_16" in berkas:
+        k = bi_seki.kredit_umkm(berkas["TABEL1_16"])
+        sumber = f"BI SEKI Tabel I.16 Posisi Kredit UMKM Bank Umum (diunduh {tgl})"
+        baru = gabung_csv("kredit_umkm.csv", [
+            {"periode": r.periode, "wilayah": "Indonesia", "sektor": r.sektor,
+             "baki_debet_miliar": f"{r.baki_debet_miliar:.2f}", "npl_persen": "", "sumber": sumber}
+            for r in k.itertuples()])
+        print(f"BI I.16 kredit UMKM: {len(k)} baris s.d. {k['periode'].max()}, {baru} baru")
+        total += baru
+    for kode, fungsi, nama in [("TABEL1_26", bi_seki.bunga_kredit_bank_umum, "I.26 suku bunga kredit bank umum"),
+                               ("TABEL1_25_1", bi_seki.bi_rate, "I.25.A BI-Rate (Policy Rate)")]:
+        if kode not in berkas:
+            continue
+        d = fungsi(berkas[kode])
+        d = d[d["periode"] >= PERIODE_MULAI]
+        sumber = f"BI SEKI Tabel {nama.split()[0]} (diunduh {tgl})"
+        baru = gabung_csv("makro.csv", [
+            {"periode": r.periode, "indikator": r.indikator, "nilai": f"{r.nilai:g}", "sumber": sumber}
+            for r in d.itertuples()])
+        print(f"BI {nama}: {len(d)} baris s.d. {d['periode'].max()}, {baru} baru")
+        total += baru
+    return total
+
+
+def ambil_bi() -> int:
+    berkas = {}
+    try:
+        for kode in ("TABEL1_16", "TABEL1_26", "TABEL1_25_1"):
+            berkas[kode] = unduh(bi_seki.URL.format(kode))
+        return muat_bi(berkas)
+    finally:
+        for p in berkas.values():
+            p.unlink(missing_ok=True)
+
+
 # ---------- Nager.Date ----------
 def ambil_kalender(tahun: list[int], ambil=ambil_json) -> int:
     total = 0
@@ -134,6 +197,10 @@ def ambil_kalender(tahun: list[int], ambil=ambil_json) -> int:
 def jalankan(pakai_bps: bool = True) -> tuple[int, list[str]]:
     """Dipanggil etl/perbarui.py. Mengembalikan (jumlah baris baru, daftar masalah)."""
     masalah, total = [], 0
+    try:
+        total += ambil_bi()
+    except (RuntimeError, ValueError, KeyError) as e:
+        masalah.append(f"BI SEKI gagal diunduh otomatis: {e}")
     if pakai_bps:
         kunci = os.environ.get("KUNCI_API", "").strip()
         if not kunci:
@@ -154,7 +221,21 @@ def jalankan(pakai_bps: bool = True) -> tuple[int, list[str]]:
 def main(argv: list[str] | None = None) -> int:
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument("--tanpa-bps", action="store_true")
+    p.add_argument("--dari-file", nargs="+", metavar="XLS",
+                   help="muat tabel SEKI dari file yang sudah diunduh (nama file harus diawali TABEL1_16/TABEL1_26/TABEL1_25_1)")
     a = p.parse_args(argv)
+    if a.dari_file:
+        berkas = {}
+        for f in a.dari_file:
+            nama = Path(f).name.upper()
+            for kode in ("TABEL1_25_1", "TABEL1_16", "TABEL1_26"):
+                if nama.startswith(kode):
+                    berkas[kode] = Path(f)
+                    break
+            else:
+                print(f"Dilewati (nama tidak dikenal): {f}", file=sys.stderr)
+        print(f"Total baris baru: {muat_bi(berkas)}")
+        return 0
     baru, masalah = jalankan(pakai_bps=not a.tanpa_bps)
     print(f"Total baris baru: {baru}")
     for m in masalah:

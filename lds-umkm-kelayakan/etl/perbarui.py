@@ -24,16 +24,16 @@ import pandas as pd
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import ambil_otomatis  # noqa: E402
 import analitik  # noqa: E402
-import model_npl  # noqa: E402
+import model_kredit  # noqa: E402
 import mutu_bulanan  # noqa: E402
 import saran_ai  # noqa: E402
-from umum import (BERKAS, DATA_MASUK, DB_PATH, HASIL_DIR, LOG_DIR, MODEL_DIR, SCHEMA,  # noqa: E402
+from umum import (BERKAS, DATA_MASUK, DB_PATH, HASIL_DIR, KONFIG, LOG_DIR, MODEL_DIR, SCHEMA,  # noqa: E402
                   baca_param, baca_param_lengkap, sekarang_wib)
 
 LOG_MD = LOG_DIR / "pembaruan.md"
 STATUS = LOG_DIR / "status.json"
 EVAL_CSV = MODEL_DIR / "evaluasi-ulang.csv"
-MODEL_JSON = MODEL_DIR / "model_npl.json"
+MODEL_JSON = MODEL_DIR / "model_kredit.json"
 KEPALA_LOG = ("# Log pembaruan data\n\n"
               "Satu baris per pembaruan (ditulis otomatis oleh `etl/perbarui.py`). "
               "Penanggung jawab data menambahkan tindakan pada baris PERINGATAN.\n\n"
@@ -99,36 +99,44 @@ def ringkas_cek(cek: mutu_bulanan.HasilCek) -> tuple[int | None, str | None]:
     return (int(ganda) if ganda is not None else None), (kosong.replace(".", ",") if kosong else None)
 
 
+def baca_eval() -> pd.DataFrame:
+    if EVAL_CSV.exists() and EVAL_CSV.stat().st_size > 0:
+        return pd.read_csv(EVAL_CSV, dtype={"periode_dievaluasi": str})
+    return pd.DataFrame()
+
+
 def evaluasi_dan_latih(siap: pd.DataFrame, param: dict, paksa: bool) -> tuple[dict | None, list[str]]:
     catatan = []
-    m = None if paksa else model_npl.muat(MODEL_JSON)
+    m = None if paksa else model_kredit.muat(MODEL_JSON)
+    min_baki = param["min_baki_model"]
     n_bulan = siap["periode"].nunique()
     if m is None:
         if n_bulan < param["min_bulan_latih"]:
             return None, [f"model belum dilatih: baru {n_bulan} bulan data (minimal {int(param['min_bulan_latih'])})"]
-        m = model_npl.latih(siap)
+        m = model_kredit.latih(siap, min_baki)
         if m is None:
             return None, ["model gagal dilatih: data terlalu sedikit"]
-        model_npl.simpan(m, MODEL_JSON)
-        uji = model_npl.uji_mundur(siap)
+        model_kredit.simpan(m, MODEL_JSON)
+        uji = model_kredit.uji_mundur(siap, min_baki)
         if not uji.empty:
             uji.to_csv(MODEL_DIR / "uji-mundur.csv", index=False)
         catatan.append(f"model dilatih (data s.d. {m['dilatih_sampai']})")
         return m, catatan
 
     # Evaluasi ulang pada bulan-bulan baru yang belum pernah dievaluasi
-    ev = pd.read_csv(EVAL_CSV, dtype={"periode_dievaluasi": str}) if EVAL_CSV.exists() else pd.DataFrame()
+    ev = baca_eval()
     sudah = set(ev["periode_dievaluasi"]) if not ev.empty else set()
     batas = pd.Period(m["dilatih_sampai"], freq="M")
-    baru = [b for b in sorted(siap["periode_depan"].dropna().unique()) if b > batas and str(b) not in sudah]
+    ada_target = siap.loc[siap["tumbuh_bulan_depan"].notna(), "periode_depan"].dropna().unique()
+    baru = [b for b in sorted(ada_target) if b > batas and str(b) not in sudah]
     for b in baru:
-        e = model_npl.evaluasi_bulan(m, siap, b)
+        e = model_kredit.evaluasi_bulan(m, siap, b)
         if e:
             e["model_dilatih_sampai"] = m["dilatih_sampai"]
             e["model_kalah"] = int(e["mae_model"] > e["mae_baseline"])
             ev = pd.concat([ev, pd.DataFrame([e])], ignore_index=True)
             catatan.append(f"evaluasi {e['periode_dievaluasi']}: MAE {e['mae_model']:.3f} vs baseline {e['mae_baseline']:.3f}")
-    if baru:
+    if baru and not ev.empty:
         MODEL_DIR.mkdir(parents=True, exist_ok=True)
         ev.to_csv(EVAL_CSV, index=False)
 
@@ -140,8 +148,8 @@ def evaluasi_dan_latih(siap: pd.DataFrame, param: dict, paksa: bool) -> tuple[di
                 break
             kalah_beruntun += 1
     if kalah_beruntun >= param["kalah_baseline_maks"]:
-        m = model_npl.latih(siap)
-        model_npl.simpan(m, MODEL_JSON)
+        m = model_kredit.latih(siap, min_baki)
+        model_kredit.simpan(m, MODEL_JSON)
         catatan.append(f"model kalah {kalah_beruntun}x berturut-turut, dilatih ulang (data s.d. {m['dilatih_sampai']})")
     return m, catatan
 
@@ -194,7 +202,7 @@ def main(argv: list[str] | None = None) -> int:
     bangun_db(berkas, cek, waktu)
     with sqlite3.connect(DB_PATH) as conn:
         panel = pd.read_sql("SELECT * FROM v_panel_bulanan", conn)
-    siap = model_npl.siapkan(panel)
+    siap = model_kredit.siapkan(panel, model_kredit.baca_periode_putus(KONFIG / "periode_putus.csv"))
 
     m, cat_model = evaluasi_dan_latih(siap, param, a.latih_ulang)
     catatan += cat_model
@@ -202,21 +210,22 @@ def main(argv: list[str] | None = None) -> int:
     # Hasil analitik untuk dasbor dan memo
     panel.to_csv(HASIL_DIR / "panel_bulanan.csv", index=False)
     desk = analitik.deskriptif(siap)
-    kor = analitik.korelasi(siap)
+    kor = analitik.korelasi(siap, param["min_baki_model"])
     desk.to_csv(HASIL_DIR / "deskriptif_ringkas.csv", index=False)
     kor.to_csv(HASIL_DIR / "diagnostik_korelasi.csv", index=False)
-    analitik.bulan_tertinggi(siap).to_csv(HASIL_DIR / "diagnostik_bulan_tertinggi.csv", index=False)
+    analitik.bulan_ekstrem(siap).to_csv(HASIL_DIR / "diagnostik_bulan_terlemah.csv", index=False)
 
     mae_m = mae_b = None
-    ev = pd.read_csv(EVAL_CSV, dtype={"periode_dievaluasi": str}) if EVAL_CSV.exists() else pd.DataFrame()
+    ev = baca_eval()
     if not ev.empty:
         mae_m, mae_b = float(ev.iloc[-1]["mae_model"]), float(ev.iloc[-1]["mae_baseline"])
 
     if m is not None:
-        pred = model_npl.prediksi_bulan_depan(m, siap)
+        pred = model_kredit.prediksi_bulan_depan(m, siap)
         pred.round(3).to_csv(HASIL_DIR / "prediksi_bulan_depan.csv", index=False)
         akhir = siap.groupby(["wilayah", "sektor"]).tail(1)
-        kon = model_npl.kontribusi(m, akhir)
+        akhir = akhir[akhir["tumbuh_kredit"].notna() & (akhir["baki_debet_miliar"] >= m["min_baki"])]
+        kon = model_kredit.kontribusi(m, akhir)
         kon.insert(0, "sektor", akhir["sektor"].values)
         kon.insert(0, "wilayah", akhir["wilayah"].values)
         kon.round(4).to_csv(HASIL_DIR / "diagnostik_kontribusi.csv", index=False)
