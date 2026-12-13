@@ -1,6 +1,6 @@
 {
-  "dibuat": "2026-12-13 23.02",
-  "sumber": "aturan cadangan (AI gagal: AI menjawab HTTP 503)",
+  "dibuat": "2026-12-13 23.19",
+  "sumber": "gemini-flash-latest",
   "data_masukan": {
     "sektor": [
       {
@@ -203,135 +203,142 @@
     "mutu_model_terakhir": null
   },
   "saran": {
-    "ringkasan": "Saran dibuat dengan aturan cadangan karena AI tidak tersedia.",
+    "ringkasan": "Dari 14 sektor yang dianalisis, sektor Pertanian, Kehutanan dan Perikanan (porsi kredit 20,21%) serta Real Estate diprioritaskan dengan prediksi pertumbuhan masing-masing 1,42% dan 1,54%. Sektor Perdagangan Besar dan Eceran dengan porsi terbesar (42,0%) masuk kategori pantau karena kontraksi setahun sebesar -3,5%. Sektor Jasa Keuangan dan Komunikasi diputuskan tahan akibat prediksi kontraksi bulan depan sebesar -1,27% dan penurunan tahunan -4,72%.",
     "sektor": [
       {
         "sektor": "Industri Pengolahan",
         "keputusan": "normal",
-        "alasan": "Prediksi tumbuh 0.79% bulan depan; tumbuh setahun 1.34%.",
+        "alasan": "Prediksi pertumbuhan bulan depan sebesar 0,79% berada di kisaran wajar dengan pertumbuhan setahun positif 1,34% dan porsi kredit 9,45%.",
         "angka_dipakai": [
-          "prediksi 0.79%",
-          "setahun 1.34%"
+          "porsi kredit 9,45%",
+          "tumbuh setahun 1,34%",
+          "prediksi tumbuh bulan depan 0,79%"
         ]
       },
       {
         "sektor": "Informasi dan Komunikasi",
         "keputusan": "prioritas",
-        "alasan": "Prediksi tumbuh 1.35% bulan depan; tumbuh setahun 11.98%.",
+        "alasan": "Prediksi pertumbuhan bulan depan mencapai 1,35% didukung oleh pertumbuhan setahun yang tinggi sebesar 11,98%.",
         "angka_dipakai": [
-          "prediksi 1.35%",
-          "setahun 11.98%"
+          "prediksi tumbuh bulan depan 1,35%",
+          "tumbuh setahun 11,98%"
         ]
       },
       {
         "sektor": "Jasa Kesehatan dan Kegiatan Lainnya",
         "keputusan": "normal",
-        "alasan": "Prediksi tumbuh 0.94% bulan depan; tumbuh setahun 4.64%.",
+        "alasan": "Pertumbuhan tahunan stabil di angka 4,64% dan prediksi pertumbuhan bulan depan tercatat 0,94%.",
         "angka_dipakai": [
-          "prediksi 0.94%",
-          "setahun 4.64%"
+          "tumbuh setahun 4,64%",
+          "prediksi tumbuh bulan depan 0,94%"
         ]
       },
       {
         "sektor": "Jasa Keuangan dan Komunikasi",
         "keputusan": "tahan",
-        "alasan": "Prediksi tumbuh -1.27% bulan depan; tumbuh setahun -4.72%.",
+        "alasan": "Kredit diprediksi terkontraksi tajam bulan depan sebesar -1,27% dan kinerja tahunan tercatat negatif -4,72%.",
         "angka_dipakai": [
-          "prediksi -1.27%",
-          "setahun -4.72%"
+          "prediksi tumbuh bulan depan -1,27%",
+          "tumbuh setahun -4,72%"
         ]
       },
       {
         "sektor": "Jasa Lainnya",
         "keputusan": "normal",
-        "alasan": "Prediksi tumbuh 0.61% bulan depan; tumbuh setahun 25.05%.",
+        "alasan": "Pertumbuhan setahun sangat kuat di level 25,05% dan prediksi bulan depan tetap positif sebesar 0,61%.",
         "angka_dipakai": [
-          "prediksi 0.61%",
-          "setahun 25.05%"
+          "tumbuh setahun 25,05%",
+          "prediksi tumbuh bulan depan 0,61%"
         ]
       },
       {
         "sektor": "Jasa Pendidikan",
         "keputusan": "prioritas",
-        "alasan": "Prediksi tumbuh 1.24% bulan depan; tumbuh setahun 6.56%.",
+        "alasan": "Prediksi pertumbuhan bulan depan mencapai 1,24% dengan pertumbuhan setahun yang baik sebesar 6,56%.",
         "angka_dipakai": [
-          "prediksi 1.24%",
-          "setahun 6.56%"
+          "prediksi tumbuh bulan depan 1,24%",
+          "tumbuh setahun 6,56%"
         ]
       },
       {
         "sektor": "Jasa Perusahaan",
         "keputusan": "normal",
-        "alasan": "Prediksi tumbuh 0.70% bulan depan; tumbuh setahun 3.75%.",
+        "alasan": "Prediksi pertumbuhan bulan depan stabil di 0,7% dan pertumbuhan setahun terjaga positif pada 3,75%.",
         "angka_dipakai": [
-          "prediksi 0.70%",
-          "setahun 3.75%"
+          "prediksi tumbuh bulan depan 0,7%",
+          "tumbuh setahun 3,75%"
         ]
       },
       {
         "sektor": "Konstruksi",
         "keputusan": "normal",
-        "alasan": "Prediksi tumbuh 0.44% bulan depan; tumbuh setahun 5.77%.",
+        "alasan": "Pertumbuhan tahunan tercatat 5,77% dan prediksi pertumbuhan bulan depan sebesar 0,44%.",
         "angka_dipakai": [
-          "prediksi 0.44%",
-          "setahun 5.77%"
+          "tumbuh setahun 5,77%",
+          "prediksi tumbuh bulan depan 0,44%"
         ]
       },
       {
         "sektor": "Penyediaan Akomodasi dan Makan Minum",
         "keputusan": "prioritas",
-        "alasan": "Prediksi tumbuh 1.07% bulan depan; tumbuh setahun 8.74%.",
+        "alasan": "Prediksi pertumbuhan bulan depan mencapai 1,07% dengan tren tahunan yang kokoh sebesar 8,74%.",
         "angka_dipakai": [
-          "prediksi 1.07%",
-          "setahun 8.74%"
+          "prediksi tumbuh bulan depan 1,07%",
+          "tumbuh setahun 8,74%"
         ]
       },
       {
         "sektor": "Perdagangan Besar dan Eceran, Reparasi Mobil dan Motor",
         "keputusan": "pantau",
-        "alasan": "Prediksi tumbuh 0.63% bulan depan; tumbuh setahun -3.50%.",
+        "alasan": "Memiliki porsi kredit terbesar yakni 42,0%, namun kinerja setahun negatif sebesar -3,5% meski prediksi bulan depan tumbuh 0,63%.",
         "angka_dipakai": [
-          "prediksi 0.63%",
-          "setahun -3.50%"
+          "porsi kredit 42,0%",
+          "tumbuh setahun -3,5%",
+          "prediksi tumbuh bulan depan 0,63%"
         ]
       },
       {
         "sektor": "Pertambangan dan Penggalian",
         "keputusan": "normal",
-        "alasan": "Prediksi tumbuh 0.65% bulan depan; tumbuh setahun 18.39%.",
+        "alasan": "Mencatatkan pertumbuhan setahun yang kuat sebesar 18,39% dan prediksi pertumbuhan bulan depan sebesar 0,65%.",
         "angka_dipakai": [
-          "prediksi 0.65%",
-          "setahun 18.39%"
+          "tumbuh setahun 18,39%",
+          "prediksi tumbuh bulan depan 0,65%"
         ]
       },
       {
         "sektor": "Pertanian, Kehutanan dan Perikanan",
         "keputusan": "prioritas",
-        "alasan": "Prediksi tumbuh 1.42% bulan depan; tumbuh setahun 7.56%.",
+        "alasan": "Memegang porsi kredit signifikan 20,21% dengan prediksi pertumbuhan kuat bulan depan sebesar 1,42% dan pertumbuhan tahunan 7,56%.",
         "angka_dipakai": [
-          "prediksi 1.42%",
-          "setahun 7.56%"
+          "porsi kredit 20,21%",
+          "prediksi tumbuh bulan depan 1,42%",
+          "tumbuh setahun 7,56%"
         ]
       },
       {
         "sektor": "Real Estate",
         "keputusan": "prioritas",
-        "alasan": "Prediksi tumbuh 1.54% bulan depan; tumbuh setahun 57.97%.",
+        "alasan": "Prediksi pertumbuhan bulan depan tertinggi yaitu 1,54% dan pertumbuhan setahun sangat ekspansif mencapai 57,97%.",
         "angka_dipakai": [
-          "prediksi 1.54%",
-          "setahun 57.97%"
+          "prediksi tumbuh bulan depan 1,54%",
+          "tumbuh setahun 57,97%"
         ]
       },
       {
         "sektor": "Transportasi dan Pergudangan",
         "keputusan": "pantau",
-        "alasan": "Prediksi tumbuh 1.16% bulan depan; tumbuh setahun -1.63%.",
+        "alasan": "Meskipun prediksi tumbuh 1,16%, pertumbuhan setahun tercatat negatif -1,63% dan bulan berjalan turun -1,4%.",
         "angka_dipakai": [
-          "prediksi 1.16%",
-          "setahun -1.63%"
+          "prediksi tumbuh bulan depan 1,16%",
+          "tumbuh setahun -1,63%",
+          "tumbuh bulan ini -1,4%"
         ]
       }
     ],
-    "tidak_didukung_data": []
+    "tidak_didukung_data": [
+      "Tingkat kredit bermasalah atau rasio NPL per sektor",
+      "Nilai perbandingan mutu model terhadap baseline karena data mutu_model_terakhir bernilai null sehingga keandalan model tidak dapat diukur"
+    ]
   }
 }
