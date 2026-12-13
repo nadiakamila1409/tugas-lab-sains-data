@@ -1,0 +1,337 @@
+{
+  "dibuat": "2026-12-13 21.40",
+  "sumber": "aturan cadangan (KUNCI_AI belum diatur)",
+  "data_masukan": {
+    "sektor": [
+      {
+        "sektor": "Industri Pengolahan",
+        "wilayah": "Indonesia",
+        "periode_data": "2026-10",
+        "baki_debet_miliar": 146402.8,
+        "porsi_kredit_persen": 9.45,
+        "tumbuh_bulan_ini_persen": -0.49,
+        "tumbuh_setahun_persen": 1.34,
+        "prediksi_tumbuh_bulan_depan_persen": 0.79,
+        "faktor_diagnostik_terkuat": {
+          "faktor": "pertumbuhan kredit bulan ini",
+          "korelasi": -0.228
+        }
+      },
+      {
+        "sektor": "Informasi dan Komunikasi",
+        "wilayah": "Indonesia",
+        "periode_data": "2026-10",
+        "baki_debet_miliar": 7390.2,
+        "porsi_kredit_persen": 0.48,
+        "tumbuh_bulan_ini_persen": -2.49,
+        "tumbuh_setahun_persen": 11.98,
+        "prediksi_tumbuh_bulan_depan_persen": 1.35,
+        "faktor_diagnostik_terkuat": {
+          "faktor": "pertumbuhan kredit bulan ini",
+          "korelasi": -0.159
+        }
+      },
+      {
+        "sektor": "Jasa Kesehatan dan Kegiatan Lainnya",
+        "wilayah": "Indonesia",
+        "periode_data": "2026-10",
+        "baki_debet_miliar": 17363.5,
+        "porsi_kredit_persen": 1.12,
+        "tumbuh_bulan_ini_persen": 0.94,
+        "tumbuh_setahun_persen": 4.64,
+        "prediksi_tumbuh_bulan_depan_persen": 0.94,
+        "faktor_diagnostik_terkuat": {
+          "faktor": "pertumbuhan kredit bulan ini",
+          "korelasi": -0.302
+        }
+      },
+      {
+        "sektor": "Jasa Keuangan dan Komunikasi",
+        "wilayah": "Indonesia",
+        "periode_data": "2026-10",
+        "baki_debet_miliar": 20045.6,
+        "porsi_kredit_persen": 1.29,
+        "tumbuh_bulan_ini_persen": 15.38,
+        "tumbuh_setahun_persen": -4.72,
+        "prediksi_tumbuh_bulan_depan_persen": -1.27,
+        "faktor_diagnostik_terkuat": {
+          "faktor": "perubahan 3 bulan bunga kredit modal kerja",
+          "korelasi": 0.118
+        }
+      },
+      {
+        "sektor": "Jasa Lainnya",
+        "wilayah": "Indonesia",
+        "periode_data": "2026-10",
+        "baki_debet_miliar": 103579.8,
+        "porsi_kredit_persen": 6.69,
+        "tumbuh_bulan_ini_persen": 3.24,
+        "tumbuh_setahun_persen": 25.05,
+        "prediksi_tumbuh_bulan_depan_persen": 0.61,
+        "faktor_diagnostik_terkuat": {
+          "faktor": "perubahan 3 bulan bunga kredit modal kerja",
+          "korelasi": 0.209
+        }
+      },
+      {
+        "sektor": "Jasa Pendidikan",
+        "wilayah": "Indonesia",
+        "periode_data": "2026-10",
+        "baki_debet_miliar": 10713.2,
+        "porsi_kredit_persen": 0.69,
+        "tumbuh_bulan_ini_persen": -0.56,
+        "tumbuh_setahun_persen": 6.56,
+        "prediksi_tumbuh_bulan_depan_persen": 1.24,
+        "faktor_diagnostik_terkuat": {
+          "faktor": "pertumbuhan kredit bulan ini",
+          "korelasi": -0.405
+        }
+      },
+      {
+        "sektor": "Jasa Perusahaan",
+        "wilayah": "Indonesia",
+        "periode_data": "2026-10",
+        "baki_debet_miliar": 42401.1,
+        "porsi_kredit_persen": 2.74,
+        "tumbuh_bulan_ini_persen": -0.34,
+        "tumbuh_setahun_persen": 3.75,
+        "prediksi_tumbuh_bulan_depan_persen": 0.7,
+        "faktor_diagnostik_terkuat": {
+          "faktor": "perubahan 3 bulan bunga kredit modal kerja",
+          "korelasi": 0.234
+        }
+      },
+      {
+        "sektor": "Konstruksi",
+        "wilayah": "Indonesia",
+        "periode_data": "2026-10",
+        "baki_debet_miliar": 55731.8,
+        "porsi_kredit_persen": 3.6,
+        "tumbuh_bulan_ini_persen": -0.01,
+        "tumbuh_setahun_persen": 5.77,
+        "prediksi_tumbuh_bulan_depan_persen": 0.44,
+        "faktor_diagnostik_terkuat": {
+          "faktor": "pertumbuhan kredit bulan ini",
+          "korelasi": 0.282
+        }
+      },
+      {
+        "sektor": "Penyediaan Akomodasi dan Makan Minum",
+        "wilayah": "Indonesia",
+        "periode_data": "2026-10",
+        "baki_debet_miliar": 79701.1,
+        "porsi_kredit_persen": 5.14,
+        "tumbuh_bulan_ini_persen": 0.84,
+        "tumbuh_setahun_persen": 8.74,
+        "prediksi_tumbuh_bulan_depan_persen": 1.07,
+        "faktor_diagnostik_terkuat": {
+          "faktor": "perubahan 3 bulan BI-Rate",
+          "korelasi": -0.13
+        }
+      },
+      {
+        "sektor": "Perdagangan Besar dan Eceran, Reparasi Mobil dan Motor",
+        "wilayah": "Indonesia",
+        "periode_data": "2026-10",
+        "baki_debet_miliar": 650692.8,
+        "porsi_kredit_persen": 42.0,
+        "tumbuh_bulan_ini_persen": -0.26,
+        "tumbuh_setahun_persen": -3.5,
+        "prediksi_tumbuh_bulan_depan_persen": 0.63,
+        "faktor_diagnostik_terkuat": {
+          "faktor": "jumlah hari libur bulan depan",
+          "korelasi": -0.154
+        }
+      },
+      {
+        "sektor": "Pertambangan dan Penggalian",
+        "wilayah": "Indonesia",
+        "periode_data": "2026-10",
+        "baki_debet_miliar": 11764.0,
+        "porsi_kredit_persen": 0.76,
+        "tumbuh_bulan_ini_persen": 4.16,
+        "tumbuh_setahun_persen": 18.39,
+        "prediksi_tumbuh_bulan_depan_persen": 0.65,
+        "faktor_diagnostik_terkuat": {
+          "faktor": "pertumbuhan kredit bulan ini",
+          "korelasi": -0.197
+        }
+      },
+      {
+        "sektor": "Pertanian, Kehutanan dan Perikanan",
+        "wilayah": "Indonesia",
+        "periode_data": "2026-10",
+        "baki_debet_miliar": 313171.7,
+        "porsi_kredit_persen": 20.21,
+        "tumbuh_bulan_ini_persen": 0.94,
+        "tumbuh_setahun_persen": 7.56,
+        "prediksi_tumbuh_bulan_depan_persen": 1.42,
+        "faktor_diagnostik_terkuat": {
+          "faktor": "jumlah hari libur bulan depan",
+          "korelasi": -0.126
+        }
+      },
+      {
+        "sektor": "Real Estate",
+        "wilayah": "Indonesia",
+        "periode_data": "2026-10",
+        "baki_debet_miliar": 33597.7,
+        "porsi_kredit_persen": 2.17,
+        "tumbuh_bulan_ini_persen": 2.0,
+        "tumbuh_setahun_persen": 57.97,
+        "prediksi_tumbuh_bulan_depan_persen": 1.54,
+        "faktor_diagnostik_terkuat": {
+          "faktor": "jumlah hari libur bulan depan",
+          "korelasi": 0.342
+        }
+      },
+      {
+        "sektor": "Transportasi dan Pergudangan",
+        "wilayah": "Indonesia",
+        "periode_data": "2026-10",
+        "baki_debet_miliar": 50565.9,
+        "porsi_kredit_persen": 3.26,
+        "tumbuh_bulan_ini_persen": -1.4,
+        "tumbuh_setahun_persen": -1.63,
+        "prediksi_tumbuh_bulan_depan_persen": 1.16,
+        "faktor_diagnostik_terkuat": {
+          "faktor": "perubahan 3 bulan bunga kredit investasi",
+          "korelasi": 0.14
+        }
+      }
+    ],
+    "mutu_model_terakhir": null
+  },
+  "saran": {
+    "ringkasan": "Saran dibuat dengan aturan cadangan karena AI tidak tersedia.",
+    "sektor": [
+      {
+        "sektor": "Industri Pengolahan",
+        "keputusan": "normal",
+        "alasan": "Prediksi tumbuh 0.79% bulan depan; tumbuh setahun 1.34%.",
+        "angka_dipakai": [
+          "prediksi 0.79%",
+          "setahun 1.34%"
+        ]
+      },
+      {
+        "sektor": "Informasi dan Komunikasi",
+        "keputusan": "prioritas",
+        "alasan": "Prediksi tumbuh 1.35% bulan depan; tumbuh setahun 11.98%.",
+        "angka_dipakai": [
+          "prediksi 1.35%",
+          "setahun 11.98%"
+        ]
+      },
+      {
+        "sektor": "Jasa Kesehatan dan Kegiatan Lainnya",
+        "keputusan": "normal",
+        "alasan": "Prediksi tumbuh 0.94% bulan depan; tumbuh setahun 4.64%.",
+        "angka_dipakai": [
+          "prediksi 0.94%",
+          "setahun 4.64%"
+        ]
+      },
+      {
+        "sektor": "Jasa Keuangan dan Komunikasi",
+        "keputusan": "tahan",
+        "alasan": "Prediksi tumbuh -1.27% bulan depan; tumbuh setahun -4.72%.",
+        "angka_dipakai": [
+          "prediksi -1.27%",
+          "setahun -4.72%"
+        ]
+      },
+      {
+        "sektor": "Jasa Lainnya",
+        "keputusan": "normal",
+        "alasan": "Prediksi tumbuh 0.61% bulan depan; tumbuh setahun 25.05%.",
+        "angka_dipakai": [
+          "prediksi 0.61%",
+          "setahun 25.05%"
+        ]
+      },
+      {
+        "sektor": "Jasa Pendidikan",
+        "keputusan": "prioritas",
+        "alasan": "Prediksi tumbuh 1.24% bulan depan; tumbuh setahun 6.56%.",
+        "angka_dipakai": [
+          "prediksi 1.24%",
+          "setahun 6.56%"
+        ]
+      },
+      {
+        "sektor": "Jasa Perusahaan",
+        "keputusan": "normal",
+        "alasan": "Prediksi tumbuh 0.70% bulan depan; tumbuh setahun 3.75%.",
+        "angka_dipakai": [
+          "prediksi 0.70%",
+          "setahun 3.75%"
+        ]
+      },
+      {
+        "sektor": "Konstruksi",
+        "keputusan": "normal",
+        "alasan": "Prediksi tumbuh 0.44% bulan depan; tumbuh setahun 5.77%.",
+        "angka_dipakai": [
+          "prediksi 0.44%",
+          "setahun 5.77%"
+        ]
+      },
+      {
+        "sektor": "Penyediaan Akomodasi dan Makan Minum",
+        "keputusan": "prioritas",
+        "alasan": "Prediksi tumbuh 1.07% bulan depan; tumbuh setahun 8.74%.",
+        "angka_dipakai": [
+          "prediksi 1.07%",
+          "setahun 8.74%"
+        ]
+      },
+      {
+        "sektor": "Perdagangan Besar dan Eceran, Reparasi Mobil dan Motor",
+        "keputusan": "pantau",
+        "alasan": "Prediksi tumbuh 0.63% bulan depan; tumbuh setahun -3.50%.",
+        "angka_dipakai": [
+          "prediksi 0.63%",
+          "setahun -3.50%"
+        ]
+      },
+      {
+        "sektor": "Pertambangan dan Penggalian",
+        "keputusan": "normal",
+        "alasan": "Prediksi tumbuh 0.65% bulan depan; tumbuh setahun 18.39%.",
+        "angka_dipakai": [
+          "prediksi 0.65%",
+          "setahun 18.39%"
+        ]
+      },
+      {
+        "sektor": "Pertanian, Kehutanan dan Perikanan",
+        "keputusan": "prioritas",
+        "alasan": "Prediksi tumbuh 1.42% bulan depan; tumbuh setahun 7.56%.",
+        "angka_dipakai": [
+          "prediksi 1.42%",
+          "setahun 7.56%"
+        ]
+      },
+      {
+        "sektor": "Real Estate",
+        "keputusan": "prioritas",
+        "alasan": "Prediksi tumbuh 1.54% bulan depan; tumbuh setahun 57.97%.",
+        "angka_dipakai": [
+          "prediksi 1.54%",
+          "setahun 57.97%"
+        ]
+      },
+      {
+        "sektor": "Transportasi dan Pergudangan",
+        "keputusan": "pantau",
+        "alasan": "Prediksi tumbuh 1.16% bulan depan; tumbuh setahun -1.63%.",
+        "angka_dipakai": [
+          "prediksi 1.16%",
+          "setahun -1.63%"
+        ]
+      }
+    ],
+    "tidak_didukung_data": []
+  }
+}

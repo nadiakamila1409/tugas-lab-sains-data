@@ -1,10 +1,24 @@
 nama_cek,lulus,nilai,catatan
 kredit_umkm:kolom_lengkap,1,6,
-kredit_umkm:jumlah_baris_info,1,0,berkas masih kosong
+kredit_umkm:nilai_kosong,1,0.00%,0 sel kosong; batas 2.0%
+kredit_umkm:baris_ganda,1,0,kunci periode+wilayah+sektor; batas 0
+kredit_umkm:baki_debet_miliar_bertipe_angka,1,0,sel yang bukan angka
+kredit_umkm:npl_persen_bertipe_angka,1,0,sel yang bukan angka
+kredit_umkm:format_periode,1,0,periode harus YYYY-MM
+kredit_umkm:npl_0_100,1,0,NPL harus 0-100 persen
+kredit_umkm:baki_debet_positif,1,0,baki debet harus > 0
+kredit_umkm:lonjakan_baki_info,1,16,"perubahan bulanan > 50.0% (cek salah ketik/satuan). Administrasi Pemerintahan, Pertahanan, dan Jaminan Sosial Wajib 2019-03 (-72%); Administrasi Pemerintahan, Pertahanan, dan Jaminan Sosial Wajib 2019-05 (+94%); Administrasi Pemerintahan, Pertahanan, dan Jaminan Sosial Wajib 2019-06 (-65%)"
+kredit_umkm:bulan_bolong_info,1,0,deret bulan lengkap
+kredit_umkm:jumlah_baris_info,1,2125,
 suku_bunga_kredit:kolom_lengkap,1,4,
 suku_bunga_kredit:jumlah_baris_info,1,0,berkas masih kosong
 makro:kolom_lengkap,1,4,
-makro:jumlah_baris_info,1,0,berkas masih kosong
+makro:nilai_kosong,1,0.00%,0 sel kosong; batas 2.0%
+makro:baris_ganda,1,0,kunci periode+indikator; batas 0
+makro:nilai_bertipe_angka,1,0,sel yang bukan angka
+makro:format_periode,1,0,periode harus YYYY-MM
+makro:indikator_valid,1,0,tidak dikenal: []
+makro:jumlah_baris_info,1,607,
 harga_pangan:kolom_lengkap,1,4,
 harga_pangan:jumlah_baris_info,1,0,berkas masih kosong
 kalender:kolom_lengkap,1,3,
