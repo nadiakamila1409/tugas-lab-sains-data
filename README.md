@@ -1,20 +1,14 @@
-# Topik: Sistem Penilaian Kelayakan dan Risiko Likuiditas UMKM untuk satu lembaga pembiayaan
+# Topik: Risiko Kredit UMKM per Sektor untuk satu lembaga pembiayaan
 
 Pengambil keputusan: analis kredit atau pengelola pembiayaan mikro.
 
-Keputusan: 
-1. UMKM mana yang layak dibiayai
-   - Jenis analitik: Prediktif
-   - Cara menjawab: Klasifikasi status, dibandingkan dengan pembanding sederhana
+Mulai Tugas Besar, data inti diganti ke **data resmi bulanan** kredit UMKM per sektor (OJK, Bank Indonesia, BPS),
+karena data Tugas-2 tidak bertanggal dan sumbernya tidak jelas.
 
-2. UMKM mana yang perlu pendampingan dulu
-   - Jenis analitik: Diagnostik
-   - Cara menjawab: Penyebab risiko: margin tipis, beban cicilan tinggi, atau kas tipis
+Keputusan:
+1. Bagaimana posisi kredit dan NPL UMKM tiap sektor (Deskriptif)
+2. Kenapa NPL sektor tertentu tinggi atau naik (Diagnostik)
+3. Berapa NPL tiap sektor bulan depan bila suku bunga, BI-Rate, dan inflasi segini (Prediktif)
+4. Sektor mana yang diprioritaskan, dipantau, atau ditahan pembiayaannya, diputuskan AI dari angka sistem (Preskriptif)
 
-3. Besaran cicilan yang aman
-   - Jenis analitik: Preskriptif
-   - Cara menjawab: Cicilan maksimum yang menjaga kemampuan bayar di atas ambang aman
-
-4. UMKM mana yang masuk daftar pantau saat biaya modal, harga bahan baku, atau musim berubah
-   - Jenis analitik: Uji tekan
-   - Cara menjawab: Hitung ulang risiko tiap UMKM
+Kode, cara menjalankan, dan pembaruan terjadwal: lihat [`lds-umkm-kelayakan/README.md`](lds-umkm-kelayakan/README.md).

@@ -1,85 +1,106 @@
-# Sistem Penilaian Kelayakan dan Risiko Likuiditas UMKM
+# Risiko Kredit UMKM per Sektor: Sistem Pendukung Keputusan (Tugas Besar)
 
-Sistem pendukung keputusan untuk **analis kredit atau pengelola pembiayaan mikro** di satu lembaga pembiayaan.
+Sistem untuk **analis kredit / pengelola pembiayaan mikro** yang memperbarui datanya sendiri setiap minggu,
+mengecek mutu, mengevaluasi ulang model, dan menyajikan empat jenis analitik di satu dasbor.
 
-| # | Keputusan | Jenis analitik |
-|---|---|---|
-| 1 | UMKM mana yang layak dibiayai | Prediktif |
-| 2 | UMKM mana yang perlu pendampingan dulu, dan pendampingan apa | Diagnostik |
-| 3 | Berapa besar cicilan yang aman | Preskriptif |
-| 4 | UMKM mana yang masuk daftar pantau saat biaya modal, harga bahan baku, atau musim berubah | Uji tekan |
+**Perubahan dari Tugas-2.** Data lama (`data/raw/Dataset_Keuangan_UMKM_1200.csv`) tidak punya tanggal dan sumbernya
+tidak jelas, sehingga tidak bisa diperbarui dan tidak bisa dipakai memprediksi bulan depan. Tugas Besar memakai
+**data resmi bulanan** (OJK, Bank Indonesia, BPS) tentang kredit UMKM **per sektor**. Akibatnya keputusan bergeser dari
+"UMKM mana" menjadi "sektor mana". Alasannya ditulis di `KENAPA-KAMI.md`. Dokumentasi Tugas-2 ada di `docs/README-TUGAS-2.md`.
 
-**Status rilis:** Tugas-2 (database, ETL, 8 query, laporan mutu data). Tugas-3 (model, preskriptif, dasbor) dan Final (pembaruan otomatis, memo keputusan) menyusul.
+## Keputusan dan jenis analitik
 
-## Empat kategori data
+| # | Pertanyaan analis | Jenis | Bagian dasbor |
+|---|---|---|---|
+| 1 | Bagaimana posisi kredit dan NPL UMKM tiap sektor? | Deskriptif | 1 · Apa yang terjadi |
+| 2 | Kenapa NPL sektor X tinggi atau naik? | Diagnostik | 2 · Mengapa |
+| 3 | Dengan suku bunga/BI-Rate/inflasi bulan ini, berapa NPL tiap sektor bulan depan? | Prediktif | 3 · Bulan depan |
+| 4 | Sektor mana yang diprioritaskan, dipantau, atau ditahan pembiayaannya? (diputuskan AI dari data sistem) | Preskriptif | 4 · Saran (AI) |
 
-| # | Kategori | Sumber | Tabel | Cara masuk |
-|---|---|---|---|---|
-| 1 | Profil keuangan UMKM | `data/raw/Dataset_Keuangan_UMKM_1200.csv` | `umkm`, `dim_sektor` | `etl/build_db.py` |
-| 2 | Biaya modal dan makro (BI-Rate, inflasi, bunga KUR) | BI, BPS, Kemenko Perekonomian | `ref_makro` | CSV manual lalu `etl/fetch_external.py csv` |
-| 3 | Harga bahan baku | PIHPS Nasional (Bank Indonesia) | `ref_harga_pangan` | CSV manual lalu `etl/fetch_external.py csv` |
-| 4 | Kalender dan minat publik | Nager.Date, Wikimedia Pageviews | `ref_kalender`, `ref_minat_publik` | `etl/fetch_external.py kalender` / `minat` |
+## Menjalankan dari nol
 
-Dataset UMKM tidak memiliki kolom tanggal. Kategori 2–4 tidak digabung per baris, tetapi menjadi skenario
-uji tekan atas kategori 1 (keputusan 4). Lihat `laporan-mutu-data.md` untuk keterbatasan data.
-
-**Sumber dataset UMKM:** [ISI: asal data, tanggal unduh, lisensi]. Belum terkonfirmasi, perlakukan sebagai data simulasi.
-
-## Membangun database dari nol
-
-Kebutuhan: Python 3.10+ dan pustaka pandas. SQLite sudah bawaan Python.
+Kebutuhan: Python 3.12 (3.10+ juga bisa) dan Git.
 
 ```bash
-git clone https://github.com/<pemilik>/<nama-repo>.git
-cd <nama-repo>
+git clone https://github.com/nadiakamila1409/tugas-lab-sains-data.git
+cd tugas-lab-sains-data/lds-umkm-kelayakan
 python -m venv .venv
-source .venv/bin/activate          # Windows: .venv\Scripts\activate
+source .venv/bin/activate              # Windows: .venv\Scripts\activate
 pip install -r requirements.txt
 
-python etl/build_db.py             # membuat db/umkm.db + memeriksa mutu data
-python etl/jalankan_query.py       # menjalankan 8 query, hasil di sql/hasil/*.csv
+python etl/perbarui.py --tanpa-ambil   # bangun database dari data/masuk/, latih/evaluasi model, tulis hasil/
+streamlit run dasbor/app.py            # buka http://localhost:8501
 ```
 
-Opsional, mengisi data eksternal (butuh internet; lihat `data/external/README.md`):
+- `--tanpa-ambil` = tidak menarik data dari internet. Tanpa opsi ini skrip juga menarik inflasi (WebAPI BPS, butuh
+  `KUNCI_API`) dan hari libur (Nager.Date).
+- Saran AI butuh `KUNCI_AI` (kunci Gemini dari Google AI Studio). Tanpa kunci, saran dibuat dengan aturan cadangan dan
+  dasbor menandainya dengan jelas.
+- Mencoba tanpa data asli: `python etl/perbarui.py --data-uji` lalu `streamlit run dasbor/app.py -- --uji`.
+  Data ini **palsu** dan semua keluarannya masuk `tests/keluaran_uji/` (tidak ikut di-commit). Dasbor menampilkan peringatan merah.
+- Tes otomatis: `python -m pytest tests -q`.
 
-```bash
-python etl/fetch_external.py kalender --tahun 2025 2026
-python etl/fetch_external.py minat --artikel Lebaran Natal --mulai 2025-01-01 --selesai 2026-11-30
-python etl/fetch_external.py csv
+Diuji dari nol oleh: [ISI: kelompok, tanggal, catatan di mana tersangkut].
+
+## Pembaruan terjadwal
+
+`.github/workflows/perbarui.yml` (di akar repo) menjalankan `python etl/perbarui.py` **setiap Senin 06.00 WIB**
+(cron `0 23 * * 0` UTC) dan bisa dijalankan manual dari tab **Actions → perbarui-data → Run workflow**. Setiap kali jalan:
+
+1. Menarik data otomatis (inflasi BPS, hari libur) lalu menggabungkannya ke `data/masuk/`.
+2. **Cek mutu** (`etl/mutu_bulanan.py`). Ambang ada di `konfigurasi/param_ambang.csv`: baris ganda 0, sel kosong maks. 2%.
+   Bila dilanggar, pemuatan **dihentikan**, `PERINGATAN` ditulis di log, dan job Actions ditandai gagal.
+3. Membangun ulang `db/kredit_bulanan.db` (skema `schema/10_bulanan.sql`).
+4. **Evaluasi ulang model** pada bulan baru: MAE model vs baseline ("NPL bulan depan = bulan ini") disimpan di
+   `model/evaluasi-ulang.csv`. Bila model kalah dari baseline 2 kali berturut-turut, model **dilatih ulang** otomatis.
+5. Menulis hasil analitik ke `hasil/` dan saran AI ke `hasil/saran_ai.json`.
+6. Menambah satu baris ke `log/pembaruan.md`, lalu meng-commit `log/ model/ hasil/ data/masuk/`.
+
+Secret yang dipakai (Settings → Secrets and variables → Actions): `KUNCI_API` (WebAPI BPS) dan `KUNCI_AI` (Gemini).
+Catatan: jadwal Actions bisa terlambat saat GitHub sibuk, dan berhenti sendiri di repo publik setelah 60 hari tanpa aktivitas.
+
+## Data
+
+Lihat **`data/masuk/README.md`** untuk sumber, format, dan cara mengisi tiap berkas. Ringkasnya:
+
+| Berkas | Isi | Sumber | Cara |
+|---|---|---|---|
+| `kredit_umkm.csv` | baki debet dan NPL kredit UMKM per sektor per bulan | OJK SPI / BI SEKI / SEKDA | manual bulanan |
+| `suku_bunga_kredit.csv` | suku bunga kredit per sektor | OJK SPI / BI SEKI | manual bulanan |
+| `makro.csv` | inflasi, BI-Rate, bunga KUR | BPS (otomatis), BI, Kemenko | otomatis + manual |
+| `harga_pangan.csv` | harga pangan | PIHPS Nasional | manual |
+| `kalender.csv` | hari libur | Nager.Date | otomatis |
+
+## Model prediktif
+
+`etl/model_npl.py`: regresi Ridge yang memprediksi **perubahan NPL bulan depan** per sektor dari kondisi bulan ini
+(NPL, perubahan NPL, pertumbuhan kredit, suku bunga kredit, BI-Rate, inflasi, perubahan harga pangan, hari libur bulan
+depan, dummy sektor). Fitur yang >20% kosong otomatis tidak dipakai. Model disimpan sebagai JSON (`model/model_npl.json`).
+Uji awal (latih hanya dengan data sebelum bulan yang diuji) ada di `model/uji-mundur.csv`.
+
+## Isi repo (bagian Tugas Besar)
+
 ```
-`build_db.py` selalu membuat ulang database dari nol (tabel eksternal ikut kosong), jadi jalankan `fetch_external.py` sesudahnya.
-
-## Isi repo
-
-```
-schema/01_schema.sql      tabel dan batasan data
-schema/02_views.sql       fitur turunan (margin, DSCR, rasio cicilan, kas bertahan) dan diagnosis
-etl/build_db.py           membangun database + pemeriksaan mutu
-etl/quality_checks.py     aturan cek mutu
-etl/fetch_external.py     pengambil data eksternal
-etl/jalankan_query.py     menjalankan query dan menyimpan hasil
-sql/q01..q08_*.sql        8 query (4 deskriptif, 4 diagnostik)
-sql/hasil/*.csv           hasil query
-sql/HASIL-DAN-TAFSIRAN.md tafsiran tiap query
-laporan-mutu-data.md      laporan mutu data
-HARNESS.md                catatan harness (Antigravity)
-AGENTS.md                 instruksi untuk agen AI
-.agents/skills/           skill untuk Antigravity
+etl/perbarui.py          satu perintah untuk seluruh siklus pembaruan
+etl/ambil_otomatis.py    WebAPI BPS + Nager.Date -> data/masuk/
+etl/mutu_bulanan.py      cek mutu (keras dan informasi)
+etl/model_npl.py         model, evaluasi ulang, skenario, kontribusi faktor
+etl/analitik.py          deskriptif dan diagnostik
+etl/saran_ai.py          preskriptif: AI membaca angka sistem lalu memutuskan; dicek sebelum dipakai
+dasbor/app.py            dasbor Streamlit (4 analitik + mutu data dan log)
+konfigurasi/             ambang keputusan dan daftar tabel BPS
+data/masuk/              data asli (lihat README di dalamnya)
+log/pembaruan.md         log pembaruan (satu baris per pembaruan)
+model/                   model dan evaluasi ulang
+hasil/                   keluaran untuk dasbor dan memo
+tests/                   tes dan pembuat DATA UJI PALSU
 ```
 
-## Definisi fitur (per bulan, juta rupiah)
+Berkas Tugas-2 (`etl/build_db.py`, `sql/q01..q08`, `schema/01_schema.sql`, `data/raw/`) tetap disimpan sebagai arsip.
 
-- Laba usaha = pendapatan − HPP − biaya operasional
-- Arus kas bersih = laba usaha − cicilan
-- Margin = laba usaha ÷ pendapatan
-- Rasio cicilan = cicilan ÷ pendapatan
-- DSCR = laba usaha ÷ cicilan
-- Bulan kas bertahan = saldo kas ÷ (HPP + biaya operasional + cicilan)
+## Batasan
 
-Ambang diagnosis ada di tabel `param_ambang` (DSCR < 1,25; margin < 15%; cicilan > 25% pendapatan; kas < 1 bulan biaya).
-
-## Catatan penting
-
-- Label `Status_Kesehatan` berasal dari dataset; aturan pelabelannya tidak diketahui (lihat Q07).
-- Hasil analisis adalah latihan metode sampai sumber data terkonfirmasi.
-- Jangan menaruh kunci API atau data pribadi di repo publik ini.
+- Data agregat per sektor: sistem tidak menilai UMKM satu per satu.
+- Data OJK/BI terbit dengan jeda sekitar 1–2 bulan, jadi "bulan depan" berarti bulan setelah data terakhir yang terbit.
+- Korelasi dan kontribusi faktor di bagian diagnostik bukan bukti sebab-akibat.
+- Saran AI hanya boleh memakai angka dari sistem; jawabannya dicek otomatis dan dicatat sumbernya.
