@@ -44,5 +44,5 @@ Dashboard mendukung pembaruan dataset secara mandiri langsung dari antarmuka web
 ---
 
 ## 📂 Sumber Dataset
-* **Suku Bunga Acuan:** BI-7Day-RR / BI Rate (Bank Indonesia, Desember 2016 – November 2026).
-* **Imbal Hasil Obligasi:** Data Historis *Yield* Obligasi Pemerintah Indonesia 10 Tahun (Investing.com, Desember 2016 – Desember 2026).
+* **Suku Bunga Acuan:** BI-7Day-RR / BI Rate (Bank Indonesia, Desember 2016 – November 2026). https://www.bi.go.id/id/statistik/indikator/bi-rate.aspx
+* **Imbal Hasil Obligasi:** Data Historis *Yield* Obligasi Pemerintah Indonesia 10 Tahun (Investing.com, Desember 2016 – Desember 2026). https://id.investing.com/rates-bonds/indonesia-10-year-bond-yield-historical-data
