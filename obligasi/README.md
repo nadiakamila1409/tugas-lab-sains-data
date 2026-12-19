@@ -1,5 +1,9 @@
 # 📊 Indonesia Macro-Financial Intelligence & Bond Yield Decision Dashboard
 
+🌐 **Live Demo:** [https://dashboard-analitik-makro-obligasi.netlify.app](https://dashboard-analitik-makro-obligasi.netlify.app)
+
+[![Netlify](https://img.shields.io/badge/Live%20on-Netlify-00C7B7?logo=netlify&logoColor=white)](https://dashboard-analitik-makro-obligasi.netlify.app)
+
 Aplikasi web interaktif berbasis analitik 4-tingkat (*Descriptive, Diagnostic, Predictive,* dan *Prescriptive*) yang memetakan hubungan antara kebijakan suku bunga acuan **Bank Indonesia (BI-7Day-RR)** dan **Imbal Hasil (*Yield*) Obligasi Pemerintah Indonesia Tenor 10 Tahun** selama 10 tahun (Desember 2016 – Desember 2026 / 121 bulan).
 
 Dashboard ini dirancang sebagai *Decision Support System* (DSS) bagi **CFO Perusahaan**, **Manajer Investasi**, maupun **Analis Kebijakan** untuk mengukur biaya pendanaan (*cost of fund*), mendeteksi anomali pasar, memproyeksikan beban bunga hingga 3 tahun ke depan, serta menghasilkan rekomendasi strategis berbasis AI.
