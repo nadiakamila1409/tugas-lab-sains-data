@@ -1,9 +1,0 @@
-nama,nilai,keterangan
-tumbuh_prioritas,1.0,prediksi pertumbuhan kredit bulan depan (%) minimal agar sektor disarankan prioritas
-tumbuh_tahan,-1.0,prediksi pertumbuhan kredit bulan depan (%) di bawah angka ini membuat sektor disarankan ditahan
-min_baki_model,5000,baki debet minimum (Rp miliar) agar sektor ikut dilatih dan diprediksi; sektor sangat kecil terlalu fluktuatif
-ganda_maks,0,jumlah baris ganda (periode+wilayah+sektor sama) yang masih boleh; lebih dari ini pemuatan dihentikan
-kosong_maks_persen,2.0,persentase sel kosong maksimum pada kolom wajib; lebih dari ini pemuatan dihentikan
-lonjakan_baki_persen,50.0,perubahan baki debet bulanan (%) di atas angka ini dicatat sebagai informasi untuk dicek
-kalah_baseline_maks,2,berapa kali berturut-turut model boleh kalah dari baseline sebelum dilatih ulang
-min_bulan_latih,24,jumlah bulan minimum sebelum model boleh dilatih
