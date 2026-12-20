@@ -1,15 +1,16 @@
-# Topik: Kredit UMKM per Sektor untuk satu lembaga pembiayaan
+#**Topik: Dashboard Analisis Makro-Finansial & Keputusan Yield Obligasi Indonesia**
+Pengambil keputusan: CFO Perusahaan, Manajer Investasi, atau Analis Kebijakan.
 
-Pengambil keputusan: analis kredit atau pengelola pembiayaan UMKM.
-
-Mulai Tugas Besar, data inti diganti ke **data resmi bulanan Bank Indonesia** (SEKI Tabel I.16 kredit UMKM per
-lapangan usaha, Juni 2016 sampai sekarang, diperbarui otomatis), karena data Tugas-2 tidak bertanggal dan
-sumbernya tidak jelas.
+Data inti: Suku bunga acuan Bank Indonesia (BI-7Day-RR) dan Yield Obligasi Pemerintah Indonesia Tenor 10 Tahun (Desember 2016 – Desember 2026 / 121 bulan), dilengkapi Dynamic ETL untuk update otomatis via unggahan .xlsx (RDG BI) dan .csv (Investing.com).
 
 Keputusan:
-1. Berapa posisi, porsi, dan pertumbuhan kredit UMKM tiap sektor (Deskriptif)
-2. Kenapa kredit sektor tertentu melambat atau menyusut (Diagnostik)
-3. Berapa pertumbuhan kredit tiap sektor bulan depan bila suku bunga kredit, BI-Rate, dan inflasi segini (Prediktif)
-4. Sektor mana yang diprioritaskan, dipantau, atau ditahan penyalurannya, diputuskan AI dari angka sistem (Preskriptif)
 
-Kode, cara menjalankan, dan pembaruan terjadwal: lihat [`lds-umkm-kelayakan/README.md`](lds-umkm-kelayakan/README.md).
+Berapa posisi terkini, tren historis, dan spread BI Rate vs Yield 10 Tahun (Deskriptif)
+
+Kenapa yield bergerak naik/turun, seberapa kuat transmisi kebijakan, dan apa pemicu lonjakan ekstrem (Diagnostik)
+
+Berapa proyeksi yield 36 bulan ke depan (2027–2029) dan estimasi biaya pembiayaan/investasi dalam simulasi what-if (Prediktif)
+
+Rekomendasi taktis & strategis apa yang perlu diambil (CFO, Investor, Analis), diputuskan AI dari angka sistem (Preskriptif)
+
+Kode, cara menjalankan, dan demo: lihat dashboard-analitik-makro-obligasi.netlifyapp.
